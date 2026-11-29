@@ -1879,7 +1879,7 @@ function renderGame(){setBg('board');
     if(C.blocked[c])cl+=' blk';
     if(C.clues.some(x=>x.t==='locked'&&x.v===C.room[c]))cl+=' lkd';
     d.className=cl+' fl'+C.roomIds[C.room[c]];d.dataset.i=c;
-    {const th=C.theme||'mansion';d.classList.add('tex');d.style.setProperty('--tex',`url(assets/floor_${th==='mansion'?'fl':th}${C.roomIds[C.room[c]]}.webp)`);d.style.setProperty('--tp',`${(k%3)*50}% ${(r%3)*50}%`);}
+    {const th=C.theme||'mansion';d.classList.add('tex');d.style.setProperty('--tex',`url(${AU('floor_'+(th==='mansion'?'fl':th)+C.roomIds[C.room[c]])})`);d.style.setProperty('--tp',`${(k%3)*50}% ${(r%3)*50}%`);}
     d.innerHTML=`${C.obj[c]?ART.objIcon(C.obj[c],c):''}${labelCell[C.room[c]]===c?`<span class="rlabel ${k>=n-1?'rr':''}">${SHORT[roomName(C,C.room[c])]||roomName(C,C.room[c])}</span>`:''}<span class="slot"></span>`;
     d.onpointerdown=e=>{e.preventDefault();onCell(c);};
     board.appendChild(d);
@@ -2475,6 +2475,20 @@ function trialEnd(){const r=S.run,k=r.theme;
 /* valoración: tras ganar una investigación (la 1ª y la 4ª), con el diálogo oficial de Google */
 function askReview(){const m=S.meta;if(!NATIVE||(m.rvw||0)>=2)return;if(m.wins!==1&&m.wins!==4)return;m.rvw=(m.rvw||0)+1;save();
   setTimeout(()=>{try{const P=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.InAppReview;if(P)P.requestReview();}catch(e){}},2600);}
+
+/* ===== paquetes de imágenes de escenarios (solo versión web) ===== */
+window.PK=window.PK||{};
+const PACKS=['pueblo','campamento','hotel','circo','zepelin','abadia'];
+const AU=n=>window.PK[n]||('assets/'+n+'.webp');
+function fixImg(im){const m=/^assets\/([^\/]+)\.webp$/.exec(im.getAttribute('src')||'');if(m&&window.PK[m[1]])im.src=window.PK[m[1]];}
+function fixImgs(root){if(root&&root.querySelectorAll)root.querySelectorAll('img[src^="assets/"]').forEach(fixImg);}
+if(!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform())){
+  try{new MutationObserver(ms=>{for(const m of ms)for(const nd of m.addedNodes){if(nd.nodeType!==1)continue;if(nd.tagName==='IMG')fixImg(nd);else fixImgs(nd);}}).observe(document.body,{childList:true,subtree:true});}catch(e){}
+  let pi=0;const nextPack=()=>{if(pi>=PACKS.length)return;const sc=document.createElement('script');sc.src='assets/pk_'+PACKS[pi++]+'.js';
+    sc.onload=()=>{fixImgs(document.body);document.querySelectorAll('.cell.tex').forEach(d=>{const v=d.style.getPropertyValue('--tex');const m=/assets\/([^)]+)\.webp/.exec(v);if(m&&window.PK[m[1]])d.style.setProperty('--tex',`url(${window.PK[m[1]]})`);});nextPack();};
+    sc.onerror=nextPack;document.head.appendChild(sc);};
+  setTimeout(nextPack,200);
+}
 
 /* ================= ARRANQUE ================= */
 document.addEventListener('visibilitychange',()=>{if(document.hidden)save();});
@@ -3765,7 +3779,7 @@ function renderGame(){setBg('board');
     if(C.blocked[c])cl+=' blk';
     if(C.clues.some(x=>x.t==='locked'&&x.v===C.room[c]))cl+=' lkd';
     d.className=cl+' fl'+C.roomIds[C.room[c]];d.dataset.i=c;
-    {const th=C.theme||'mansion';d.classList.add('tex');d.style.setProperty('--tex',`url(assets/floor_${th==='mansion'?'fl':th}${C.roomIds[C.room[c]]}.webp)`);d.style.setProperty('--tp',`${(k%3)*50}% ${(r%3)*50}%`);}
+    {const th=C.theme||'mansion';d.classList.add('tex');d.style.setProperty('--tex',`url(${AU('floor_'+(th==='mansion'?'fl':th)+C.roomIds[C.room[c]])})`);d.style.setProperty('--tp',`${(k%3)*50}% ${(r%3)*50}%`);}
     d.innerHTML=`${C.obj[c]?ART.objIcon(C.obj[c],c):''}${labelCell[C.room[c]]===c?`<span class="rlabel ${k>=n-1?'rr':''}">${SHORT[roomName(C,C.room[c])]||roomName(C,C.room[c])}</span>`:''}<span class="slot"></span>`;
     d.onpointerdown=e=>{e.preventDefault();onCell(c);};
     board.appendChild(d);
@@ -4361,6 +4375,20 @@ function trialEnd(){const r=S.run,k=r.theme;
 /* valoración: tras ganar una investigación (la 1ª y la 4ª), con el diálogo oficial de Google */
 function askReview(){const m=S.meta;if(!NATIVE||(m.rvw||0)>=2)return;if(m.wins!==1&&m.wins!==4)return;m.rvw=(m.rvw||0)+1;save();
   setTimeout(()=>{try{const P=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.InAppReview;if(P)P.requestReview();}catch(e){}},2600);}
+
+/* ===== paquetes de imágenes de escenarios (solo versión web) ===== */
+window.PK=window.PK||{};
+const PACKS=['pueblo','campamento','hotel','circo','zepelin','abadia'];
+const AU=n=>window.PK[n]||('assets/'+n+'.webp');
+function fixImg(im){const m=/^assets\/([^\/]+)\.webp$/.exec(im.getAttribute('src')||'');if(m&&window.PK[m[1]])im.src=window.PK[m[1]];}
+function fixImgs(root){if(root&&root.querySelectorAll)root.querySelectorAll('img[src^="assets/"]').forEach(fixImg);}
+if(!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform())){
+  try{new MutationObserver(ms=>{for(const m of ms)for(const nd of m.addedNodes){if(nd.nodeType!==1)continue;if(nd.tagName==='IMG')fixImg(nd);else fixImgs(nd);}}).observe(document.body,{childList:true,subtree:true});}catch(e){}
+  let pi=0;const nextPack=()=>{if(pi>=PACKS.length)return;const sc=document.createElement('script');sc.src='assets/pk_'+PACKS[pi++]+'.js';
+    sc.onload=()=>{fixImgs(document.body);document.querySelectorAll('.cell.tex').forEach(d=>{const v=d.style.getPropertyValue('--tex');const m=/assets\/([^)]+)\.webp/.exec(v);if(m&&window.PK[m[1]])d.style.setProperty('--tex',`url(${window.PK[m[1]]})`);});nextPack();};
+    sc.onerror=nextPack;document.head.appendChild(sc);};
+  setTimeout(nextPack,200);
+}
 
 /* ================= ARRANQUE ================= */
 document.addEventListener('visibilitychange',()=>{if(document.hidden)save();});
