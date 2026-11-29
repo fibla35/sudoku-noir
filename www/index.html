@@ -487,13 +487,13 @@ body.saver .cstars span.on{animation:none}
 
 .albnew{background:rgba(184,134,11,.15);border:1px dashed #8a6a20;border-radius:8px;padding:6px 10px;font-size:14px;color:#3a2a10;animation:rise .4s .6s both}
 .albbar{margin:2px 0 0}
-.albtabs{display:flex;gap:4px;overflow-x:auto;padding-bottom:2px}
-.albtabs button{flex:1 1 0;min-width:0;padding:6px 6px;border-radius:8px;border:1px solid rgba(120,90,50,.4);background:rgba(255,250,235,.45);color:#2a2018;font-weight:700;font-size:12px;line-height:1.1}
+.albtabs{display:flex;flex-wrap:wrap;gap:4px;padding-bottom:2px}
+.albtabs button{flex:1 0 22%;min-width:0;padding:6px 6px;border-radius:8px;border:1px solid rgba(120,90,50,.4);background:rgba(255,250,235,.45);color:#2a2018;font-weight:700;font-size:12px;line-height:1.1}
 .albtabs button small{display:block;font-weight:400;font-size:11px;color:#6d5d43}
 .albtabs button.on{background:linear-gradient(#e8c15a,#b8860b);border-color:#5a3a08}
 .albtabs button.on small{color:#3a2a10}
 .albtabs button.full:not(.on){border-color:#b8860b;box-shadow:inset 0 0 0 1px #e8c15a}
-.albgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.albgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .albcard{background:#f4ead2;border:1px solid #b9a27a;border-radius:4px;padding:5px 5px 4px;box-shadow:0 2px 4px rgba(0,0,0,.25);transform:rotate(-1deg);color:#2a2018;text-align:center}
 .albcard:nth-child(2n){transform:rotate(1.2deg)}
 .albcard:nth-child(3n){transform:rotate(-.4deg)}
@@ -575,6 +575,10 @@ body.tutmode #app{padding-top:118px}
 #coach{max-height:112px}
 #coach:has(#coachN){max-height:none}
 
+body[data-bg=menu][data-th=pueblo]::before{background-image:linear-gradient(180deg,rgba(0,0,0,.25) 0%,rgba(0,0,0,0) 26%,rgba(5,6,10,0) 48%,rgba(5,6,10,.82) 70%,rgba(5,6,10,.96) 100%),url(assets/bg_pueblo.webp)}
+body[data-bg=menu][data-th=campamento]::before{background-image:linear-gradient(180deg,rgba(0,0,0,.25) 0%,rgba(0,0,0,0) 26%,rgba(5,6,10,0) 48%,rgba(5,6,10,.82) 70%,rgba(5,6,10,.96) 100%),url(assets/bg_ca.webp)}
+.rulebox{margin-top:8px;background:rgba(110,23,23,.1);border-left:3px solid #8b1a1a;padding:7px 10px;font-size:14px}
+
 </style>
 </head>
 <body>
@@ -631,6 +635,43 @@ const OBJ={
  billar:{adj:'junto a la mesa de billar',has:'una mesa de billar',one:1},
  escritorio:{adj:'junto a un escritorio',has:'un escritorio'},
  globo:{adj:'junto al globo terráqueo',has:'un globo terráqueo',one:1},
+ /* pueblo */
+ fuente:{adj:'junto a la fuente',has:'una fuente',one:1},
+ carro:{adj:'junto a un carro de heno',has:'un carro de heno'},
+ bancop:{adj:'junto a un banco de hierro',has:'un banco de hierro'},
+ farola:{adj:'junto a una farola',has:'una farola'},
+ altar:{adj:'junto al altar',has:'un altar',one:1},
+ bancoi:{adj:'junto a un banco de iglesia',has:'un banco de iglesia'},
+ confesionario:{adj:'junto al confesionario',has:'un confesionario',one:1},
+ campana:{adj:'junto a la campana',has:'una campana',one:1},
+ tonel:{adj:'junto a un tonel de vino',has:'un tonel de vino'},
+ mesat:{adj:'junto a una mesa de taberna',has:'una mesa de taberna'},
+ archivo:{adj:'junto al archivador',has:'un archivador'},
+ fragua:{adj:'junto a la fragua',has:'una fragua',one:1},
+ muela:{adj:'junto a la piedra de molino',has:'una piedra de molino',one:1},
+ sacos:{adj:'junto a unos sacos de harina',has:'sacos de harina'},
+ paja:{s:1,on:'sobre un montón de paja',has:'un montón de paja'},
+ farolillos:{s:1,on:'sobre unos farolillos caídos',has:'farolillos caídos'},
+ vino:{s:1,on:'sobre un charco de vino',has:'un charco de vino'},
+ estera:{s:1,on:'sobre una estera de esparto',has:'una estera'},
+ /* campamento */
+ hoguera:{adj:'junto a la hoguera',has:'una hoguera',one:1},
+ lena:{adj:'junto a la pila de leña',has:'una pila de leña'},
+ tronco:{adj:'junto a un tronco caído',has:'un tronco caído'},
+ tienda:{adj:'junto a una tienda de campaña',has:'una tienda de campaña'},
+ catre:{adj:'junto a un catre',has:'un catre'},
+ canoa:{adj:'junto a una canoa',has:'una canoa'},
+ canas:{adj:'junto a las cañas de pescar',has:'cañas de pescar'},
+ cebo:{adj:'junto al barril de cebo',has:'un barril de cebo'},
+ totem:{adj:'junto al tótem',has:'un tótem',one:1},
+ oso:{adj:'junto al oso disecado',has:'un oso disecado',one:1},
+ camara:{adj:'junto a la cámara de fotos',has:'una cámara de fotos',one:1},
+ arbusto:{adj:'junto a un arbusto',has:'un arbusto'},
+ farol:{adj:'junto a un farol',has:'un farol'},
+ pielc:{s:1,on:'sobre una piel de ciervo',has:'una piel de ciervo'},
+ hojas:{s:1,on:'sobre un montón de hojas secas',has:'hojas secas'},
+ mapa:{s:1,on:'sobre un mapa desplegado',has:'un mapa'},
+ barro:{s:1,on:'sobre un charco de barro',has:'un charco de barro'},
  /* mina */
  vagoneta:{adj:'junto a una vagoneta',has:'una vagoneta'},
  rocas:{adj:'junto a unas rocas',has:'unas rocas'},
@@ -664,8 +705,19 @@ const THEMES={
  mina:{name:'La Mina Abandonada',tag:'Gales · 1929',
   rooms:{1:['la','Entrada'],2:['el','Pozo'],3:['la','Galería'],4:['el','Polvorín'],5:['el','Taller'],6:['el','Barracón']},
   furn:{1:['vagoneta','cajas','vagoneta'],2:['cabrestante','rocas','jaula'],3:['pilar','rocas','pilar'],4:['dinamita','cajas','dinamita'],5:['yunque','barril','comoda'],6:['litera','estufa','butaca']},
-  stand:['railes','tablon','cuerda','charco']}
+  stand:['railes','tablon','cuerda','charco']},
+ pueblo:{name:'El Pueblo',tag:'San Lorenzo de la Sierra · 1925',rule:'liar',
+  rules:'<b>Habladurías:</b> en el pueblo todos hablan… y el asesino <b>miente</b>. Su pista es falsa; las de los demás, verdad.',
+  rooms:{1:['la','Plaza'],2:['la','Iglesia'],3:['la','Taberna'],4:['el','Ayuntamiento'],5:['la','Herrería'],6:['el','Molino']},
+  furn:{1:['fuente','carro','bancop','farola'],2:['altar','bancoi','confesionario','campana'],3:['tonel','mesat','tonel'],4:['escritorio','archivo','bancop'],5:['yunque','fragua','carro'],6:['muela','sacos','sacos']},
+  stand:['paja','farolillos','vino','estera']},
+ campamento:{name:'El Campamento',tag:'Lago Cuervo · 1931',rule:'diag',
+  rules:'<b>Huellas:</b> en el barro se ve quién estaba <b>en diagonal</b> junto a quién: en una de las 4 casillas que tocan su esquina.',
+  rooms:{1:['la','Hoguera'],2:['la','Cabaña del guía'],3:['el','Embarcadero'],4:['las','Tiendas'],5:['el','Comedor'],6:['el','Bosque']},
+  furn:{1:['hoguera','tronco','lena'],2:['oso','camara','estufa','catre'],3:['canoa','canas','cebo'],4:['tienda','catre','baul'],5:['mesa','estufa','farol'],6:['arbusto','tronco','totem']},
+  stand:['pielc','hojas','mapa','barro']}
 };
+
 
 function nbrs(c,n){const r=Math.floor(c/n),k=c%n,o=[];if(r>0)o.push(c-n);if(r<n-1)o.push(c+n);if(k>0)o.push(c-1);if(k<n-1)o.push(c+1);return o;}
 
@@ -700,13 +752,18 @@ function unaryOK(cl,c,C){
     case'colHas':{const k=c%n;for(let r=0;r<n;r++)if(C.obj[r*n+k]===cl.v)return true;return false;}
     case'edge':{const r=Math.floor(c/n),k=c%n;return r===0||k===0||r===n-1||k===n-1;}
     case'inner':{const r=Math.floor(c/n),k=c%n;return!(r===0||k===0||r===n-1||k===n-1);}
+    case'neg':return isUnary(cl.c)?!unaryOK(cl.c,c,C):true;
     default:return true;
   }
 }
-const isUnary=cl=>!(cl.t==='same'||cl.t==='alone'||cl.t==='valone'||cl.t==='rel'||cl.t==='some');
+const isUnary=cl=>cl.t==='neg'?isUnary(cl.c):!(cl.t==='same'||cl.t==='alone'||cl.t==='valone'||cl.t==='rel'||cl.t==='some'||cl.t==='diag');
+const isDiag=(a,b,n)=>Math.abs(Math.floor(a/n)-Math.floor(b/n))===1&&Math.abs(a%n-b%n)===1;
+const trueClues=C=>C.clues.filter(c=>!c.lie);
 function relOK(cl,cp,cq,n){const rp=Math.floor(cp/n),rq=Math.floor(cq/n),kp=cp%n,kq=cq%n;return cl.d==='N'?rp<rq:cl.d==='S'?rp>rq:cl.d==='W'?kp<kq:kp>kq;}
 function globalOK(cells,clues,C){
   for(const cl of clues){
+    if(cl.t==='neg'){if(!isUnary(cl.c)&&globalOK(cells,[cl.c],C))return false;continue;}
+    if(cl.t==='diag'&&!isDiag(cells[cl.p],cells[cl.q],C.n))return false;
     if(cl.t==='same'&&C.room[cells[cl.p]]!==C.room[cells[cl.q]])return false;
     if(cl.t==='rel'&&!relOK(cl,cells[cl.p],cells[cl.q],C.n))return false;
     if(cl.t==='some'&&!cells.some(c=>C.room[c]===cl.r&&C.obj[c]===cl.v))return false;
@@ -738,7 +795,7 @@ function propagate(C,clues,fixedInit){
   const roomsOf=p=>{const s=new Set();for(let c=0;c<M;c++)if(D[p][c])s.add(C.room[c]);return s;};
   const forcedRoom=p=>{const s=roomsOf(p);return s.size===1?[...s][0]:-1;};
   const fail={ok:false,contradiction:true};
-  const somes=clues.filter(c=>c.t==='some'),rels=clues.filter(c=>c.t==='rel'),sames=clues.filter(c=>c.t==='same'),alones=clues.filter(c=>c.t==='alone'),val=clues.some(c=>c.t==='valone');
+  const diags=clues.filter(c=>c.t==='diag'),somes=clues.filter(c=>c.t==='some'),rels=clues.filter(c=>c.t==='rel'),sames=clues.filter(c=>c.t==='same'),alones=clues.filter(c=>c.t==='alone'),val=clues.some(c=>c.t==='valone');
   let changed=true,guard=0;
   const rm=(p,c)=>{if(D[p][c]){D[p][c]=0;changed=true;}};
   while(changed&&guard++<400){
@@ -763,6 +820,8 @@ function propagate(C,clues,fixedInit){
       const lo=x=>Math.min(...x.map(f)),hi=x=>Math.max(...x.map(f));
       if(less){const mq=hi(aq),mp=lo(ap);for(const c of ap)if(f(c)>=mq)rm(rl.p,c);for(const c of aq)if(f(c)<=mp)rm(rl.q,c);}
       else{const mq=lo(aq),mp=hi(ap);for(const c of ap)if(f(c)<=mq)rm(rl.p,c);for(const c of aq)if(f(c)>=mp)rm(rl.q,c);}}
+    for(const g of diags){const ap=cand(g.p),aq=cand(g.q);if(!ap.length||!aq.length)return fail;
+      for(const c of ap)if(!aq.some(d=>isDiag(c,d,n)))rm(g.p,c);for(const c of aq)if(!ap.some(d=>isDiag(c,d,n)))rm(g.q,c);}
     for(const s of sames){const rp=roomsOf(s.p),rq=roomsOf(s.q);for(let c=0;c<M;c++){if(D[s.p][c]&&!rq.has(C.room[c]))rm(s.p,c);if(D[s.q][c]&&!rp.has(C.room[c]))rm(s.q,c);}}
     for(const a of alones){
       const fr=forcedRoom(a.p);
@@ -827,11 +886,13 @@ function makeCase(seed,cfg){
       for(const t of shuffle([...new Set([...Array(n).keys()].map(j=>obj[j*n+kk]).filter(t=>t&&!OBJ[t].s))],rng).slice(0,1))add({p,t:'colHas',v:t},1.5);
       for(const q of shuffle([...Array(P).keys()].filter(x=>x!==p),rng).slice(0,2)){const cq=cells[q],rq=Math.floor(cq/n),kq=cq%n;
         const ds=[];if(rr<rq)ds.push('N');if(rr>rq)ds.push('S');if(kk<kq)ds.push('W');if(kk>kq)ds.push('E');
-        if(ds.length)add({p,t:'rel',q,d:ds[Math.floor(rng()*ds.length)]},2.2);}
+        if(ds.length)add({p,t:'rel',q,d:ds[Math.floor(rng()*ds.length)]},cfg.rule==='liar'&&q===mIdx?7:2.2);}
+      if(cfg.rule==='liar'&&p!==mIdx&&p>0){const cq=cells[mIdx],rq=Math.floor(cq/n),kq=cq%n,ds=[];if(rr<rq)ds.push('N');if(rr>rq)ds.push('S');if(kk<kq)ds.push('W');if(kk>kq)ds.push('E');for(const d of ds)add({p,t:'rel',q:mIdx,d},4);}
       for(const o of shuffle([...Array(cfg.k).keys()].filter(x=>x!==R),rng).slice(0,2))add({p,t:'notRoom',v:o},1.1);
       if(obj[c]&&OBJ[obj[c]].s)add({p,t:'on',v:obj[c]},3.4);
       for(const t of new Set(nbrs(c,n).filter(d=>room[d]===R).map(d=>obj[d]).filter(t=>t&&!OBJ[t].s)))add({p,t:'adj',v:t},3);
       const ts=roomTypes[R];if(ts.length>=2){const a=shuffle(ts.slice(),rng);add({p,t:'has',v:[a[0],a[1]]},2.3);}
+      if(cfg.rule==='diag')for(let q=p+1;q<P;q++)if(isDiag(c,cells[q],n))add({p,t:'diag',q},5);
       if(p!==0&&p!==mIdx){
         const others=[];for(let q=1;q<P;q++)if(q!==p&&q!==mIdx&&room[cells[q]]===R)others.push(q);
         if(others.length)add({p,t:'same',q:others[0]},2);
@@ -842,15 +903,20 @@ function makeCase(seed,cfg){
     for(let r=0;r<cfg.k;r++){const ts=new Set();for(let p=0;p<P;p++){const c=cells[p];if(room[c]===r&&obj[c]&&OBJ[obj[c]].s)ts.add(obj[c]);}
       for(const t of ts)add({p:-1,t:'some',r,v:t},2.4);}
     const pick=list=>{let s=0;for(const x of list)s+=x.w;let r=rng()*s;for(const x of list){r-=x.w;if(r<=0)return x;}return list[list.length-1];};
+    const LIAR=cfg.rule==='liar';
+    if(LIAR){for(let i=pool.length-1;i>=0;i--)if(pool[i].p===mIdx)pool.splice(i,1);}
+    if(cfg.rule==='diag'&&!pool.some(x=>x.t==='diag'))continue;
     let chosen=[{p:0,t:'valone'}];
     const gen=pool.filter(x=>x.p===-1);if(gen.length&&rng()<0.75)chosen.push(pick(gen));
-    for(let p=1;p<P;p++){const own=pool.filter(x=>x.p===p);chosen.push(pick(own));}
+    for(let p=1;p<P;p++){if(LIAR&&p===mIdx)continue;const own=pool.filter(x=>x.p===p);chosen.push(pick(own));}
+    if(cfg.rule==='diag'&&!chosen.some(x=>x.t==='diag'))chosen.push(pick(pool.filter(x=>x.t==='diag')));
     let left=pool.filter(x=>!chosen.includes(x)),solved=propagate(C,chosen).ok,g=0;
     while(!solved&&left.length&&g++<60){const x=pick(left);chosen.push(x);left=left.filter(y=>y!==x);solved=propagate(C,chosen).ok;}
-    if(!solved)continue;
+    if(!solved){if(typeof DBG!=='undefined')DBG.uns++;continue;}
     // minimizar
     for(const x of shuffle(chosen.slice(),rng)){
       if(x.t==='valone')continue;
+      if(x.t==='diag'&&chosen.filter(y=>y.t==='diag').length<=1)continue;
       if(x.p>0&&chosen.filter(y=>y.p===x.p).length<=1)continue;
       const test=chosen.filter(y=>y!==x);
       if(propagate(C,test).ok)chosen=test;
@@ -858,23 +924,43 @@ function makeCase(seed,cfg){
     // pistas extra (casos fáciles)
     left=pool.filter(x=>!chosen.includes(x));
     for(let e=0;e<(cfg.extra||0)&&left.length;e++){const x=pick(left);chosen.push(x);left=left.filter(y=>y!==x);}
+    if(LIAR){const m=mIdx,cm=cells[m],R=room[cm],rr=Math.floor(cm/n),kk=cm%n;
+      const others=shuffle([...Array(cfg.k).keys()].filter(x=>x!==R),rng);
+      const opts=[{p:m,t:'notRoom',v:vr},{p:m,t:'notRoom',v:vr},{p:m,t:'room',v:others[0]}];
+      const edge=rr===0||kk===0||rr===n-1||kk===n-1;opts.push({p:m,t:edge?'inner':'edge'});
+      chosen.push(Object.assign(opts[Math.floor(rng()*opts.length)],{lie:1,w:0}));}
     chosen.sort((a,b)=>a.p-b.p||(a.t==='valone'?-1:0));
     C.clues=chosen.map(({w,...r})=>r);
-    C.order=propagate(C,C.clues).order;
+    if(LIAR&&!liarUnique(C)){if(typeof DBG!=='undefined')DBG.lu++;continue;}
+    C.order=propagate(C,trueClues(C)).order;
     return C;
   }
   return null;
 }
 
+/* ---------- regla «mentiroso»: solo un sospechoso puede ser el que miente ---------- */
+function liarUnique(C){
+  const P=C.np;
+  for(let q=1;q<P;q++){
+    if(q===C.murderer)continue;
+    const set=[];for(const cl of C.clues){const c=Object.assign({},cl);delete c.lie;if(cl.p===q)set.push({p:q,t:'neg',c});else set.push(c);}
+    set.push({p:q,t:'same',q:0});
+    if(q!==C.murderer&&propagate(C,set.filter(c=>c.t!=='neg')).contradiction)continue;
+    const k=countSolutions(C,set,2);
+    if(q===C.murderer){if(k!==1)return false;}else if(k>0)return false;
+  }
+  return true;
+}
+
 /* ---------- pista inteligente: siguiente persona deducible ---------- */
 function findHint(C,placed){
-  const res=propagate(C,C.clues,placed);
+  const res=propagate(C,trueClues(C),placed);
   const next=res.order.find(p=>placed[p]<0);
   if(next!==undefined)return{p:next,c:C.cells[next]};
   const any=placed.findIndex(x=>x<0);
   return any>=0?{p:any,c:C.cells[any]}:null;
 }
-if(typeof module!=='undefined')module.exports={THEMES,makeCase,propagate,countSolutions,findHint,unaryOK,globalOK,relOK,OBJ,RNG,hashStr,nbrs};
+if(typeof module!=='undefined')module.exports={trueClues,liarUnique,isDiag,THEMES,makeCase,propagate,countSolutions,findHint,unaryOK,globalOK,relOK,OBJ,RNG,hashStr,nbrs};
 
 const PIMG={};
 /* ================= ARTE (SVG vectorial propio) ================= */
@@ -932,7 +1018,7 @@ const P={
   front:''}
 };
 const AS='assets/';
-[1,2,3,4,5,6].forEach(k=>PIMG[k]=AS+'p_s'+k+'.webp');PIMG[7]=AS+'prof.webp';
+[1,2,3,4,5,6].forEach(k=>PIMG[k]=AS+'p_s'+k+'.webp');for(let i=0;i<8;i++){PIMG[37+i]=AS+'p_pu'+(i+1)+'.webp';PIMG[45+i]=AS+'p_ca'+(i+1)+'.webp';}PIMG[7]=AS+'prof.webp';
 ['t1','t2','t3','t4','t5','t6','b1','b2','b3','b4','b5','b6','m1','m2','m3','m4','m5','m6','g1','g2','g3','g4','g5','g6','g7','g8'].forEach((k,i)=>PIMG[8+i]=AS+'p_'+k+'.webp');
 const DUMMY={34:['#7a1c1c','#3a0c0c','#c0392b'],35:['#1f3f73','#0c1a33','#3b6fb6'],36:['#2f5d3a','#11261a','#4f9a5f']};
 function portrait(d,cls=''){
@@ -1007,6 +1093,8 @@ const OA={
 let CUR_TH='mansion';const setTheme=t=>{CUR_TH=t||'mansion';};
 const TOBJ={tren:new Set(['caldera','carbonera','litera','maletas','baul','sofa','banco','mesa','estufa','alfombra','carbon','periodico','charco','armadura','biombo','lampara']),
  barco:new Set(['timon','motor','bote','cajas','litera','baul','piano','mesa','tumbona','cuerda','red','charco','alfombra','billar','escritorio','globo']),
+ pueblo:new Set(['fuente','carro','bancop','farola','altar','bancoi','confesionario','campana','tonel','mesat','escritorio','archivo','yunque','fragua','muela','sacos','paja','farolillos','vino','estera']),
+ campamento:new Set(['hoguera','lena','tronco','tienda','catre','baul','canoa','canas','cebo','mesa','estufa','totem','oso','camara','arbusto','farol','pielc','hojas','mapa','barro']),
  mina:new Set(['vagoneta','rocas','pilar','dinamita','cabrestante','yunque','estufa','litera','cajas','railes','tablon','cuerda','charco','jaula','butaca','comoda'])};
 const XOBJ=new Set(['piel','cojin','naipes','libro','partitura']);
 const OBJIMG=new Set(['estanteria','mesa','barril','cama','armario','piano','chimenea','reloj','sofa','alfombra','silla','charco','cristales']);
@@ -1066,9 +1154,9 @@ const SCN={
  mina:()=>`<svg viewBox="0 0 160 110" class="mansion" aria-hidden="true"><rect width="160" height="110" fill="#1a2238"/><circle cx="130" cy="22" r="11" fill="#efe6c8"/><circle cx="125" cy="19" r="11" fill="#1a2238"/><path d="M0 60l30-24 26 12 30-26 34 22 40-10v76H0z" fill="#0b0e18"/><path d="M52 104V72q28-26 56 0v32z" fill="#000"/><path d="M52 72q28-26 56 0" stroke="#6a4a2a" stroke-width="5" fill="none"/><path d="M56 74v30M104 74v30" stroke="#6a4a2a" stroke-width="5"/><path d="M60 104l8-18h24l8 18" stroke="#5a5a62" stroke-width="2" fill="none"/><rect x="70" y="86" width="20" height="10" fill="#3a2a1a"/><circle cx="80" cy="66" r="3" fill="#f5c862"/><circle cx="80" cy="66" r="10" fill="#f5c862" opacity=".15"/><rect y="104" width="160" height="6" fill="#06070c"/></svg>`
 };
 
-const SCIMG={mansion:'photo_fachada',tren:'bg_tren',barco:'bg_barco',mina:'photo_mina_scene'};
+const SCIMG={mansion:'photo_fachada',tren:'bg_tren',barco:'bg_barco',mina:'photo_mina_scene',pueblo:'photo_pu_scene',campamento:'photo_ca_scene'};
 const scene=th=>`<img class="scnimg" src="${AS}${SCIMG[th||'mansion']||SCIMG.mansion}.webp" alt="">`;
-const placePhoto=(d,th)=>(!th||th==='mansion')?`<img class="plc photo" src="${AS}photo_room${d}.webp" alt="">`:(th==='mina'||th==='tren'||th==='barco')?`<img class="plc photo" src="${AS}photo_${th}${d}.webp" alt="">`:place(d,th);
+const placePhoto=(d,th)=>(!th||th==='mansion')?`<img class="plc photo" src="${AS}photo_room${d}.webp" alt="">`:(th==='mina'||th==='tren'||th==='barco'||th==='pueblo'||th==='campamento')?`<img class="plc photo" src="${AS}photo_${th}${d}.webp" alt="">`:place(d,th);
 const RIMG=new Set(['lupa','cafe','placa','soplon','contable','racha','botiquin','libreta','instinto']);const RIMG2={interrogatorio:'ui_m_bulb',sabueso:'ui_m_dog'};
 const relic=k=>RIMG.has(k)?`<img src="${AS}relic_${k}.webp" alt="">`:RIMG2[k]?`<img src="${AS}${RIMG2[k]}.webp" alt="">`:null;
 const img=(n,cls='')=>`<img class="${cls}" src="${AS}${n}.webp" alt="" draggable="false">`;
@@ -1083,17 +1171,22 @@ const SUS=[null,{n:'Bruno',r:'mayordomo',a:'el'},{n:'Elvira',r:'condesa',a:'la'}
  /* barco 14-19 */{n:'Mortimer',r:'capitán',a:'el'},{n:'Billy',r:'marinero',a:'el'},{n:'Ruby',r:'cantante',a:'la'},{n:'Rockwell',r:'millonario',a:'el'},{n:'Molly',r:'camarera',a:'la'},{n:'Grady',r:'fogonero',a:'el'},
  /* mina 20-25 */{n:'Davies',r:'capataz',a:'el'},{n:'Owen',r:'minero',a:'el'},{n:'Ada',r:'ingeniera',a:'la'},{n:'Rhian',r:'telegrafista',a:'la'},{n:'Gwen',r:'cocinera',a:'la'},{n:'Abe',r:'buscador de oro',a:'el'},
  /* invitados mansión 26-33 */{n:'Agnes',r:'ama de llaves',a:'el',f:1},{n:'Fred',r:'chófer',a:'el'},{n:'Hale',r:'médico',a:'el'},{n:'Rose',r:'viuda',a:'la'},{n:'Bastien',r:'pintor',a:'el'},{n:'Ignacio',r:'sacerdote',a:'el'},{n:'Hunt',r:'cazador',a:'el'},{n:'Nick',r:'periodista',a:'el'},
- /* maniquíes de la academia (solo tutorial) 34-36 */{n:'Rojo',r:'maniquí',a:'el'},{n:'Azul',r:'maniquí',a:'el'},{n:'Verde',r:'maniquí',a:'el'}];
-const CAST_T={mansion:[1,2,3,4,5,6],tren:[8,9,10,11,12,13],barco:[14,15,16,17,18,19],mina:[20,21,22,23,24,25]};
+ /* maniquíes de la academia (solo tutorial) 34-36 */{n:'Rojo',r:'maniquí',a:'el'},{n:'Azul',r:'maniquí',a:'el'},{n:'Verde',r:'maniquí',a:'el'},
+ /* pueblo 37-44 */{n:'Don Anselmo',r:'alcalde',a:'el'},{n:'Padre Ramiro',r:'cura',a:'el'},{n:'Lola',r:'tabernera',a:'la'},{n:'Ginés',r:'herrero',a:'el'},{n:'Clara',r:'maestra',a:'la'},{n:'Don Fermín',r:'boticario',a:'el'},{n:'Tío Blas',r:'pastor',a:'el'},{n:'Doña Remedios',r:'viuda',a:'la'},
+ /* campamento 45-52 */{n:'Hank',r:'guía',a:'el'},{n:'Martha',r:'cocinera',a:'la'},{n:'Elliot',r:'fotógrafo',a:'el'},{n:'Iris',r:'ornitóloga',a:'la'},{n:'Bjorn',r:'leñador',a:'el'},{n:'Daisy',r:'monitora',a:'la'},{n:'Cole',r:'cazador furtivo',a:'el'},{n:'Whitaker',r:'médico',a:'el'}];
+const CAST_T={mansion:[1,2,3,4,5,6],tren:[8,9,10,11,12,13],barco:[14,15,16,17,18,19],mina:[20,21,22,23,24,25],pueblo:[37,38,39,40,41,42],campamento:[45,46,47,48,49,50]};
 const GUESTS=[26,27,28,29,30,31,32,33];
+const GUESTS_T={mansion:GUESTS,pueblo:[43,44],campamento:[51,52]};
 const PLC=[null,{n:'Biblioteca',a:'la'},{n:'Comedor',a:'el'},{n:'Invernadero',a:'el'},{n:'Bodega',a:'la'},{n:'Dormitorio',a:'el'},{n:'Salón',a:'el'}];
 const plc=(th,id)=>{const r=THEMES[th||'mansion'].rooms[id];return{a:r[0],n:r[1]};};
-const THEME_ORDER=['mansion','tren','barco','mina'];
+const THEME_ORDER=['mansion','tren','barco','mina','pueblo','campamento'];
 const THEME_INFO={
  mansion:{price:0,blurb:'La familia Ashford se reúne en su mansión. Seis sospechosos, demasiados secretos.'},
  tren:{price:1.99,blurb:'Un tren de lujo atraviesa Europa de noche. Nadie baja hasta la próxima estación.'},
  barco:{price:1.99,blurb:'En mitad del Atlántico no hay escapatoria. El asesino viaja a bordo.'},
- mina:{price:1.99,blurb:'Una mina cerrada desde el derrumbe. Alguien ha vuelto a bajar.'}
+ mina:{price:1.99,blurb:'Una mina cerrada desde el derrumbe. Alguien ha vuelto a bajar.'},
+ pueblo:{price:1.99,isnew:1,blurb:'Fiestas en un pueblo de la sierra. Todos se conocen… y alguien miente.'},
+ campamento:{price:1.99,isnew:1,blurb:'Un campamento junto a un lago de montaña. Las huellas en el barro lo cuentan todo.'}
 };
 const CASES_MANSION=[
  ['El collar de perlas','Su collar de perlas ha desaparecido.'],
@@ -1115,6 +1208,8 @@ const CASES_T={mansion:CASES_MANSION,
  tren:[['Billete de ida','Lo encontraron con un billete de ida en la mano.'],['El túnel de los Alpes','Las luces se apagaron al entrar en el túnel.'],['Parada no prevista','El tren frenó en seco en mitad de la nada.'],['El revisor ausente','El revisor no aparece desde la última estación.'],['Equipaje perdido','Una maleta con sus iniciales ha desaparecido.'],['Café para dos','En su mesa había dos tazas de café... y solo un viajero.'],['Telegrama urgente','Recibió un telegrama justo antes de cenar.'],['La ventanilla abierta','Alguien abrió la ventanilla con un frío de muerte.'],['El vagón cerrado','El vagón estaba cerrado por dentro.'],['Humo en la locomotora','Un humo negro salió de la locomotora a medianoche.']],
  barco:[['Hombre al agua','Se oyó un grito en cubierta y luego un chapuzón.'],['El iceberg','Mientras todos miraban el iceberg, alguien actuó.'],['Baile de máscaras','Nadie reconocía a nadie en el baile de máscaras.'],['El camarote 13','Llevaba días sin salir del camarote 13.'],['Niebla en el Atlántico','Una niebla espesa cubrió el barco esa noche.'],['La sirena del barco','La sirena sonó tres veces sin motivo.'],['El collar del capitán','El capitán custodiaba un collar de diamantes.'],['Polizón a bordo','Alguien viaja escondido en la bodega.'],['Tormenta de medianoche','La tormenta zarandeó el barco durante horas.'],['El último brindis','Brindó por la llegada a Nueva York... y no llegó.']],
  mina:[['El derrumbe','La galería principal se derrumbó hace años. Ahora, un cuerpo.'],['Fiebre del oro','Alguien encontró oro y no quiso compartirlo.'],['Grisú','Olía a gas en el pozo esa mañana.'],['El último turno','Nadie volvió del último turno.'],['La lámpara apagada','Su lámpara de carburo estaba apagada a propósito.'],['Mapa del filón','Llevaba encima el mapa de un filón secreto.'],['La vagoneta','Una vagoneta bajó sola por los raíles.'],['Dinamita húmeda','La dinamita del polvorín estaba mojada.'],['El canario mudo','El canario de la mina dejó de cantar.'],['Pozo sin fondo','Un ruido metálico subió desde el fondo del pozo.']]};
+CASES_T.pueblo=[['La verbena','Cayó en plena verbena, entre música y farolillos.'],['Las campanas','Las campanas sonaron a medianoche sin que nadie las tocara.'],['Vino envenenado','Bebió de un porrón que no era el suyo.'],['La herencia del indiano','El indiano había vuelto de América con una fortuna.'],['Un forastero en el pueblo','Llegó en la diligencia de la tarde y ya no se fue.'],['La procesión','Todos miraban la procesión cuando ocurrió.'],['Secreto de confesión','Alguien sabe la verdad y no puede contarla.'],['Carta al alcalde','Una carta anónima amenazaba con contarlo todo.'],['La partida de mus','La partida de cartas de la taberna acabó a gritos.'],['El molino parado','La rueda del molino se detuvo de golpe.']];
+CASES_T.campamento=[['Huellas en el barro','Unas huellas de bota rodean el cuerpo.'],['La canoa a la deriva','Su canoa apareció vacía en mitad del lago.'],['Fuego de campamento','Mientras todos cantaban junto a la hoguera…'],['El oso','Todos culparon al oso. Pero el oso no deja huellas de bota.'],['Niebla en el lago','Al amanecer, la niebla lo cubría todo.'],['La foto revelada','En una fotografía aparece alguien que no debería estar.'],['Tormenta en la montaña','La tormenta dejó el campamento aislado.'],['El mapa del lago','Llevaba encima un viejo mapa con una cruz marcada.'],['El silbato','Se oyó un silbato en el bosque y luego, silencio.'],['La olla de la cena','Alguien echó algo en la olla de la cena.']];
 const CASES=CASES_MANSION;
 const MODIMG={reloj:'sand',apagon:'candleoff',profesor:'cap'};const modE=k=>MODIMG[k]?ART.icon(MODIMG[k],'modic'):MODS[k].e;
 const MODS={
@@ -1213,7 +1308,7 @@ const RAW={};let idleT=0;
 function idleAudio(){clearTimeout(idleT);if(musicOn||!AC)return;idleT=setTimeout(()=>{if(!musicOn&&AC&&AC.state==='running'){try{AC.suspend();}catch(e){}}},4000);}
 function loadSounds(){if(sndLoading||!AC)return;sndLoading=true;
   const get=k=>fetch('assets/snd/'+k+'.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer();});
-  ['music_menu','music_case','music_boss','music_mist2','music_anim','music_pista','music_fria','music_engr','music_haba','music_abad','music_circo','music_zep'].forEach(k=>get(k).then(ab=>{RAW[k]=ab;if(musicOn)playTrack();}).catch(()=>{}));
+  ['music_menu','music_case','music_boss','music_mist2','music_anim','music_pista','music_fria','music_engr','music_haba','music_abad','music_circo','music_zep','music_pueblo','music_campamento'].forEach(k=>get(k).then(ab=>{RAW[k]=ab;if(musicOn)playTrack();}).catch(()=>{}));
   Object.keys(SNDV).forEach(k=>get(k).then(b=>new Promise((ok,ko)=>AC.decodeAudioData(b,ok,ko))).then(buf=>{SB[k]=buf;}).catch(()=>{}));}
 function playBuf(k){const b=SB[k];if(!b)return false;idleAudio();try{const s=AC.createBufferSource(),g=AC.createGain();s.buffer=b;g.gain.value=SNDV[k]||.6;s.connect(g);g.connect(SFX);s.start();}catch(e){return false;}return true;}
 function play(fn){if(!on('sound'))return;if(!ac())return;if(CURS&&playBuf(CURS))return;idleAudio();try{fn(AC.currentTime);}catch(e){}}
@@ -1248,8 +1343,8 @@ function ramp(g,v,t){g.gain.cancelScheduledValues(AC.currentTime);g.gain.setValu
 /* música: varias pistas grabadas según la pantalla (menú, caso, caso final) */
 let wantTrack='menu',curTrack=null;
 const DEF_T='auto';
-const THEME_T={mansion:'fria',tren:'engr',barco:'haba',mina:'abad',circo:'circo',zepelin:'zep',abadia:'abad'};
-const themeNow=()=>{try{if(S.daily&&S.daily.active)return THEME_ORDER[dailyNumber()%4];return (S.run&&S.run.theme)||S.meta.theme||'mansion';}catch(e){return 'mansion';}};
+const THEME_T={mansion:'fria',tren:'engr',barco:'haba',mina:'abad',pueblo:'pueblo',campamento:'campamento',circo:'circo',zepelin:'zep',abadia:'abad'};
+const themeNow=()=>{try{if(S.daily&&S.daily.active)return THEME_ORDER[dailyNumber()%THEME_ORDER.length];return (S.run&&S.run.theme)||S.meta.theme||'mansion';}catch(e){return 'mansion';}};
 const MUSICS=[['auto','Según el escenario','cada mapa con su música'],['fria','Pista fría','pizzicato y vibráfono'],['engr','Engranajes','tic-tac retro, animada'],['haba','Habanera del sospechoso','ritmo de habanera'],['abad','Bajo la nieve','órgano y coro grave'],['zep','Sobre las nubes','arpa y clarinete'],['circo','Circo en la niebla','vals con organillo'],['pista','Tras la pista','suave, de fondo'],['case','Pasos en la sombra','misterio clásico'],['mist2','Niebla','más misterio'],['anim','Persecución','más animada'],['menu','Mansión 1926','misterio elegante']];
 const hasT=t=>!!(RAW['music_'+t]||SB['music_'+t]);
 let PREV=null;
@@ -1563,9 +1658,12 @@ function renderMap(){setBg('desk');
 
 /* ---------- generación de casos ---------- */
 const VICTIMS_T={tren:['el conde Orlov','la baronesa Kessler','el diplomático Moreau','el banquero Hans','la cantante Vera Lind','el anticuario Petrov','el señor Bellamy','la princesa Irina'],barco:['el contramaestre Harlow','la heredera Astor','el armador Whitby','el sobrecargo Finch','la condesa Rossi','el banquero Gould','el doctor Pierce','la señorita Dawn'],mina:['el notario Evans','el ingeniero Morgan','el dueño Llewellyn','la viuda Price','el geólogo Hughes','el contable Jenkins','el cartero Owen','la maestra Bevan']};
+VICTIMS_T.pueblo=['el notario Benavides','la señorita Inés de Lara','el sereno Paco','el forastero Garmendia','el sacristán Ciriaco','la curandera Tomasa','el indiano Don Julián','el recaudador Peláez'];
+VICTIMS_T.campamento=['el millonario Vandermeer','la cantante Lily Brooks','el guardabosques Harlan','el científico Albrecht','la heredera Celia Ward','el profesor Pemberton','el escritor Hollis','el piloto Jack Reyes'];
 const VICTIMS=['Lord Ashford','el notario Ferrán','Madame Duval','el banquero Soler','Lady Blackwood','el doctor Morel','el capitán Vance','la actriz Lola Vidal','el coleccionista Abad'];
 const VIC_IMG={};VICTIMS.forEach((v,k)=>VIC_IMG[v]=`assets/vic${k+1}.webp`);
 [['tren',3,'v_tren3'],['tren',4,'v_tren4'],['tren',5,'v_tren5'],['tren',6,'v_tren6'],['tren',7,'v_tren7'],['barco',0,'v_barco0'],['barco',4,'v_barco4'],['barco',5,'v_barco5'],['barco',6,'v_barco6'],['barco',7,'v_barco7'],['mina',0,'v_mina0'],['mina',1,'v_mina1'],['mina',5,'v_mina5'],['mina',6,'v_mina6'],['mina',7,'v_mina7'],['tren',0,'vt1'],['tren',1,'vt2'],['tren',2,'vt3'],['barco',1,'vb1'],['barco',2,'vb2'],['barco',3,'vb3'],['mina',2,'vm1'],['mina',4,'vm2'],['mina',3,'vm3']].forEach(([t,i,f])=>VIC_IMG[VICTIMS_T[t][i]]=`assets/p_${f}.webp`);
+['pueblo','campamento'].forEach((t,j)=>VICTIMS_T[t].forEach((v,i)=>VIC_IMG[v]=`assets/p_v${['pu','ca'][j]}${i+1}.webp`));
 function buildCase(seed,floor,daily,titleIdx,theme){
   theme=theme||'mansion';const TH=THEMES[theme],CS=CASES_T[theme],VS=VICTIMS_T[theme]||VICTIMS;
   const rng=RNG(seed^0x5bd1e995);
@@ -1576,12 +1674,13 @@ function buildCase(seed,floor,daily,titleIdx,theme){
   if(LV>=3&&!cfg.boss)cfg.mod=true;
   let mod=null;
   const BASE=CAST_T[theme]||CAST_T.mansion;
-  const pickCast=()=>{const out=Math.floor(rng()*6);const cs=(cfg.np===7&&!cfg.boss)?BASE.slice():BASE.filter((x,i)=>i!==out);if(theme==='mansion'&&rng()<.5){cs[Math.floor(rng()*cs.length)]=GUESTS[Math.floor(rng()*GUESTS.length)];}return cs;};
+  const pickCast=()=>{const out=Math.floor(rng()*6);const cs=(cfg.np===7&&!cfg.boss)?BASE.slice():BASE.filter((x,i)=>i!==out);const GT=GUESTS_T[theme];if(GT&&rng()<.5){cs[Math.floor(rng()*cs.length)]=GT[Math.floor(rng()*GT.length)];}return cs;};
   if(cfg.boss){cfg.cast=pickCast().concat(7);cfg.forceMurderer=7;mod='profesor';}
   else{cfg.cast=pickCast();
     if(cfg.mod){const pool=LV>=7?['reloj','apagon','apagon',null]:LV>=3?['reloj','reloj','apagon',null]:['reloj','apagon',null];mod=pool[Math.floor(rng()*pool.length)];}}
-  cfg.furn=TH.furn;cfg.stand=TH.stand;cfg.theme=theme;
+  cfg.furn=TH.furn;cfg.stand=TH.stand;cfg.theme=theme;cfg.rule=TH.rule||null;
   let C=null;for(let t=0;t<6&&!C;t++)C=makeCase((seed+t*104729)>>>0,cfg);
+  if(!C){cfg.rule=null;for(let t=6;t<12&&!C;t++)C=makeCase((seed+t*104729)>>>0,cfg);}
   const vName=VS[Math.floor(rng()*VS.length)];
   const meta={mod,floor,daily:!!daily,victim:vName,reveal:!!cfg.reveal};
   if(cfg.boss){meta.title='El Profesor';meta.story=`${cap(vName)} apareció sin vida. Todo apunta a que El Profesor ha preparado su crimen perfecto... pero necesitas pruebas.`;}
@@ -1633,6 +1732,7 @@ function clueText(cl,cs){
     case'has':return`En su sala había ${OBJ[cl.v[0]].has} y ${OBJ[cl.v[1]].has}.`;
     case'same':return`Estaba en la misma sala que ${pName(cs,cl.q)}.`;
     case'alone':return`Estaba ${person(cs,cl.p).f?'sola':'solo'} en su sala.`;
+    case'diag':return`Sus huellas acaban justo en diagonal a ${pName(cs,cl.q)}.`;
   }
   return'';
 }
@@ -1651,6 +1751,7 @@ function caseIntro(cs,go){
     </div>
     <div class="serif" style="font-size:12px;letter-spacing:2px;color:#8a7650;margin-top:10px">SOSPECHOSOS</div>
     <div class="tutpor" style="justify-content:flex-start">${sus}</div>
+    ${THEMES[cs.C.theme||'mansion'].rules&&!(cs.C.clues.length&&!cs.C.clues.some(c=>c.lie||c.t==='diag'))?`<div class="rulebox">${THEMES[cs.C.theme].rules}</div>`:''}
     ${MD?`<div style="margin-top:8px;background:rgba(160,120,60,.16);border-left:3px solid var(--gold2);padding:7px 10px;font-size:14px"><b>${modE(M.mod)} ${MD.n}:</b> ${MD.d}</div>`:''}
     <div style="font-size:13px;color:#6d5d43;margin-top:8px">Deduce dónde estaba cada uno: <b>nunca dos personas en la misma fila ni columna</b>, ni encima de un mueble. «Junto a» = casilla de al lado en la misma sala. El asesino es <b>el único que estaba a solas con la víctima</b>. El norte está arriba.</div>
   </div>
@@ -1665,7 +1766,7 @@ function basicDomain(cs,p){
   const C=cs.C,n=C.n,out=new Set();
   const rows=new Set(),cols=new Set();cs.placed.forEach((c,q)=>{if(c>=0&&q!==p){rows.add(Math.floor(c/n));cols.add(c%n);}});
   for(let c=0;c<n*n;c++){if(C.blocked[c]||rows.has(Math.floor(c/n))||cols.has(c%n))continue;
-    if(C.clues.every(cl=>cl.p!==p||!['row','col','room','notRoom','on','adj','has'].includes(cl.t)||unaryOK(cl,c,C)))out.add(c);}
+    if(C.clues.every(cl=>cl.p!==p||cl.lie||!['row','col','room','notRoom','on','adj','has'].includes(cl.t)||unaryOK(cl,c,C)))out.add(c);}
   return out;
 }
 function renderGame(){setBg('board');
@@ -1837,14 +1938,14 @@ function onHint(){
   const use=()=>{cs.hintsUsed=(cs.hintsUsed||0)+1;if(!daily)S.run.hints--;};
   // 1) choques de fila/columna o pistas propias incumplidas
   for(let p=0;p<C.np;p++){const c=cs.placed[p];if(c<0||cs.locked[p])continue;
-    const bad=C.clues.find(cl=>cl.p===p&&!['same','alone','valone','rel'].includes(cl.t)&&!unaryOK(cl,c,C));
+    const bad=C.clues.find(cl=>cl.p===p&&!cl.lie&&!['same','alone','valone','rel','diag'].includes(cl.t)&&!unaryOK(cl,c,C));
     if(bad){use();cs.selP=p;update();toast(`💡 Revisa a <b>${pName(cs,p)}</b>: donde está no cumple «${clueText(bad,cs)}»`,3600);save();return;}}
   // 2) alguien mal situado (sin decir dónde va)
   const wrong=[];for(let p=0;p<C.np;p++)if(cs.placed[p]>=0&&!cs.locked[p]&&cs.placed[p]!==C.cells[p])wrong.push(p);
   if(wrong.length){use();const p=wrong[0];cs.selP=p;update();toast(`💡 Algo no cuadra con <b>${pName(cs,p)}</b>. Vuelve a leer sus pistas y las de quienes le rodean.`,3600);save();return;}
   // 3) siguiente persona deducible: tacha lo que ya se puede descartar para ella
   const fixed=cs.placed.map((c,p)=>c>=0?c:-1);
-  const res=propagate(C,C.clues,fixed);
+  const res=propagate(C,trueClues(C),fixed);
   const p=res.order.find(q=>cs.placed[q]<0);
   if(p===undefined){toast('Ya tienes a todos. Si lo ves claro, ¡ACUSA! 🔎');return;}
   use();snap(cs);
@@ -1886,7 +1987,7 @@ function openAccuse(){
   };
 }
 /* ---------- Álbum de culpables ---------- */
-const ALB_PAGES=[['mansion','Mansión',[1,2,3,4,5,6,26,27,28,29,30,31,32,33]],['tren','Tren',CAST_T.tren],['barco','Barco',CAST_T.barco],['mina','Mina',CAST_T.mina],['prof','Profesor',[7]]];
+const ALB_PAGES=[['mansion','Mansión',[1,2,3,4,5,6,26,27,28,29,30,31,32,33]],['tren','Tren',CAST_T.tren],['barco','Barco',CAST_T.barco],['mina','Mina',CAST_T.mina],['pueblo','Pueblo',CAST_T.pueblo.concat(GUESTS_T.pueblo)],['campamento','Lago',CAST_T.campamento.concat(GUESTS_T.campamento)],['prof','Profesor',[7]]];
 const ALB_ALL=ALB_PAGES.flatMap(p=>p[2]);const ALB_BONUS=25;
 const albName=p=>p[0]==='prof'?'Archienemigo':THEMES[p[0]].name;
 const caught=id=>(S.meta.caught||{})[id];
@@ -2137,7 +2238,7 @@ function dailyNumber(){const d0=new Date(2026,0,1),d=new Date();d.setHours(0,0,0
 function startDaily(){
   const t=today(),res=S.meta.daily.results[t];
   if(res){showDailyResult(res);return;}
-  if(!S.daily||S.daily.date!==t){const B=buildCase(hashStr('noir-'+t),6,true,undefined,THEME_ORDER[dailyNumber()%4]);S.daily={date:t,active:true,cs:newCaseState(B)};}
+  if(!S.daily||S.daily.date!==t){const B=buildCase(hashStr('noir-'+t),6,true,undefined,THEME_ORDER[dailyNumber()%THEME_ORDER.length]);S.daily={date:t,active:true,cs:newCaseState(B)};}
   S.daily.active=true;save();
   if(S.daily.cs.elapsed===0)caseIntro(S.daily.cs,renderGame);else renderGame();
 }
@@ -2218,15 +2319,16 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)audioPause(
 try{const A=capApp();if(A&&A.addListener){A.addListener('backButton',onBack);A.addListener('pause',audioPause);A.addListener('resume',audioResume);}}catch(e){}
 
 /* ================= TIENDA: expansiones de pago (Google Play) ================= */
-const PID={tren:'exp_tren',barco:'exp_barco',mina:'exp_mina',pack:'pack_completo'};
-const PRICE_FB={tren:'1,99 €',barco:'1,99 €',mina:'1,99 €',pack:'3,99 €'};
+const EXPS=THEME_ORDER.filter(k=>THEME_INFO[k].price);
+const PID={tren:'exp_tren',barco:'exp_barco',mina:'exp_mina',pueblo:'exp_pueblo',campamento:'exp_campamento',pack:'pack_completo'};
+const PRICE_FB={tren:'1,99 €',barco:'1,99 €',mina:'1,99 €',pueblo:'1,99 €',campamento:'1,99 €',pack:'5,99 €'};
 const PAYWALL=()=>NATIVE;
 let OWNED={};try{OWNED=JSON.parse(localStorage.getItem('sn_owned')||'{}')||{};}catch(e){}
 const owns=k=>!k||k==='mansion'||!THEME_INFO[k]||!THEME_INFO[k].price||!PAYWALL()||!!OWNED[k];
 const trialLeft=k=>!owns(k)&&!((S.meta.trials||{})[k]);
 const storeApi=()=>window.CdvPurchase&&window.CdvPurchase.store;
 function priceOf(k){try{const st=storeApi();const p=st&&st.get(PID[k]);const pr=p&&p.pricing&&p.pricing.price;if(pr)return pr;}catch(e){}return PRICE_FB[k];}
-function setOwned(k){const ks=k==='pack'?['tren','barco','mina']:[k];let nw=false;ks.forEach(x=>{if(!OWNED[x]){OWNED[x]=1;nw=true;}});
+function setOwned(k){const ks=k==='pack'?EXPS:[k];let nw=false;ks.forEach(x=>{if(!OWNED[x]){OWNED[x]=1;nw=true;}});
   try{localStorage.setItem('sn_owned',JSON.stringify(OWNED));}catch(e){}return nw;}
 let shopCb=null,storeReady=false;
 function refreshOwned(){const st=storeApi();if(!st)return;let nw=false;
@@ -2247,14 +2349,14 @@ function buy(k){const st=storeApi();
   try{const p=st.get(PID[k]);const of=p&&p.getOffer();if(!of){toast('La tienda no está disponible en este momento.',2600);return;}
     of.order().then(err=>{if(err&&err.code!==window.CdvPurchase.ErrorCode.PAYMENT_CANCELLED&&!/cancel/i.test(err.message||''))toast('No se pudo completar la compra.',2600);});}catch(e){toast('La tienda no está disponible en este momento.',2600);}}
 function restoreBuys(){const st=storeApi();if(!st){toast('La tienda no está disponible en este momento.',2600);return;}
-  toast('Buscando tus compras…');try{st.restorePurchases().then(()=>{refreshOwned();setTimeout(()=>{if(!['tren','barco','mina'].some(k=>OWNED[k]))toast('No hay compras que restaurar en esta cuenta.',2600);},1500);});}catch(e){}}
+  toast('Buscando tus compras…');try{st.restorePurchases().then(()=>{refreshOwned();setTimeout(()=>{if(!EXPS.some(k=>OWNED[k]))toast('No hay compras que restaurar en esta cuenta.',2600);},1500);});}catch(e){}}
 function showShop(k,cb){
-  shopCb=cb||null;const one=k&&k!=='pack'&&THEME_INFO[k]&&!owns(k);const left=['tren','barco','mina'].filter(x=>!owns(x));
+  shopCb=cb||null;const one=k&&k!=='pack'&&THEME_INFO[k]&&!owns(k);const left=EXPS.filter(x=>!owns(x));
   modal(`<div class="paper tape col center shop">
     <div class="serif" style="font-size:22px">${one?THEMES[k].name:'Expansiones'}</div>
     ${one?`<div class="shopsc">${ART.scene(k)}</div><div class="small" style="color:#6d5d43">${THEME_INFO[k].blurb}</div><div class="small">9 casos nuevos · 6 culpables para tu álbum · salas, muebles e historias propias</div>`:`<div class="small" style="color:#6d5d43">Nuevos escenarios con casos, culpables e historias propias.</div>`}
     ${one?`<button class="btn gold" id="sBuy">🔓 Desbloquear · ${priceOf(k)}</button>`:''}
-    ${left.length>1?`<button class="btn ${one?'':'gold'} packbtn" id="sPack"><span>📦 Pack completo: ${left.map(x=>THEMES[x].name).join(', ')}</span><b>${priceOf('pack')}</b></button>`:left.length===1&&!one?`<button class="btn gold" id="sOne">🔓 ${THEMES[left[0]].name} · ${priceOf(left[0])}</button>`:''}
+    ${left.length>1?`<button class="btn ${one?'':'gold'} packbtn" id="sPack"><span>📦 Pack completo: las ${EXPS.length} expansiones</span><b>${priceOf('pack')}</b></button>`:left.length===1&&!one?`<button class="btn gold" id="sOne">🔓 ${THEMES[left[0]].name} · ${priceOf(left[0])}</button>`:''}
     ${one&&trialLeft(k)?`<button class="btn paperbtn" id="sTry">🎁 Probar el primer caso gratis</button>`:''}
     <div class="row" style="width:100%"><button class="btn paperbtn grow" id="sRest">Restaurar compras</button><button class="btn paperbtn grow" id="mX">Cerrar</button></div>
     <div class="small" style="color:#6d5d43">Pago único, sin anuncios ni suscripciones.</div></div>`,o=>{
@@ -2271,7 +2373,7 @@ function trialEnd(){const r=S.run,k=r.theme;
     <div class="shopsc">${ART.scene(k)}</div>
     <div>Has resuelto el primer caso de <b>${THEMES[k].name}</b>. El asesino sigue suelto: quedan <b>${LAST-1} casos</b> y El Profesor espera al final.</div>
     <button class="btn gold" id="sBuy">🔓 Continuar la investigación · ${priceOf(k)}</button>
-    <button class="btn packbtn" id="sPack"><span>📦 Pack completo (las 3 expansiones)</span><b>${priceOf('pack')}</b></button>
+    <button class="btn packbtn" id="sPack"><span>📦 Pack completo (todas las expansiones)</span><b>${priceOf('pack')}</b></button>
     <div class="row" style="width:100%"><button class="btn paperbtn grow" id="sRest">Restaurar compras</button><button class="btn paperbtn grow" id="sBack">Volver al menú</button></div>
     <div class="small" style="color:#6d5d43">Si desbloqueas ahora, sigues justo donde lo has dejado.</div></div>`,o=>{
     shopCb=()=>{if(S.run){S.run.trial=false;save();renderMap();}};
@@ -2342,6 +2444,43 @@ const OBJ={
  billar:{adj:'next to the billiard table',has:'a billiard table',one:1},
  escritorio:{adj:'next to a desk',has:'a desk'},
  globo:{adj:'next to the globe',has:'a globe',one:1},
+ /* pueblo */
+ fuente:{adj:'next to the fountain',has:'a fountain',one:1},
+ carro:{adj:'next to a hay cart',has:'a hay cart'},
+ bancop:{adj:'next to an iron bench',has:'an iron bench'},
+ farola:{adj:'next to a lamppost',has:'a lamppost'},
+ altar:{adj:'next to the altar',has:'an altar',one:1},
+ bancoi:{adj:'next to a pew',has:'a pew'},
+ confesionario:{adj:'next to the confessional',has:'a confessional',one:1},
+ campana:{adj:'next to the bell',has:'a bell',one:1},
+ tonel:{adj:'next to a wine barrel',has:'a wine barrel'},
+ mesat:{adj:'next to a tavern table',has:'a tavern table'},
+ archivo:{adj:'next to the filing cabinet',has:'a filing cabinet'},
+ fragua:{adj:'next to the forge',has:'a forge',one:1},
+ muela:{adj:'next to the millstone',has:'a millstone',one:1},
+ sacos:{adj:'next to some flour sacks',has:'flour sacks'},
+ paja:{s:1,on:'on a pile of straw',has:'a pile of straw'},
+ farolillos:{s:1,on:'on some fallen lanterns',has:'fallen lanterns'},
+ vino:{s:1,on:'on a puddle of wine',has:'a puddle of wine'},
+ estera:{s:1,on:'on a woven mat',has:'a woven mat'},
+ /* campamento */
+ hoguera:{adj:'next to the campfire',has:'a campfire',one:1},
+ lena:{adj:'next to the woodpile',has:'a woodpile'},
+ tronco:{adj:'next to a fallen log',has:'a fallen log'},
+ tienda:{adj:'next to a tent',has:'a tent'},
+ catre:{adj:'next to a camp bed',has:'a camp bed'},
+ canoa:{adj:'next to a canoe',has:'a canoe'},
+ canas:{adj:'next to the fishing rods',has:'fishing rods'},
+ cebo:{adj:'next to the bait barrel',has:'a bait barrel'},
+ totem:{adj:'next to the totem pole',has:'a totem pole',one:1},
+ oso:{adj:'next to the stuffed bear',has:'a stuffed bear',one:1},
+ camara:{adj:'next to the camera',has:'a camera',one:1},
+ arbusto:{adj:'next to a bush',has:'a bush'},
+ farol:{adj:'next to a lantern',has:'a lantern'},
+ pielc:{s:1,on:'on a deerskin',has:'a deerskin'},
+ hojas:{s:1,on:'on a pile of dry leaves',has:'dry leaves'},
+ mapa:{s:1,on:'on an unfolded map',has:'a map'},
+ barro:{s:1,on:'on a mud puddle',has:'a mud puddle'},
  /* mina */
  vagoneta:{adj:'next to a mine cart',has:'a mine cart'},
  rocas:{adj:'next to some rocks',has:'some rocks'},
@@ -2375,8 +2514,19 @@ const THEMES={
  mina:{name:'The Abandoned Mine',tag:'Wales · 1929',
   rooms:{1:['the','Entrance'],2:['the','Shaft'],3:['the','Tunnel'],4:['the','Powder Store'],5:['the','Workshop'],6:['the','Bunkhouse']},
   furn:{1:['vagoneta','cajas','vagoneta'],2:['cabrestante','rocas','jaula'],3:['pilar','rocas','pilar'],4:['dinamita','cajas','dinamita'],5:['yunque','barril','comoda'],6:['litera','estufa','butaca']},
-  stand:['railes','tablon','cuerda','charco']}
+  stand:['railes','tablon','cuerda','charco']},
+ pueblo:{name:'The Village',tag:'San Lorenzo de la Sierra · 1925',rule:'liar',
+  rules:'<b>Village gossip:</b> everyone talks… and the killer <b>lies</b>. Their clue is false; everyone else’s is true.',
+  rooms:{1:['the','Square'],2:['the','Church'],3:['the','Tavern'],4:['the','Town Hall'],5:['the','Forge'],6:['the','Mill']},
+  furn:{1:['fuente','carro','bancop','farola'],2:['altar','bancoi','confesionario','campana'],3:['tonel','mesat','tonel'],4:['escritorio','archivo','bancop'],5:['yunque','fragua','carro'],6:['muela','sacos','sacos']},
+  stand:['paja','farolillos','vino','estera']},
+ campamento:{name:'The Camp',tag:'Crow Lake · 1931',rule:'diag',
+  rules:'<b>Footprints:</b> the mud shows who stood <b>diagonally</b> next to whom: on one of the 4 squares touching their corner.',
+  rooms:{1:['the','Campfire'],2:['the','Guide’s Cabin'],3:['the','Jetty'],4:['the','Tents'],5:['the','Dining Room'],6:['the','Woods']},
+  furn:{1:['hoguera','tronco','lena'],2:['oso','camara','estufa','catre'],3:['canoa','canas','cebo'],4:['tienda','catre','baul'],5:['mesa','estufa','farol'],6:['arbusto','tronco','totem']},
+  stand:['pielc','hojas','mapa','barro']}
 };
+
 
 function nbrs(c,n){const r=Math.floor(c/n),k=c%n,o=[];if(r>0)o.push(c-n);if(r<n-1)o.push(c+n);if(k>0)o.push(c-1);if(k<n-1)o.push(c+1);return o;}
 
@@ -2411,13 +2561,18 @@ function unaryOK(cl,c,C){
     case'colHas':{const k=c%n;for(let r=0;r<n;r++)if(C.obj[r*n+k]===cl.v)return true;return false;}
     case'edge':{const r=Math.floor(c/n),k=c%n;return r===0||k===0||r===n-1||k===n-1;}
     case'inner':{const r=Math.floor(c/n),k=c%n;return!(r===0||k===0||r===n-1||k===n-1);}
+    case'neg':return isUnary(cl.c)?!unaryOK(cl.c,c,C):true;
     default:return true;
   }
 }
-const isUnary=cl=>!(cl.t==='same'||cl.t==='alone'||cl.t==='valone'||cl.t==='rel'||cl.t==='some');
+const isUnary=cl=>cl.t==='neg'?isUnary(cl.c):!(cl.t==='same'||cl.t==='alone'||cl.t==='valone'||cl.t==='rel'||cl.t==='some'||cl.t==='diag');
+const isDiag=(a,b,n)=>Math.abs(Math.floor(a/n)-Math.floor(b/n))===1&&Math.abs(a%n-b%n)===1;
+const trueClues=C=>C.clues.filter(c=>!c.lie);
 function relOK(cl,cp,cq,n){const rp=Math.floor(cp/n),rq=Math.floor(cq/n),kp=cp%n,kq=cq%n;return cl.d==='N'?rp<rq:cl.d==='S'?rp>rq:cl.d==='W'?kp<kq:kp>kq;}
 function globalOK(cells,clues,C){
   for(const cl of clues){
+    if(cl.t==='neg'){if(!isUnary(cl.c)&&globalOK(cells,[cl.c],C))return false;continue;}
+    if(cl.t==='diag'&&!isDiag(cells[cl.p],cells[cl.q],C.n))return false;
     if(cl.t==='same'&&C.room[cells[cl.p]]!==C.room[cells[cl.q]])return false;
     if(cl.t==='rel'&&!relOK(cl,cells[cl.p],cells[cl.q],C.n))return false;
     if(cl.t==='some'&&!cells.some(c=>C.room[c]===cl.r&&C.obj[c]===cl.v))return false;
@@ -2449,7 +2604,7 @@ function propagate(C,clues,fixedInit){
   const roomsOf=p=>{const s=new Set();for(let c=0;c<M;c++)if(D[p][c])s.add(C.room[c]);return s;};
   const forcedRoom=p=>{const s=roomsOf(p);return s.size===1?[...s][0]:-1;};
   const fail={ok:false,contradiction:true};
-  const somes=clues.filter(c=>c.t==='some'),rels=clues.filter(c=>c.t==='rel'),sames=clues.filter(c=>c.t==='same'),alones=clues.filter(c=>c.t==='alone'),val=clues.some(c=>c.t==='valone');
+  const diags=clues.filter(c=>c.t==='diag'),somes=clues.filter(c=>c.t==='some'),rels=clues.filter(c=>c.t==='rel'),sames=clues.filter(c=>c.t==='same'),alones=clues.filter(c=>c.t==='alone'),val=clues.some(c=>c.t==='valone');
   let changed=true,guard=0;
   const rm=(p,c)=>{if(D[p][c]){D[p][c]=0;changed=true;}};
   while(changed&&guard++<400){
@@ -2474,6 +2629,8 @@ function propagate(C,clues,fixedInit){
       const lo=x=>Math.min(...x.map(f)),hi=x=>Math.max(...x.map(f));
       if(less){const mq=hi(aq),mp=lo(ap);for(const c of ap)if(f(c)>=mq)rm(rl.p,c);for(const c of aq)if(f(c)<=mp)rm(rl.q,c);}
       else{const mq=lo(aq),mp=hi(ap);for(const c of ap)if(f(c)<=mq)rm(rl.p,c);for(const c of aq)if(f(c)>=mp)rm(rl.q,c);}}
+    for(const g of diags){const ap=cand(g.p),aq=cand(g.q);if(!ap.length||!aq.length)return fail;
+      for(const c of ap)if(!aq.some(d=>isDiag(c,d,n)))rm(g.p,c);for(const c of aq)if(!ap.some(d=>isDiag(c,d,n)))rm(g.q,c);}
     for(const s of sames){const rp=roomsOf(s.p),rq=roomsOf(s.q);for(let c=0;c<M;c++){if(D[s.p][c]&&!rq.has(C.room[c]))rm(s.p,c);if(D[s.q][c]&&!rp.has(C.room[c]))rm(s.q,c);}}
     for(const a of alones){
       const fr=forcedRoom(a.p);
@@ -2538,11 +2695,13 @@ function makeCase(seed,cfg){
       for(const t of shuffle([...new Set([...Array(n).keys()].map(j=>obj[j*n+kk]).filter(t=>t&&!OBJ[t].s))],rng).slice(0,1))add({p,t:'colHas',v:t},1.5);
       for(const q of shuffle([...Array(P).keys()].filter(x=>x!==p),rng).slice(0,2)){const cq=cells[q],rq=Math.floor(cq/n),kq=cq%n;
         const ds=[];if(rr<rq)ds.push('N');if(rr>rq)ds.push('S');if(kk<kq)ds.push('W');if(kk>kq)ds.push('E');
-        if(ds.length)add({p,t:'rel',q,d:ds[Math.floor(rng()*ds.length)]},2.2);}
+        if(ds.length)add({p,t:'rel',q,d:ds[Math.floor(rng()*ds.length)]},cfg.rule==='liar'&&q===mIdx?7:2.2);}
+      if(cfg.rule==='liar'&&p!==mIdx&&p>0){const cq=cells[mIdx],rq=Math.floor(cq/n),kq=cq%n,ds=[];if(rr<rq)ds.push('N');if(rr>rq)ds.push('S');if(kk<kq)ds.push('W');if(kk>kq)ds.push('E');for(const d of ds)add({p,t:'rel',q:mIdx,d},4);}
       for(const o of shuffle([...Array(cfg.k).keys()].filter(x=>x!==R),rng).slice(0,2))add({p,t:'notRoom',v:o},1.1);
       if(obj[c]&&OBJ[obj[c]].s)add({p,t:'on',v:obj[c]},3.4);
       for(const t of new Set(nbrs(c,n).filter(d=>room[d]===R).map(d=>obj[d]).filter(t=>t&&!OBJ[t].s)))add({p,t:'adj',v:t},3);
       const ts=roomTypes[R];if(ts.length>=2){const a=shuffle(ts.slice(),rng);add({p,t:'has',v:[a[0],a[1]]},2.3);}
+      if(cfg.rule==='diag')for(let q=p+1;q<P;q++)if(isDiag(c,cells[q],n))add({p,t:'diag',q},5);
       if(p!==0&&p!==mIdx){
         const others=[];for(let q=1;q<P;q++)if(q!==p&&q!==mIdx&&room[cells[q]]===R)others.push(q);
         if(others.length)add({p,t:'same',q:others[0]},2);
@@ -2553,15 +2712,20 @@ function makeCase(seed,cfg){
     for(let r=0;r<cfg.k;r++){const ts=new Set();for(let p=0;p<P;p++){const c=cells[p];if(room[c]===r&&obj[c]&&OBJ[obj[c]].s)ts.add(obj[c]);}
       for(const t of ts)add({p:-1,t:'some',r,v:t},2.4);}
     const pick=list=>{let s=0;for(const x of list)s+=x.w;let r=rng()*s;for(const x of list){r-=x.w;if(r<=0)return x;}return list[list.length-1];};
+    const LIAR=cfg.rule==='liar';
+    if(LIAR){for(let i=pool.length-1;i>=0;i--)if(pool[i].p===mIdx)pool.splice(i,1);}
+    if(cfg.rule==='diag'&&!pool.some(x=>x.t==='diag'))continue;
     let chosen=[{p:0,t:'valone'}];
     const gen=pool.filter(x=>x.p===-1);if(gen.length&&rng()<0.75)chosen.push(pick(gen));
-    for(let p=1;p<P;p++){const own=pool.filter(x=>x.p===p);chosen.push(pick(own));}
+    for(let p=1;p<P;p++){if(LIAR&&p===mIdx)continue;const own=pool.filter(x=>x.p===p);chosen.push(pick(own));}
+    if(cfg.rule==='diag'&&!chosen.some(x=>x.t==='diag'))chosen.push(pick(pool.filter(x=>x.t==='diag')));
     let left=pool.filter(x=>!chosen.includes(x)),solved=propagate(C,chosen).ok,g=0;
     while(!solved&&left.length&&g++<60){const x=pick(left);chosen.push(x);left=left.filter(y=>y!==x);solved=propagate(C,chosen).ok;}
-    if(!solved)continue;
+    if(!solved){if(typeof DBG!=='undefined')DBG.uns++;continue;}
     // minimizar
     for(const x of shuffle(chosen.slice(),rng)){
       if(x.t==='valone')continue;
+      if(x.t==='diag'&&chosen.filter(y=>y.t==='diag').length<=1)continue;
       if(x.p>0&&chosen.filter(y=>y.p===x.p).length<=1)continue;
       const test=chosen.filter(y=>y!==x);
       if(propagate(C,test).ok)chosen=test;
@@ -2569,23 +2733,43 @@ function makeCase(seed,cfg){
     // pistas extra (casos fáciles)
     left=pool.filter(x=>!chosen.includes(x));
     for(let e=0;e<(cfg.extra||0)&&left.length;e++){const x=pick(left);chosen.push(x);left=left.filter(y=>y!==x);}
+    if(LIAR){const m=mIdx,cm=cells[m],R=room[cm],rr=Math.floor(cm/n),kk=cm%n;
+      const others=shuffle([...Array(cfg.k).keys()].filter(x=>x!==R),rng);
+      const opts=[{p:m,t:'notRoom',v:vr},{p:m,t:'notRoom',v:vr},{p:m,t:'room',v:others[0]}];
+      const edge=rr===0||kk===0||rr===n-1||kk===n-1;opts.push({p:m,t:edge?'inner':'edge'});
+      chosen.push(Object.assign(opts[Math.floor(rng()*opts.length)],{lie:1,w:0}));}
     chosen.sort((a,b)=>a.p-b.p||(a.t==='valone'?-1:0));
     C.clues=chosen.map(({w,...r})=>r);
-    C.order=propagate(C,C.clues).order;
+    if(LIAR&&!liarUnique(C)){if(typeof DBG!=='undefined')DBG.lu++;continue;}
+    C.order=propagate(C,trueClues(C)).order;
     return C;
   }
   return null;
 }
 
+/* ---------- regla «mentiroso»: solo un sospechoso puede ser el que miente ---------- */
+function liarUnique(C){
+  const P=C.np;
+  for(let q=1;q<P;q++){
+    if(q===C.murderer)continue;
+    const set=[];for(const cl of C.clues){const c=Object.assign({},cl);delete c.lie;if(cl.p===q)set.push({p:q,t:'neg',c});else set.push(c);}
+    set.push({p:q,t:'same',q:0});
+    if(q!==C.murderer&&propagate(C,set.filter(c=>c.t!=='neg')).contradiction)continue;
+    const k=countSolutions(C,set,2);
+    if(q===C.murderer){if(k!==1)return false;}else if(k>0)return false;
+  }
+  return true;
+}
+
 /* ---------- pista inteligente: siguiente persona deducible ---------- */
 function findHint(C,placed){
-  const res=propagate(C,C.clues,placed);
+  const res=propagate(C,trueClues(C),placed);
   const next=res.order.find(p=>placed[p]<0);
   if(next!==undefined)return{p:next,c:C.cells[next]};
   const any=placed.findIndex(x=>x<0);
   return any>=0?{p:any,c:C.cells[any]}:null;
 }
-if(typeof module!=='undefined')module.exports={THEMES,makeCase,propagate,countSolutions,findHint,unaryOK,globalOK,relOK,OBJ,RNG,hashStr,nbrs};
+if(typeof module!=='undefined')module.exports={trueClues,liarUnique,isDiag,THEMES,makeCase,propagate,countSolutions,findHint,unaryOK,globalOK,relOK,OBJ,RNG,hashStr,nbrs};
 
 const PIMG={};
 /* ================= ARTE (SVG vectorial propio) ================= */
@@ -2643,7 +2827,7 @@ const P={
   front:''}
 };
 const AS='assets/';
-[1,2,3,4,5,6].forEach(k=>PIMG[k]=AS+'p_s'+k+'.webp');PIMG[7]=AS+'prof.webp';
+[1,2,3,4,5,6].forEach(k=>PIMG[k]=AS+'p_s'+k+'.webp');for(let i=0;i<8;i++){PIMG[37+i]=AS+'p_pu'+(i+1)+'.webp';PIMG[45+i]=AS+'p_ca'+(i+1)+'.webp';}PIMG[7]=AS+'prof.webp';
 ['t1','t2','t3','t4','t5','t6','b1','b2','b3','b4','b5','b6','m1','m2','m3','m4','m5','m6','g1','g2','g3','g4','g5','g6','g7','g8'].forEach((k,i)=>PIMG[8+i]=AS+'p_'+k+'.webp');
 const DUMMY={34:['#7a1c1c','#3a0c0c','#c0392b'],35:['#1f3f73','#0c1a33','#3b6fb6'],36:['#2f5d3a','#11261a','#4f9a5f']};
 function portrait(d,cls=''){
@@ -2718,6 +2902,8 @@ const OA={
 let CUR_TH='mansion';const setTheme=t=>{CUR_TH=t||'mansion';};
 const TOBJ={tren:new Set(['caldera','carbonera','litera','maletas','baul','sofa','banco','mesa','estufa','alfombra','carbon','periodico','charco','armadura','biombo','lampara']),
  barco:new Set(['timon','motor','bote','cajas','litera','baul','piano','mesa','tumbona','cuerda','red','charco','alfombra','billar','escritorio','globo']),
+ pueblo:new Set(['fuente','carro','bancop','farola','altar','bancoi','confesionario','campana','tonel','mesat','escritorio','archivo','yunque','fragua','muela','sacos','paja','farolillos','vino','estera']),
+ campamento:new Set(['hoguera','lena','tronco','tienda','catre','baul','canoa','canas','cebo','mesa','estufa','totem','oso','camara','arbusto','farol','pielc','hojas','mapa','barro']),
  mina:new Set(['vagoneta','rocas','pilar','dinamita','cabrestante','yunque','estufa','litera','cajas','railes','tablon','cuerda','charco','jaula','butaca','comoda'])};
 const XOBJ=new Set(['piel','cojin','naipes','libro','partitura']);
 const OBJIMG=new Set(['estanteria','mesa','barril','cama','armario','piano','chimenea','reloj','sofa','alfombra','silla','charco','cristales']);
@@ -2777,9 +2963,9 @@ const SCN={
  mina:()=>`<svg viewBox="0 0 160 110" class="mansion" aria-hidden="true"><rect width="160" height="110" fill="#1a2238"/><circle cx="130" cy="22" r="11" fill="#efe6c8"/><circle cx="125" cy="19" r="11" fill="#1a2238"/><path d="M0 60l30-24 26 12 30-26 34 22 40-10v76H0z" fill="#0b0e18"/><path d="M52 104V72q28-26 56 0v32z" fill="#000"/><path d="M52 72q28-26 56 0" stroke="#6a4a2a" stroke-width="5" fill="none"/><path d="M56 74v30M104 74v30" stroke="#6a4a2a" stroke-width="5"/><path d="M60 104l8-18h24l8 18" stroke="#5a5a62" stroke-width="2" fill="none"/><rect x="70" y="86" width="20" height="10" fill="#3a2a1a"/><circle cx="80" cy="66" r="3" fill="#f5c862"/><circle cx="80" cy="66" r="10" fill="#f5c862" opacity=".15"/><rect y="104" width="160" height="6" fill="#06070c"/></svg>`
 };
 
-const SCIMG={mansion:'photo_fachada',tren:'bg_tren',barco:'bg_barco',mina:'photo_mina_scene'};
+const SCIMG={mansion:'photo_fachada',tren:'bg_tren',barco:'bg_barco',mina:'photo_mina_scene',pueblo:'photo_pu_scene',campamento:'photo_ca_scene'};
 const scene=th=>`<img class="scnimg" src="${AS}${SCIMG[th||'mansion']||SCIMG.mansion}.webp" alt="">`;
-const placePhoto=(d,th)=>(!th||th==='mansion')?`<img class="plc photo" src="${AS}photo_room${d}.webp" alt="">`:(th==='mina'||th==='tren'||th==='barco')?`<img class="plc photo" src="${AS}photo_${th}${d}.webp" alt="">`:place(d,th);
+const placePhoto=(d,th)=>(!th||th==='mansion')?`<img class="plc photo" src="${AS}photo_room${d}.webp" alt="">`:(th==='mina'||th==='tren'||th==='barco'||th==='pueblo'||th==='campamento')?`<img class="plc photo" src="${AS}photo_${th}${d}.webp" alt="">`:place(d,th);
 const RIMG=new Set(['lupa','cafe','placa','soplon','contable','racha','botiquin','libreta','instinto']);const RIMG2={interrogatorio:'ui_m_bulb',sabueso:'ui_m_dog'};
 const relic=k=>RIMG.has(k)?`<img src="${AS}relic_${k}.webp" alt="">`:RIMG2[k]?`<img src="${AS}${RIMG2[k]}.webp" alt="">`:null;
 const img=(n,cls='')=>`<img class="${cls}" src="${AS}${n}.webp" alt="" draggable="false">`;
@@ -2794,17 +2980,22 @@ const SUS=[null,{n:'Bruno',r:'butler',a:'el'},{n:'Elvira',r:'countess',a:'la'},{
  /* barco 14-19 */{n:'Mortimer',r:'captain',a:'el'},{n:'Billy',r:'sailor',a:'el'},{n:'Ruby',r:'singer',a:'la'},{n:'Rockwell',r:'millionaire',a:'el'},{n:'Molly',r:'stewardess',a:'la'},{n:'Grady',r:'stoker',a:'el'},
  /* mina 20-25 */{n:'Davies',r:'foreman',a:'el'},{n:'Owen',r:'miner',a:'el'},{n:'Ada',r:'engineer',a:'la'},{n:'Rhian',r:'telegraphist',a:'la'},{n:'Gwen',r:'cook',a:'la'},{n:'Abe',r:'gold prospector',a:'el'},
  /* invitados mansión 26-33 */{n:'Agnes',r:'housekeeper',a:'el',f:1},{n:'Fred',r:'chauffeur',a:'el'},{n:'Hale',r:'doctor',a:'el'},{n:'Rose',r:'widow',a:'la'},{n:'Bastien',r:'painter',a:'el'},{n:'Ignacio',r:'priest',a:'el'},{n:'Hunt',r:'hunter',a:'el'},{n:'Nick',r:'journalist',a:'el'},
- /* maniquíes de la academia (solo tutorial) 34-36 */{n:'Red',r:'dummy',a:'el'},{n:'Blue',r:'dummy',a:'el'},{n:'Green',r:'dummy',a:'el'}];
-const CAST_T={mansion:[1,2,3,4,5,6],tren:[8,9,10,11,12,13],barco:[14,15,16,17,18,19],mina:[20,21,22,23,24,25]};
+ /* maniquíes de la academia (solo tutorial) 34-36 */{n:'Red',r:'dummy',a:'el'},{n:'Blue',r:'dummy',a:'el'},{n:'Green',r:'dummy',a:'el'},
+ /* pueblo 37-44 */{n:'Don Anselmo',r:'mayor',a:'el'},{n:'Father Ramiro',r:'priest',a:'el'},{n:'Lola',r:'innkeeper',a:'la'},{n:'Ginés',r:'blacksmith',a:'el'},{n:'Clara',r:'schoolteacher',a:'la'},{n:'Don Fermín',r:'apothecary',a:'el'},{n:'Old Blas',r:'shepherd',a:'el'},{n:'Doña Remedios',r:'widow',a:'la'},
+ /* campamento 45-52 */{n:'Hank',r:'guide',a:'el'},{n:'Martha',r:'cook',a:'la'},{n:'Elliot',r:'photographer',a:'el'},{n:'Iris',r:'ornithologist',a:'la'},{n:'Bjorn',r:'lumberjack',a:'el'},{n:'Daisy',r:'camp counsellor',a:'la'},{n:'Cole',r:'poacher',a:'el'},{n:'Whitaker',r:'doctor',a:'el'}];
+const CAST_T={mansion:[1,2,3,4,5,6],tren:[8,9,10,11,12,13],barco:[14,15,16,17,18,19],mina:[20,21,22,23,24,25],pueblo:[37,38,39,40,41,42],campamento:[45,46,47,48,49,50]};
 const GUESTS=[26,27,28,29,30,31,32,33];
+const GUESTS_T={mansion:GUESTS,pueblo:[43,44],campamento:[51,52]};
 const PLC=[null,{n:'Library',a:'the'},{n:'Dining Room',a:'the'},{n:'Conservatory',a:'the'},{n:'Wine Cellar',a:'the'},{n:'Bedroom',a:'the'},{n:'Drawing Room',a:'the'}];
 const plc=(th,id)=>{const r=THEMES[th||'mansion'].rooms[id];return{a:r[0],n:r[1]};};
-const THEME_ORDER=['mansion','tren','barco','mina'];
+const THEME_ORDER=['mansion','tren','barco','mina','pueblo','campamento'];
 const THEME_INFO={
  mansion:{price:0,blurb:'The Ashford family gathers at their mansion. Six suspects, too many secrets.'},
  tren:{price:1.99,blurb:'A luxury train crosses Europe by night. Nobody gets off before the next station.'},
  barco:{price:1.99,blurb:'In the middle of the Atlantic there is no escape. The killer is on board.'},
- mina:{price:1.99,blurb:'A mine closed since the cave-in. Someone has gone back down.'}
+ mina:{price:1.99,blurb:'A mine closed since the cave-in. Someone has gone back down.'},
+ pueblo:{price:1.99,isnew:1,blurb:'Festival days in a mountain village. Everyone knows everyone… and someone is lying.'},
+ campamento:{price:1.99,isnew:1,blurb:'A camp by a mountain lake. The footprints in the mud tell the whole story.'}
 };
 const CASES_MANSION=[
  ['The Pearl Necklace','Their pearl necklace has vanished.'],
@@ -2826,6 +3017,8 @@ const CASES_T={mansion:CASES_MANSION,
  tren:[['One-Way Ticket','They were found clutching a one-way ticket.'],['The Alpine Tunnel','The lights went out as the train entered the tunnel.'],['Unscheduled Stop','The train braked hard in the middle of nowhere.'],['The Missing Conductor','Nobody has seen the conductor since the last station.'],['Lost Luggage','A suitcase bearing their initials has vanished.'],['Coffee for Two','Two cups of coffee on the table... and only one passenger.'],['Urgent Telegram','A telegram arrived just before dinner.'],['The Open Window','Someone opened the window in the deadly cold.'],['The Locked Carriage','The carriage was locked from the inside.'],['Smoke in the Locomotive','Black smoke poured from the locomotive at midnight.']],
  barco:[['Man Overboard','A scream on deck, then a splash.'],['The Iceberg','While everyone watched the iceberg, someone struck.'],['Masked Ball','Nobody recognised anybody at the masked ball.'],['Cabin 13','They hadn’t left cabin 13 for days.'],['Fog on the Atlantic','A thick fog wrapped the ship that night.'],['The Ship’s Horn','The horn sounded three times for no reason.'],['The Captain’s Necklace','The captain was guarding a diamond necklace.'],['Stowaway on Board','Someone is hiding in the hold.'],['Midnight Storm','The storm tossed the ship for hours.'],['The Last Toast','They toasted their arrival in New York... and never arrived.']],
  mina:[['The Cave-In','The main tunnel collapsed years ago. Now, a body.'],['Gold Fever','Someone found gold and wouldn’t share it.'],['Firedamp','The shaft smelled of gas that morning.'],['The Last Shift','Nobody came back from the last shift.'],['The Lamp That Went Out','Their carbide lamp had been put out on purpose.'],['Map of the Seam','They were carrying a map of a secret seam.'],['The Runaway Cart','A mine cart rolled down the rails on its own.'],['Damp Dynamite','The dynamite in the powder store was soaked.'],['The Silent Canary','The mine’s canary stopped singing.'],['Bottomless Shaft','A metallic clang rose from the bottom of the shaft.']]};
+CASES_T.pueblo=[['The Street Party','They fell in the middle of the street party, amid music and paper lanterns.'],['The Bells','The bells rang at midnight with nobody pulling the rope.'],['Poisoned Wine','They drank from a wine jug that wasn’t theirs.'],['The Emigrant’s Fortune','A local had come back from the Americas with a fortune.'],['A Stranger in Town','They arrived on the afternoon coach and never left.'],['The Procession','Everyone was watching the procession when it happened.'],['Seal of Confession','Someone knows the truth and cannot tell it.'],['A Letter to the Mayor','An anonymous letter threatened to tell everything.'],['The Card Game','The card game at the tavern ended in shouting.'],['The Stopped Mill','The mill wheel suddenly stopped.']];
+CASES_T.campamento=[['Footprints in the Mud','Boot prints circle the body.'],['The Drifting Canoe','Their canoe turned up empty in the middle of the lake.'],['Campfire Tales','While everyone sang around the campfire…'],['The Bear','Everyone blamed the bear. But bears don’t leave boot prints.'],['Fog on the Lake','At dawn, fog covered everything.'],['The Developed Photo','Someone appears in a photograph who shouldn’t be there.'],['Mountain Storm','The storm cut the camp off.'],['The Lake Map','They carried an old map marked with a cross.'],['The Whistle','A whistle sounded in the woods, then silence.'],['The Dinner Pot','Someone slipped something into the dinner pot.']];
 const CASES=CASES_MANSION;
 const MODIMG={reloj:'sand',apagon:'candleoff',profesor:'cap'};const modE=k=>MODIMG[k]?ART.icon(MODIMG[k],'modic'):MODS[k].e;
 const MODS={
@@ -2924,7 +3117,7 @@ const RAW={};let idleT=0;
 function idleAudio(){clearTimeout(idleT);if(musicOn||!AC)return;idleT=setTimeout(()=>{if(!musicOn&&AC&&AC.state==='running'){try{AC.suspend();}catch(e){}}},4000);}
 function loadSounds(){if(sndLoading||!AC)return;sndLoading=true;
   const get=k=>fetch('assets/snd/'+k+'.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer();});
-  ['music_menu','music_case','music_boss','music_mist2','music_anim','music_pista','music_fria','music_engr','music_haba','music_abad','music_circo','music_zep'].forEach(k=>get(k).then(ab=>{RAW[k]=ab;if(musicOn)playTrack();}).catch(()=>{}));
+  ['music_menu','music_case','music_boss','music_mist2','music_anim','music_pista','music_fria','music_engr','music_haba','music_abad','music_circo','music_zep','music_pueblo','music_campamento'].forEach(k=>get(k).then(ab=>{RAW[k]=ab;if(musicOn)playTrack();}).catch(()=>{}));
   Object.keys(SNDV).forEach(k=>get(k).then(b=>new Promise((ok,ko)=>AC.decodeAudioData(b,ok,ko))).then(buf=>{SB[k]=buf;}).catch(()=>{}));}
 function playBuf(k){const b=SB[k];if(!b)return false;idleAudio();try{const s=AC.createBufferSource(),g=AC.createGain();s.buffer=b;g.gain.value=SNDV[k]||.6;s.connect(g);g.connect(SFX);s.start();}catch(e){return false;}return true;}
 function play(fn){if(!on('sound'))return;if(!ac())return;if(CURS&&playBuf(CURS))return;idleAudio();try{fn(AC.currentTime);}catch(e){}}
@@ -2959,8 +3152,8 @@ function ramp(g,v,t){g.gain.cancelScheduledValues(AC.currentTime);g.gain.setValu
 /* música: varias pistas grabadas según la pantalla (menú, caso, caso final) */
 let wantTrack='menu',curTrack=null;
 const DEF_T='auto';
-const THEME_T={mansion:'fria',tren:'engr',barco:'haba',mina:'abad',circo:'circo',zepelin:'zep',abadia:'abad'};
-const themeNow=()=>{try{if(S.daily&&S.daily.active)return THEME_ORDER[dailyNumber()%4];return (S.run&&S.run.theme)||S.meta.theme||'mansion';}catch(e){return 'mansion';}};
+const THEME_T={mansion:'fria',tren:'engr',barco:'haba',mina:'abad',pueblo:'pueblo',campamento:'campamento',circo:'circo',zepelin:'zep',abadia:'abad'};
+const themeNow=()=>{try{if(S.daily&&S.daily.active)return THEME_ORDER[dailyNumber()%THEME_ORDER.length];return (S.run&&S.run.theme)||S.meta.theme||'mansion';}catch(e){return 'mansion';}};
 const MUSICS=[['auto','Match the setting','each setting has its own music'],['fria','Cold Trail','pizzicato and vibraphone'],['engr','Clockwork','retro tick-tock, upbeat'],['haba','Suspect’s Habanera','habanera rhythm'],['abad','Beneath the Snow','organ and low choir'],['zep','Above the Clouds','harp and clarinet'],['circo','Circus in the Fog','barrel-organ waltz'],['hint','On the Trail','soft, in the background'],['case','Footsteps in the Shadows','classic mystery'],['mist2','Fog','more mystery'],['anim','Pursuit','more upbeat'],['menu','Mansion 1926','elegant mystery']];
 const hasT=t=>!!(RAW['music_'+t]||SB['music_'+t]);
 let PREV=null;
@@ -3274,9 +3467,12 @@ function renderMap(){setBg('desk');
 
 /* ---------- generación de casos ---------- */
 const VICTIMS_T={tren:['Count Orlov','Baroness Kessler','the diplomat Moreau','the banker Hans','the singer Vera Lind','the antique dealer Petrov','Mr Bellamy','Princess Irina'],barco:['the boatswain Harlow','the heiress Astor','the shipowner Whitby','the purser Finch','Countess Rossi','the banker Gould','Doctor Pierce','Miss Dawn'],mina:['the notary Evans','the engineer Morgan','the mine owner Llewellyn','the widow Price','the geologist Hughes','the accountant Jenkins','the postman Owen','the schoolteacher Bevan']};
+VICTIMS_T.pueblo=['notary Benavides','Miss Inés de Lara','Paco the night watchman','Garmendia the stranger','Ciriaco the sexton','the healer Tomasa','Don Julián, back from the Americas','tax collector Peláez'];
+VICTIMS_T.campamento=['millionaire Vandermeer','the singer Lily Brooks','ranger Harlan','scientist Albrecht','the heiress Celia Ward','Professor Pemberton','writer Hollis','pilot Jack Reyes'];
 const VICTIMS=['Lord Ashford','the notary Ferrán','Madame Duval','the banker Soler','Lady Blackwood','Doctor Morel','Captain Vance','the actress Lola Vidal','the collector Abad'];
 const VIC_IMG={};VICTIMS.forEach((v,k)=>VIC_IMG[v]=`assets/vic${k+1}.webp`);
 [['tren',3,'v_tren3'],['tren',4,'v_tren4'],['tren',5,'v_tren5'],['tren',6,'v_tren6'],['tren',7,'v_tren7'],['barco',0,'v_barco0'],['barco',4,'v_barco4'],['barco',5,'v_barco5'],['barco',6,'v_barco6'],['barco',7,'v_barco7'],['mina',0,'v_mina0'],['mina',1,'v_mina1'],['mina',5,'v_mina5'],['mina',6,'v_mina6'],['mina',7,'v_mina7'],['tren',0,'vt1'],['tren',1,'vt2'],['tren',2,'vt3'],['barco',1,'vb1'],['barco',2,'vb2'],['barco',3,'vb3'],['mina',2,'vm1'],['mina',4,'vm2'],['mina',3,'vm3']].forEach(([t,i,f])=>VIC_IMG[VICTIMS_T[t][i]]=`assets/p_${f}.webp`);
+['pueblo','campamento'].forEach((t,j)=>VICTIMS_T[t].forEach((v,i)=>VIC_IMG[v]=`assets/p_v${['pu','ca'][j]}${i+1}.webp`));
 function buildCase(seed,floor,daily,titleIdx,theme){
   theme=theme||'mansion';const TH=THEMES[theme],CS=CASES_T[theme],VS=VICTIMS_T[theme]||VICTIMS;
   const rng=RNG(seed^0x5bd1e995);
@@ -3287,12 +3483,13 @@ function buildCase(seed,floor,daily,titleIdx,theme){
   if(LV>=3&&!cfg.boss)cfg.mod=true;
   let mod=null;
   const BASE=CAST_T[theme]||CAST_T.mansion;
-  const pickCast=()=>{const out=Math.floor(rng()*6);const cs=(cfg.np===7&&!cfg.boss)?BASE.slice():BASE.filter((x,i)=>i!==out);if(theme==='mansion'&&rng()<.5){cs[Math.floor(rng()*cs.length)]=GUESTS[Math.floor(rng()*GUESTS.length)];}return cs;};
+  const pickCast=()=>{const out=Math.floor(rng()*6);const cs=(cfg.np===7&&!cfg.boss)?BASE.slice():BASE.filter((x,i)=>i!==out);const GT=GUESTS_T[theme];if(GT&&rng()<.5){cs[Math.floor(rng()*cs.length)]=GT[Math.floor(rng()*GT.length)];}return cs;};
   if(cfg.boss){cfg.cast=pickCast().concat(7);cfg.forceMurderer=7;mod='profesor';}
   else{cfg.cast=pickCast();
     if(cfg.mod){const pool=LV>=7?['reloj','apagon','apagon',null]:LV>=3?['reloj','reloj','apagon',null]:['reloj','apagon',null];mod=pool[Math.floor(rng()*pool.length)];}}
-  cfg.furn=TH.furn;cfg.stand=TH.stand;cfg.theme=theme;
+  cfg.furn=TH.furn;cfg.stand=TH.stand;cfg.theme=theme;cfg.rule=TH.rule||null;
   let C=null;for(let t=0;t<6&&!C;t++)C=makeCase((seed+t*104729)>>>0,cfg);
+  if(!C){cfg.rule=null;for(let t=6;t<12&&!C;t++)C=makeCase((seed+t*104729)>>>0,cfg);}
   const vName=VS[Math.floor(rng()*VS.length)];
   const meta={mod,floor,daily:!!daily,victim:vName,reveal:!!cfg.reveal};
   if(cfg.boss){meta.title='The Professor';meta.story=`${cap(vName)} was found dead. Everything points to the Professor’s perfect crime... but you need proof.`;}
@@ -3318,7 +3515,7 @@ function startCase(){
 }
 /* ---------- personas y textos ---------- */
 function person(cs,p){
-  if(p===0)return{n:cap(cs.meta.victim),r:'victim',f:/^(lady|madame|miss|baroness|princess|countess|the (singer|heiress|widow|schoolteacher|actress))/i.test(cs.meta.victim),victim:true};
+  if(p===0)return{n:cap(cs.meta.victim),r:'victim',f:/^(lady|madame|miss|baroness|princess|countess|the (singer|heiress|widow|schoolteacher|actress|healer))/i.test(cs.meta.victim),victim:true};
   const id=cs.C.cast[p-1],s=SUS[id];return{n:s.n,r:s.r,a:s.a,id,f:s.f!==undefined?!!s.f:s.a==='la'};
 }
 const pName=(cs,p)=>p===0?cap(cs.meta.victim):person(cs,p).n;
@@ -3344,6 +3541,7 @@ function clueText(cl,cs){
     case'has':return`Their room had ${OBJ[cl.v[0]].has} and ${OBJ[cl.v[1]].has}.`;
     case'same':return`Was in the same room as ${pName(cs,cl.q)}.`;
     case'alone':return`Was ${person(cs,cl.p).f?'alone':'alone'} in their room.`;
+    case'diag':return`Their footprints end diagonally next to ${pName(cs,cl.q)}.`;
   }
   return'';
 }
@@ -3362,6 +3560,7 @@ function caseIntro(cs,go){
     </div>
     <div class="serif" style="font-size:12px;letter-spacing:2px;color:#8a7650;margin-top:10px">SUSPECTS</div>
     <div class="tutpor" style="justify-content:flex-start">${sus}</div>
+    ${THEMES[cs.C.theme||'mansion'].rules&&!(cs.C.clues.length&&!cs.C.clues.some(c=>c.lie||c.t==='diag'))?`<div class="rulebox">${THEMES[cs.C.theme].rules}</div>`:''}
     ${MD?`<div style="margin-top:8px;background:rgba(160,120,60,.16);border-left:3px solid var(--gold2);padding:7px 10px;font-size:14px"><b>${modE(M.mod)} ${MD.n}:</b> ${MD.d}</div>`:''}
     <div style="font-size:13px;color:#6d5d43;margin-top:8px">Work out where everyone was: <b>never two people in the same row or column</b>, and nobody on furniture. “Next to” = adjacent square in the same room. The killer is <b>the only one who was alone with the victim</b>. North is up.</div>
   </div>
@@ -3376,7 +3575,7 @@ function basicDomain(cs,p){
   const C=cs.C,n=C.n,out=new Set();
   const rows=new Set(),cols=new Set();cs.placed.forEach((c,q)=>{if(c>=0&&q!==p){rows.add(Math.floor(c/n));cols.add(c%n);}});
   for(let c=0;c<n*n;c++){if(C.blocked[c]||rows.has(Math.floor(c/n))||cols.has(c%n))continue;
-    if(C.clues.every(cl=>cl.p!==p||!['row','col','room','notRoom','on','adj','has'].includes(cl.t)||unaryOK(cl,c,C)))out.add(c);}
+    if(C.clues.every(cl=>cl.p!==p||cl.lie||!['row','col','room','notRoom','on','adj','has'].includes(cl.t)||unaryOK(cl,c,C)))out.add(c);}
   return out;
 }
 function renderGame(){setBg('board');
@@ -3548,14 +3747,14 @@ function onHint(){
   const use=()=>{cs.hintsUsed=(cs.hintsUsed||0)+1;if(!daily)S.run.hints--;};
   // 1) choques de fila/columna o pistas propias incumplidas
   for(let p=0;p<C.np;p++){const c=cs.placed[p];if(c<0||cs.locked[p])continue;
-    const bad=C.clues.find(cl=>cl.p===p&&!['same','alone','valone','rel'].includes(cl.t)&&!unaryOK(cl,c,C));
+    const bad=C.clues.find(cl=>cl.p===p&&!cl.lie&&!['same','alone','valone','rel','diag'].includes(cl.t)&&!unaryOK(cl,c,C));
     if(bad){use();cs.selP=p;update();toast(`💡 Check <b>${pName(cs,p)}</b>: where they are breaks “${clueText(bad,cs)}»`,3600);save();return;}}
   // 2) alguien mal situado (sin decir dónde va)
   const wrong=[];for(let p=0;p<C.np;p++)if(cs.placed[p]>=0&&!cs.locked[p]&&cs.placed[p]!==C.cells[p])wrong.push(p);
   if(wrong.length){use();const p=wrong[0];cs.selP=p;update();toast(`💡 Something doesn’t add up with <b>${pName(cs,p)}</b>. Reread their clues and those of the people around them.`,3600);save();return;}
   // 3) siguiente persona deducible: tacha lo que ya se puede descartar para ella
   const fixed=cs.placed.map((c,p)=>c>=0?c:-1);
-  const res=propagate(C,C.clues,fixed);
+  const res=propagate(C,trueClues(C),fixed);
   const p=res.order.find(q=>cs.placed[q]<0);
   if(p===undefined){toast('You’ve got everyone. If it’s clear, ACCUSE! 🔎');return;}
   use();snap(cs);
@@ -3597,7 +3796,7 @@ function openAccuse(){
   };
 }
 /* ---------- Álbum de culpables ---------- */
-const ALB_PAGES=[['mansion','Mansion',[1,2,3,4,5,6,26,27,28,29,30,31,32,33]],['tren','Train',CAST_T.tren],['barco','Ship',CAST_T.barco],['mina','Mine',CAST_T.mina],['prof','Professor',[7]]];
+const ALB_PAGES=[['mansion','Mansion',[1,2,3,4,5,6,26,27,28,29,30,31,32,33]],['tren','Train',CAST_T.tren],['barco','Ship',CAST_T.barco],['mina','Mine',CAST_T.mina],['pueblo','Village',CAST_T.pueblo.concat(GUESTS_T.pueblo)],['campamento','Lake',CAST_T.campamento.concat(GUESTS_T.campamento)],['prof','Professor',[7]]];
 const ALB_ALL=ALB_PAGES.flatMap(p=>p[2]);const ALB_BONUS=25;
 const albName=p=>p[0]==='prof'?'Archenemy':THEMES[p[0]].name;
 const caught=id=>(S.meta.caught||{})[id];
@@ -3848,7 +4047,7 @@ function dailyNumber(){const d0=new Date(2026,0,1),d=new Date();d.setHours(0,0,0
 function startDaily(){
   const t=today(),res=S.meta.daily.results[t];
   if(res){showDailyResult(res);return;}
-  if(!S.daily||S.daily.date!==t){const B=buildCase(hashStr('noir-'+t),6,true,undefined,THEME_ORDER[dailyNumber()%4]);S.daily={date:t,active:true,cs:newCaseState(B)};}
+  if(!S.daily||S.daily.date!==t){const B=buildCase(hashStr('noir-'+t),6,true,undefined,THEME_ORDER[dailyNumber()%THEME_ORDER.length]);S.daily={date:t,active:true,cs:newCaseState(B)};}
   S.daily.active=true;save();
   if(S.daily.cs.elapsed===0)caseIntro(S.daily.cs,renderGame);else renderGame();
 }
@@ -3929,15 +4128,16 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)audioPause(
 try{const A=capApp();if(A&&A.addListener){A.addListener('backButton',onBack);A.addListener('pause',audioPause);A.addListener('resume',audioResume);}}catch(e){}
 
 /* ================= TIENDA: expansiones de pago (Google Play) ================= */
-const PID={tren:'exp_tren',barco:'exp_barco',mina:'exp_mina',pack:'pack_completo'};
-const PRICE_FB={tren:'1,99 €',barco:'1,99 €',mina:'1,99 €',pack:'3,99 €'};
+const EXPS=THEME_ORDER.filter(k=>THEME_INFO[k].price);
+const PID={tren:'exp_tren',barco:'exp_barco',mina:'exp_mina',pueblo:'exp_pueblo',campamento:'exp_campamento',pack:'pack_completo'};
+const PRICE_FB={tren:'1,99 €',barco:'1,99 €',mina:'1,99 €',pueblo:'1,99 €',campamento:'1,99 €',pack:'5,99 €'};
 const PAYWALL=()=>NATIVE;
 let OWNED={};try{OWNED=JSON.parse(localStorage.getItem('sn_owned')||'{}')||{};}catch(e){}
 const owns=k=>!k||k==='mansion'||!THEME_INFO[k]||!THEME_INFO[k].price||!PAYWALL()||!!OWNED[k];
 const trialLeft=k=>!owns(k)&&!((S.meta.trials||{})[k]);
 const storeApi=()=>window.CdvPurchase&&window.CdvPurchase.store;
 function priceOf(k){try{const st=storeApi();const p=st&&st.get(PID[k]);const pr=p&&p.pricing&&p.pricing.price;if(pr)return pr;}catch(e){}return PRICE_FB[k];}
-function setOwned(k){const ks=k==='pack'?['tren','barco','mina']:[k];let nw=false;ks.forEach(x=>{if(!OWNED[x]){OWNED[x]=1;nw=true;}});
+function setOwned(k){const ks=k==='pack'?EXPS:[k];let nw=false;ks.forEach(x=>{if(!OWNED[x]){OWNED[x]=1;nw=true;}});
   try{localStorage.setItem('sn_owned',JSON.stringify(OWNED));}catch(e){}return nw;}
 let shopCb=null,storeReady=false;
 function refreshOwned(){const st=storeApi();if(!st)return;let nw=false;
@@ -3958,14 +4158,14 @@ function buy(k){const st=storeApi();
   try{const p=st.get(PID[k]);const of=p&&p.getOffer();if(!of){toast('The store isn’t available right now.',2600);return;}
     of.order().then(err=>{if(err&&err.code!==window.CdvPurchase.ErrorCode.PAYMENT_CANCELLED&&!/cancel/i.test(err.message||''))toast('The purchase couldn’t be completed.',2600);});}catch(e){toast('The store isn’t available right now.',2600);}}
 function restoreBuys(){const st=storeApi();if(!st){toast('The store isn’t available right now.',2600);return;}
-  toast('Looking for your purchases…');try{st.restorePurchases().then(()=>{refreshOwned();setTimeout(()=>{if(!['tren','barco','mina'].some(k=>OWNED[k]))toast('There are no purchases to restore on this account.',2600);},1500);});}catch(e){}}
+  toast('Looking for your purchases…');try{st.restorePurchases().then(()=>{refreshOwned();setTimeout(()=>{if(!EXPS.some(k=>OWNED[k]))toast('There are no purchases to restore on this account.',2600);},1500);});}catch(e){}}
 function showShop(k,cb){
-  shopCb=cb||null;const one=k&&k!=='pack'&&THEME_INFO[k]&&!owns(k);const left=['tren','barco','mina'].filter(x=>!owns(x));
+  shopCb=cb||null;const one=k&&k!=='pack'&&THEME_INFO[k]&&!owns(k);const left=EXPS.filter(x=>!owns(x));
   modal(`<div class="paper tape col center shop">
     <div class="serif" style="font-size:22px">${one?THEMES[k].name:'Expansions'}</div>
     ${one?`<div class="shopsc">${ART.scene(k)}</div><div class="small" style="color:#6d5d43">${THEME_INFO[k].blurb}</div><div class="small">9 new cases · 6 culprits for your gallery · new rooms, furniture and stories</div>`:`<div class="small" style="color:#6d5d43">New settings with their own cases, culprits and stories.</div>`}
     ${one?`<button class="btn gold" id="sBuy">🔓 Unlock · ${priceOf(k)}</button>`:''}
-    ${left.length>1?`<button class="btn ${one?'':'gold'} packbtn" id="sPack"><span>📦 Complete pack: ${left.map(x=>THEMES[x].name).join(', ')}</span><b>${priceOf('pack')}</b></button>`:left.length===1&&!one?`<button class="btn gold" id="sOne">🔓 ${THEMES[left[0]].name} · ${priceOf(left[0])}</button>`:''}
+    ${left.length>1?`<button class="btn ${one?'':'gold'} packbtn" id="sPack"><span>📦 Complete pack: all ${EXPS.length} expansions</span><b>${priceOf('pack')}</b></button>`:left.length===1&&!one?`<button class="btn gold" id="sOne">🔓 ${THEMES[left[0]].name} · ${priceOf(left[0])}</button>`:''}
     ${one&&trialLeft(k)?`<button class="btn paperbtn" id="sTry">🎁 Try the first case free</button>`:''}
     <div class="row" style="width:100%"><button class="btn paperbtn grow" id="sRest">Restore purchases</button><button class="btn paperbtn grow" id="mX">Close</button></div>
     <div class="small" style="color:#6d5d43">One-time payment, no ads, no subscriptions.</div></div>`,o=>{
@@ -3982,7 +4182,7 @@ function trialEnd(){const r=S.run,k=r.theme;
     <div class="shopsc">${ART.scene(k)}</div>
     <div>You’ve solved the first case in <b>${THEMES[k].name}</b>. The killer is still at large: <b>${LAST-1} cases</b> remain, and the Professor awaits at the end.</div>
     <button class="btn gold" id="sBuy">🔓 Continue the investigation · ${priceOf(k)}</button>
-    <button class="btn packbtn" id="sPack"><span>📦 Complete pack (all 3 expansions)</span><b>${priceOf('pack')}</b></button>
+    <button class="btn packbtn" id="sPack"><span>📦 Complete pack (all expansions)</span><b>${priceOf('pack')}</b></button>
     <div class="row" style="width:100%"><button class="btn paperbtn grow" id="sRest">Restore purchases</button><button class="btn paperbtn grow" id="sBack">Back to menu</button></div>
     <div class="small" style="color:#6d5d43">Unlock now and pick up right where you left off.</div></div>`,o=>{
     shopCb=()=>{if(S.run){S.run.trial=false;save();renderMap();}};
