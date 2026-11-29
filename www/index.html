@@ -1729,7 +1729,7 @@ function renderMap(){setBg('desk');
 const VICTIMS_T={tren:['el conde Orlov','la baronesa Kessler','el diplomático Moreau','el banquero Hans','la cantante Vera Lind','el anticuario Petrov','el señor Bellamy','la princesa Irina'],barco:['el contramaestre Harlow','la heredera Astor','el armador Whitby','el sobrecargo Finch','la condesa Rossi','el banquero Gould','el doctor Pierce','la señorita Dawn'],mina:['el notario Evans','el ingeniero Morgan','el dueño Llewellyn','la viuda Price','el geólogo Hughes','el contable Jenkins','el cartero Owen','la maestra Bevan']};
 VICTIMS_T.pueblo=['el notario Benavides','la señorita Inés de Lara','el sereno Paco','el forastero Garmendia','el sacristán Ciriaco','la curandera Tomasa','el indiano Don Julián','el recaudador Peláez'];
 VICTIMS_T.hotel=['el banquero Rothmann','la princesa Anastasia','el chef Gaston','el jugador Felix Moreau','la actriz Mabel Vance','el joyero Sternberg','el marqués de Villafranca','el coronel Ashby'];
-VICTIMS_T.circo=['el señor Fratelli padre','la equilibrista Nina','el mago Alcázar','la domadora Olga','el hombre bala Tito','el ventrílocuo Ambrose','el tesorero Pelletier','el jinete Kasimir'];
+VICTIMS_T.circo=['el señor Fratelli padre','la equilibrista Nina','el mago Alcázar','la domadora Olga','el hombre bala Tito','el ventrílocuo Ambrose','el tesorero Pelletier','la amazona Katia'];
 VICTIMS_T.campamento=['el millonario Vandermeer','la cantante Lily Brooks','el guardabosques Harlan','el científico Albrecht','la heredera Celia Ward','el profesor Pemberton','el escritor Hollis','el piloto Jack Reyes'];
 const VICTIMS=['Lord Ashford','el notario Ferrán','Madame Duval','el banquero Soler','Lady Blackwood','el doctor Morel','el capitán Vance','la actriz Lola Vidal','el coleccionista Abad'];
 const VIC_IMG={};VICTIMS.forEach((v,k)=>VIC_IMG[v]=`assets/vic${k+1}.webp`);
@@ -3629,7 +3629,7 @@ function renderMap(){setBg('desk');
 const VICTIMS_T={tren:['Count Orlov','Baroness Kessler','the diplomat Moreau','the banker Hans','the singer Vera Lind','the antique dealer Petrov','Mr Bellamy','Princess Irina'],barco:['the boatswain Harlow','the heiress Astor','the shipowner Whitby','the purser Finch','Countess Rossi','the banker Gould','Doctor Pierce','Miss Dawn'],mina:['the notary Evans','the engineer Morgan','the mine owner Llewellyn','the widow Price','the geologist Hughes','the accountant Jenkins','the postman Owen','the schoolteacher Bevan']};
 VICTIMS_T.pueblo=['notary Benavides','Miss Inés de Lara','Paco the night watchman','Garmendia the stranger','Ciriaco the sexton','the healer Tomasa','Don Julián, back from the Americas','tax collector Peláez'];
 VICTIMS_T.hotel=['banker Rothmann','Princess Anastasia','chef Gaston','gambler Felix Moreau','the actress Mabel Vance','jeweller Sternberg','the Marquis of Villafranca','Colonel Ashby'];
-VICTIMS_T.circo=['old Mr Fratelli','the tightrope walker Nina','Alcázar the magician','the tamer Olga','Tito the human cannonball','Ambrose the ventriloquist','treasurer Pelletier','Kasimir the trick rider'];
+VICTIMS_T.circo=['old Mr Fratelli','the tightrope walker Nina','Alcázar the magician','the tamer Olga','Tito the human cannonball','Ambrose the ventriloquist','treasurer Pelletier','the equestrienne Katia'];
 VICTIMS_T.campamento=['millionaire Vandermeer','the singer Lily Brooks','ranger Harlan','scientist Albrecht','the heiress Celia Ward','Professor Pemberton','writer Hollis','pilot Jack Reyes'];
 const VICTIMS=['Lord Ashford','the notary Ferrán','Madame Duval','the banker Soler','Lady Blackwood','Doctor Morel','Captain Vance','the actress Lola Vidal','the collector Abad'];
 const VIC_IMG={};VICTIMS.forEach((v,k)=>VIC_IMG[v]=`assets/vic${k+1}.webp`);
@@ -3677,7 +3677,7 @@ function startCase(){
 }
 /* ---------- personas y textos ---------- */
 function person(cs,p){
-  if(p===0)return{n:cap(cs.meta.victim),r:'victim',f:/^(lady|madame|miss|baroness|princess|countess|the (singer|heiress|widow|schoolteacher|actress|healer|tightrope walker|tamer))/i.test(cs.meta.victim),victim:true};
+  if(p===0)return{n:cap(cs.meta.victim),r:'victim',f:/^(lady|madame|miss|baroness|princess|countess|the (singer|heiress|widow|schoolteacher|actress|healer|tightrope walker|tamer|equestrienne))/i.test(cs.meta.victim),victim:true};
   const id=cs.C.cast[p-1],s=SUS[id];return{n:s.n,r:s.r,a:s.a,id,f:s.f!==undefined?!!s.f:s.a==='la'};
 }
 const pName=(cs,p)=>p===0?cap(cs.meta.victim):person(cs,p).n;
