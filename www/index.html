@@ -1252,7 +1252,8 @@ const THEME_T={mansion:'fria',tren:'engr',barco:'haba',mina:'abad',circo:'circo'
 const themeNow=()=>{try{if(S.daily&&S.daily.active)return THEME_ORDER[dailyNumber()%4];return (S.run&&S.run.theme)||S.meta.theme||'mansion';}catch(e){return 'mansion';}};
 const MUSICS=[['auto','Según el escenario','cada mapa con su música'],['fria','Pista fría','pizzicato y vibráfono'],['engr','Engranajes','tic-tac retro, animada'],['haba','Habanera del sospechoso','ritmo de habanera'],['abad','Bajo la nieve','órgano y coro grave'],['zep','Sobre las nubes','arpa y clarinete'],['circo','Circo en la niebla','vals con organillo'],['pista','Tras la pista','suave, de fondo'],['case','Pasos en la sombra','misterio clásico'],['mist2','Niebla','más misterio'],['anim','Persecución','más animada'],['menu','Mansión 1926','misterio elegante']];
 const hasT=t=>!!(RAW['music_'+t]||SB['music_'+t]);
-const pickTrack=()=>{let m=S.meta.track||DEF_T;if(m==='auto')m=THEME_T[themeNow()]||'pista';return wantTrack==='case'&&m!=='case'&&hasT(m)?m:wantTrack;};
+let PREV=null;
+const pickTrack=()=>{if(PREV){const p=PREV==='auto'?(THEME_T[themeNow()]||'pista'):PREV;if(hasT(p))return p;}let m=S.meta.track||DEF_T;if(m==='auto')m=THEME_T[themeNow()]||'pista';return wantTrack==='case'&&m!=='case'&&hasT(m)?m:wantTrack;};
 const resolveT=t=>hasT(t)?t:(t==='boss'&&hasT('case'))?'case':hasT('menu')?'menu':hasT('case')?'case':null;
 let decoding=null;
 function freeMusic(keep){for(const k in SB)if(k.startsWith('music_')&&k!=='music_'+keep)delete SB[k];}
@@ -1320,7 +1321,7 @@ function coinsTo(fromEl,n=8){
     setTimeout(()=>{c.remove();if(k%2===0)sfx.coin();},800+k*60);}
 }
 function modal(html,onMount){closeModal();const o=document.createElement('div');o.className='ov';o.innerHTML=`<div class="modal">${html}</div>`;document.body.appendChild(o);if(onMount)onMount(o);return o;}
-function closeModal(){document.querySelectorAll('.ov').forEach(o=>o.remove());}
+function closeModal(){document.querySelectorAll('.ov').forEach(o=>o.remove());if(PREV){PREV=null;try{playTrack();}catch(e){}}}
 const fmt=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
 const hearts=(n,m)=>[...Array(Math.max(m,0))].map((_,k)=>ART.heart(k<n)).join('');
 const dstr=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
@@ -1397,7 +1398,7 @@ function showSettings(){
       i.onchange=()=>{save();if(k==='vsfx'&&on('sound'))sfx.note();};});
     o.querySelectorAll('#gSeg button').forEach(b=>b.onclick=()=>{const g=b.dataset.g;S.meta.gfx=g;if(g!=='bajo'&&saver()){S.meta.saver=false;toast('🔋 Modo eco desactivado');}save();applySaver();draw(o);});
     o.querySelector('#bLang').onclick=()=>{save();try{localStorage.setItem('sn_lang',(window.LANG||'es')==='es'?'en':'es');}catch(e){}location.reload();};
-    o.querySelector('#musPick').onclick=()=>{const avail=MUSICS.filter(x=>x[0]==='case'||x[0]==='auto'||hasT(x[0])||!AC);const i=avail.findIndex(x=>x[0]===(S.meta.track||DEF_T));S.meta.track=avail[(i+1)%avail.length][0];save();if(!on('music')){S.meta.music=true;applyAudio();}else playTrack();draw(o);};
+    o.querySelector('#musPick').onclick=()=>{const avail=MUSICS.filter(x=>x[0]==='case'||x[0]==='auto'||hasT(x[0])||!AC);const i=avail.findIndex(x=>x[0]===(S.meta.track||DEF_T));S.meta.track=avail[(i+1)%avail.length][0];save();PREV=S.meta.track;if(!on('music')){S.meta.music=true;applyAudio();}else playTrack();draw(o);};
     o.querySelector('#allOff').onclick=()=>{['sound','music','rainSnd'].forEach(k=>S.meta[k]=false);save();applyAudio();draw(o);toast('🔇 Todo el sonido desactivado');};});
 }
 function showSlots(){
@@ -2962,7 +2963,8 @@ const THEME_T={mansion:'fria',tren:'engr',barco:'haba',mina:'abad',circo:'circo'
 const themeNow=()=>{try{if(S.daily&&S.daily.active)return THEME_ORDER[dailyNumber()%4];return (S.run&&S.run.theme)||S.meta.theme||'mansion';}catch(e){return 'mansion';}};
 const MUSICS=[['auto','Match the setting','each setting has its own music'],['fria','Cold Trail','pizzicato and vibraphone'],['engr','Clockwork','retro tick-tock, upbeat'],['haba','Suspect’s Habanera','habanera rhythm'],['abad','Beneath the Snow','organ and low choir'],['zep','Above the Clouds','harp and clarinet'],['circo','Circus in the Fog','barrel-organ waltz'],['hint','On the Trail','soft, in the background'],['case','Footsteps in the Shadows','classic mystery'],['mist2','Fog','more mystery'],['anim','Pursuit','more upbeat'],['menu','Mansion 1926','elegant mystery']];
 const hasT=t=>!!(RAW['music_'+t]||SB['music_'+t]);
-const pickTrack=()=>{let m=S.meta.track||DEF_T;if(m==='auto')m=THEME_T[themeNow()]||'hint';return wantTrack==='case'&&m!=='case'&&hasT(m)?m:wantTrack;};
+let PREV=null;
+const pickTrack=()=>{if(PREV){const p=PREV==='auto'?(THEME_T[themeNow()]||'hint'):PREV;if(hasT(p))return p;}let m=S.meta.track||DEF_T;if(m==='auto')m=THEME_T[themeNow()]||'hint';return wantTrack==='case'&&m!=='case'&&hasT(m)?m:wantTrack;};
 const resolveT=t=>hasT(t)?t:(t==='boss'&&hasT('case'))?'case':hasT('menu')?'menu':hasT('case')?'case':null;
 let decoding=null;
 function freeMusic(keep){for(const k in SB)if(k.startsWith('music_')&&k!=='music_'+keep)delete SB[k];}
@@ -3030,7 +3032,7 @@ function coinsTo(fromEl,n=8){
     setTimeout(()=>{c.remove();if(k%2===0)sfx.coin();},800+k*60);}
 }
 function modal(html,onMount){closeModal();const o=document.createElement('div');o.className='ov';o.innerHTML=`<div class="modal">${html}</div>`;document.body.appendChild(o);if(onMount)onMount(o);return o;}
-function closeModal(){document.querySelectorAll('.ov').forEach(o=>o.remove());}
+function closeModal(){document.querySelectorAll('.ov').forEach(o=>o.remove());if(PREV){PREV=null;try{playTrack();}catch(e){}}}
 const fmt=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
 const hearts=(n,m)=>[...Array(Math.max(m,0))].map((_,k)=>ART.heart(k<n)).join('');
 const dstr=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
@@ -3107,7 +3109,7 @@ function showSettings(){
       i.onchange=()=>{save();if(k==='vsfx'&&on('sound'))sfx.note();};});
     o.querySelectorAll('#gSeg button').forEach(b=>b.onclick=()=>{const g=b.dataset.g;S.meta.gfx=g;if(g!=='bajo'&&saver()){S.meta.saver=false;toast('🔋 Eco mode turned off');}save();applySaver();draw(o);});
     o.querySelector('#bLang').onclick=()=>{save();try{localStorage.setItem('sn_lang',(window.LANG||'es')==='es'?'en':'es');}catch(e){}location.reload();};
-    o.querySelector('#musPick').onclick=()=>{const avail=MUSICS.filter(x=>x[0]==='case'||x[0]==='auto'||hasT(x[0])||!AC);const i=avail.findIndex(x=>x[0]===(S.meta.track||DEF_T));S.meta.track=avail[(i+1)%avail.length][0];save();if(!on('music')){S.meta.music=true;applyAudio();}else playTrack();draw(o);};
+    o.querySelector('#musPick').onclick=()=>{const avail=MUSICS.filter(x=>x[0]==='case'||x[0]==='auto'||hasT(x[0])||!AC);const i=avail.findIndex(x=>x[0]===(S.meta.track||DEF_T));S.meta.track=avail[(i+1)%avail.length][0];save();PREV=S.meta.track;if(!on('music')){S.meta.music=true;applyAudio();}else playTrack();draw(o);};
     o.querySelector('#allOff').onclick=()=>{['sound','music','rainSnd'].forEach(k=>S.meta[k]=false);save();applyAudio();draw(o);toast('🔇 All sound off');};});
 }
 function showSlots(){
