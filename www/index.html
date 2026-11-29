@@ -579,6 +579,20 @@ body[data-bg=menu][data-th=pueblo]::before{background-image:linear-gradient(180d
 body[data-bg=menu][data-th=campamento]::before{background-image:linear-gradient(180deg,rgba(0,0,0,.25) 0%,rgba(0,0,0,0) 26%,rgba(5,6,10,0) 48%,rgba(5,6,10,.82) 70%,rgba(5,6,10,.96) 100%),url(assets/bg_ca.webp)}
 .rulebox{margin-top:8px;background:rgba(110,23,23,.1);border-left:3px solid #8b1a1a;padding:7px 10px;font-size:14px}
 
+.cell.lkd{filter:grayscale(.85) brightness(.45)}
+.cell.lkd::after{content:'🔒';position:absolute;right:2px;top:1px;font-size:10px;opacity:.8}
+.ballcard{text-align:left;border:1px solid #b8860b!important;box-shadow:0 0 10px rgba(180,120,220,.35)}
+.ballcard.used{opacity:.6}
+.ballimg{width:34px;height:34px;object-fit:contain}
+.ballgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%}
+.ballp{display:flex;flex-direction:column;align-items:center;gap:4px;background:rgba(255,250,235,.5);border:1px solid rgba(120,90,50,.4);border-radius:8px;padding:6px;color:#2a2018;font-size:12px}
+.ballp .tok{width:46px;height:46px;position:relative}
+
+body[data-bg=menu][data-th=hotel]::before{background-image:linear-gradient(180deg,rgba(0,0,0,.25) 0%,rgba(0,0,0,0) 26%,rgba(5,6,10,0) 48%,rgba(5,6,10,.82) 70%,rgba(5,6,10,.96) 100%),url(assets/bg_ho.webp)}
+body[data-bg=menu][data-th=circo]::before{background-image:linear-gradient(180deg,rgba(0,0,0,.25) 0%,rgba(0,0,0,0) 26%,rgba(5,6,10,0) 48%,rgba(5,6,10,.82) 70%,rgba(5,6,10,.96) 100%),url(assets/bg_ci.webp)}
+.ballp .por,.ballp svg,.ballp img{width:56px!important;height:56px!important;border-radius:50%;object-fit:cover}
+.ballp>*:first-child{width:56px;height:56px;overflow:hidden;border-radius:50%}
+
 </style>
 </head>
 <body>
@@ -672,6 +686,40 @@ const OBJ={
  hojas:{s:1,on:'sobre un montón de hojas secas',has:'hojas secas'},
  mapa:{s:1,on:'sobre un mapa desplegado',has:'un mapa'},
  barro:{s:1,on:'sobre un charco de barro',has:'un charco de barro'},
+ /* hotel */
+ recepcion:{adj:'junto al mostrador de recepción',has:'un mostrador de recepción',one:1},
+ carrito:{adj:'junto a un carrito de equipaje',has:'un carrito de equipaje'},
+ ruleta:{adj:'junto a la ruleta',has:'una ruleta',one:1},
+ cartas:{adj:'junto a una mesa de cartas',has:'una mesa de cartas'},
+ tragaperras:{adj:'junto a una tragaperras',has:'una tragaperras'},
+ tocador:{adj:'junto al tocador',has:'un tocador'},
+ fogones:{adj:'junto a los fogones',has:'unos fogones'},
+ servicio:{adj:'junto a un carrito de servicio',has:'un carrito de servicio'},
+ banera:{adj:'junto a la bañera',has:'una bañera',one:1},
+ palmera:{adj:'junto a una palmera',has:'una palmera'},
+ ascensor:{adj:'junto a la cabina del ascensor',has:'la cabina del ascensor',one:1},
+ columna:{adj:'junto a una columna',has:'una columna'},
+ toallas:{s:1,on:'sobre unas toallas tiradas',has:'toallas tiradas'},
+ fichas:{s:1,on:'sobre unas fichas de casino',has:'fichas de casino'},
+ champan:{s:1,on:'sobre un charco de champán',has:'un charco de champán'},
+ /* circo */
+ pedestal:{adj:'junto a un pedestal',has:'un pedestal'},
+ aro:{adj:'junto al aro de fuego',has:'un aro de fuego',one:1},
+ heno:{adj:'junto a un fardo de heno',has:'un fardo de heno'},
+ escalera:{adj:'junto a la escalera de cuerda',has:'una escalera de cuerda'},
+ canon:{adj:'junto al cañón',has:'un cañón',one:1},
+ carromato:{adj:'junto a un carromato',has:'un carromato'},
+ espejo:{adj:'junto al espejo del camerino',has:'un espejo de camerino'},
+ maniqui:{adj:'junto a un maniquí',has:'un maniquí'},
+ bola:{adj:'junto a la bola de cristal',has:'una bola de cristal',one:1},
+ diana:{adj:'junto a la diana de cuchillos',has:'una diana de cuchillos',one:1},
+ taquilla:{adj:'junto a la taquilla',has:'una taquilla',one:1},
+ organillo:{adj:'junto al organillo',has:'un organillo',one:1},
+ pesas:{adj:'junto a las pesas',has:'unas pesas'},
+ cubo:{adj:'junto a un cubo de pescado',has:'un cubo de pescado'},
+ serrin:{s:1,on:'sobre un montón de serrín',has:'serrín'},
+ confeti:{s:1,on:'sobre un montón de confeti',has:'un montón de confeti'},
+ cartel:{s:1,on:'sobre un cartel rasgado',has:'un cartel rasgado'},
  /* mina */
  vagoneta:{adj:'junto a una vagoneta',has:'una vagoneta'},
  rocas:{adj:'junto a unas rocas',has:'unas rocas'},
@@ -706,6 +754,16 @@ const THEMES={
   rooms:{1:['la','Entrada'],2:['el','Pozo'],3:['la','Galería'],4:['el','Polvorín'],5:['el','Taller'],6:['el','Barracón']},
   furn:{1:['vagoneta','cajas','vagoneta'],2:['cabrestante','rocas','jaula'],3:['pilar','rocas','pilar'],4:['dinamita','cajas','dinamita'],5:['yunque','barril','comoda'],6:['litera','estufa','butaca']},
   stand:['railes','tablon','cuerda','charco']},
+ hotel:{name:'El Gran Hotel',tag:'Hotel Imperial, Montecarlo · 1929',rule:'locked',
+  rules:'<b>Habitación cerrada:</b> una de las salas estaba <b>cerrada con llave</b>. Nadie pudo estar dentro: descártala entera.',
+  rooms:{1:['la','Recepción'],2:['el','Casino'],3:['la','Suite'],4:['las','Cocinas'],5:['los','Baños turcos'],6:['el','Ascensor']},
+  furn:{1:['recepcion','carrito','palmera','sofa'],2:['ruleta','cartas','tragaperras'],3:['cama','tocador','piano'],4:['fogones','servicio','fogones'],5:['banera','banco','palmera'],6:['ascensor','columna','carrito']},
+  stand:['alfombra','toallas','fichas','champan']},
+ circo:{name:'El Circo',tag:'Gran Circo Fratelli · 1928',rule:'ball',
+  rules:'<b>La bola de cristal:</b> una vez por caso, Madame Zora te revela <b>la fila</b> de quien tú elijas. Úsala con cabeza.',
+  rooms:{1:['la','Pista central'],2:['la','Carpa de fieras'],3:['el','Trapecio'],4:['las','Caravanas'],5:['los','Bastidores'],6:['la','Taquilla']},
+  furn:{1:['pedestal','aro','pedestal'],2:['jaula','heno','cubo'],3:['escalera','canon','pesas'],4:['carromato','bola','baul'],5:['espejo','maniqui','baul'],6:['taquilla','organillo','diana']},
+  stand:['serrin','confeti','cartel','charco']},
  pueblo:{name:'El Pueblo',tag:'San Lorenzo de la Sierra · 1925',rule:'liar',
   rules:'<b>Habladurías:</b> en el pueblo todos hablan… y el asesino <b>miente</b>. Su pista es falsa; las de los demás, verdad.',
   rooms:{1:['la','Plaza'],2:['la','Iglesia'],3:['la','Taberna'],4:['el','Ayuntamiento'],5:['la','Herrería'],6:['el','Molino']},
@@ -756,7 +814,7 @@ function unaryOK(cl,c,C){
     default:return true;
   }
 }
-const isUnary=cl=>cl.t==='neg'?isUnary(cl.c):!(cl.t==='same'||cl.t==='alone'||cl.t==='valone'||cl.t==='rel'||cl.t==='some'||cl.t==='diag');
+const isUnary=cl=>cl.t==='neg'?isUnary(cl.c):!(cl.t==='locked'||cl.t==='same'||cl.t==='alone'||cl.t==='valone'||cl.t==='rel'||cl.t==='some'||cl.t==='diag');
 const isDiag=(a,b,n)=>Math.abs(Math.floor(a/n)-Math.floor(b/n))===1&&Math.abs(a%n-b%n)===1;
 const trueClues=C=>C.clues.filter(c=>!c.lie);
 function relOK(cl,cp,cq,n){const rp=Math.floor(cp/n),rq=Math.floor(cq/n),kp=cp%n,kq=cq%n;return cl.d==='N'?rp<rq:cl.d==='S'?rp>rq:cl.d==='W'?kp<kq:kp>kq;}
@@ -764,6 +822,7 @@ function globalOK(cells,clues,C){
   for(const cl of clues){
     if(cl.t==='neg'){if(!isUnary(cl.c)&&globalOK(cells,[cl.c],C))return false;continue;}
     if(cl.t==='diag'&&!isDiag(cells[cl.p],cells[cl.q],C.n))return false;
+    if(cl.t==='locked'&&cells.some(c=>C.room[c]===cl.v))return false;
     if(cl.t==='same'&&C.room[cells[cl.p]]!==C.room[cells[cl.q]])return false;
     if(cl.t==='rel'&&!relOK(cl,cells[cl.p],cells[cl.q],C.n))return false;
     if(cl.t==='some'&&!cells.some(c=>C.room[c]===cl.r&&C.obj[c]===cl.v))return false;
@@ -787,7 +846,8 @@ function countSolutions(C,clues,limit){
 /* ---------- resolutor "humano" por propagación (nunca adivina) ---------- */
 function propagate(C,clues,fixedInit){
   const n=C.n,M=n*n,P=C.np||n;
-  const D=[...Array(P)].map((_,p)=>{const d=new Uint8Array(M);for(let c=0;c<M;c++){if(C.blocked[c])continue;if(fixedInit&&fixedInit[p]>=0&&fixedInit[p]!==c)continue;
+  const LK=clues.filter(c=>c.t==='locked').map(c=>c.v);
+  const D=[...Array(P)].map((_,p)=>{const d=new Uint8Array(M);for(let c=0;c<M;c++){if(C.blocked[c]||LK.includes(C.room[c]))continue;if(fixedInit&&fixedInit[p]>=0&&fixedInit[p]!==c)continue;
     let ok=true;for(const cl of clues)if(cl.p===p&&isUnary(cl)&&!unaryOK(cl,c,C)){ok=false;break;}if(ok)d[c]=1;}return d;});
   const fixed=new Array(P).fill(-1),order=[];
   const rowOf=c=>Math.floor(c/n),colOf=c=>c%n;
@@ -907,6 +967,7 @@ function makeCase(seed,cfg){
     if(LIAR){for(let i=pool.length-1;i>=0;i--)if(pool[i].p===mIdx)pool.splice(i,1);}
     if(cfg.rule==='diag'&&!pool.some(x=>x.t==='diag'))continue;
     let chosen=[{p:0,t:'valone'}];
+    if(cfg.rule==='locked'){const occ=new Set(cells.map(c=>room[c]));const em=[...Array(cfg.k).keys()].filter(r=>!occ.has(r));if(!em.length)continue;chosen.push({p:-1,t:'locked',v:em[Math.floor(rng()*em.length)]});}
     const gen=pool.filter(x=>x.p===-1);if(gen.length&&rng()<0.75)chosen.push(pick(gen));
     for(let p=1;p<P;p++){if(LIAR&&p===mIdx)continue;const own=pool.filter(x=>x.p===p);chosen.push(pick(own));}
     if(cfg.rule==='diag'&&!chosen.some(x=>x.t==='diag'))chosen.push(pick(pool.filter(x=>x.t==='diag')));
@@ -915,7 +976,7 @@ function makeCase(seed,cfg){
     if(!solved){if(typeof DBG!=='undefined')DBG.uns++;continue;}
     // minimizar
     for(const x of shuffle(chosen.slice(),rng)){
-      if(x.t==='valone')continue;
+      if(x.t==='valone'||x.t==='locked')continue;
       if(x.t==='diag'&&chosen.filter(y=>y.t==='diag').length<=1)continue;
       if(x.p>0&&chosen.filter(y=>y.p===x.p).length<=1)continue;
       const test=chosen.filter(y=>y!==x);
@@ -1018,7 +1079,7 @@ const P={
   front:''}
 };
 const AS='assets/';
-[1,2,3,4,5,6].forEach(k=>PIMG[k]=AS+'p_s'+k+'.webp');for(let i=0;i<8;i++){PIMG[37+i]=AS+'p_pu'+(i+1)+'.webp';PIMG[45+i]=AS+'p_ca'+(i+1)+'.webp';}PIMG[7]=AS+'prof.webp';
+[1,2,3,4,5,6].forEach(k=>PIMG[k]=AS+'p_s'+k+'.webp');for(let i=0;i<8;i++){PIMG[37+i]=AS+'p_pu'+(i+1)+'.webp';PIMG[45+i]=AS+'p_ca'+(i+1)+'.webp';PIMG[53+i]=AS+'p_ho'+(i+1)+'.webp';PIMG[61+i]=AS+'p_ci'+(i+1)+'.webp';}PIMG[7]=AS+'prof.webp';
 ['t1','t2','t3','t4','t5','t6','b1','b2','b3','b4','b5','b6','m1','m2','m3','m4','m5','m6','g1','g2','g3','g4','g5','g6','g7','g8'].forEach((k,i)=>PIMG[8+i]=AS+'p_'+k+'.webp');
 const DUMMY={34:['#7a1c1c','#3a0c0c','#c0392b'],35:['#1f3f73','#0c1a33','#3b6fb6'],36:['#2f5d3a','#11261a','#4f9a5f']};
 function portrait(d,cls=''){
@@ -1095,6 +1156,8 @@ const TOBJ={tren:new Set(['caldera','carbonera','litera','maletas','baul','sofa'
  barco:new Set(['timon','motor','bote','cajas','litera','baul','piano','mesa','tumbona','cuerda','red','charco','alfombra','billar','escritorio','globo']),
  pueblo:new Set(['fuente','carro','bancop','farola','altar','bancoi','confesionario','campana','tonel','mesat','escritorio','archivo','yunque','fragua','muela','sacos','paja','farolillos','vino','estera']),
  campamento:new Set(['hoguera','lena','tronco','tienda','catre','baul','canoa','canas','cebo','mesa','estufa','totem','oso','camara','arbusto','farol','pielc','hojas','mapa','barro']),
+ hotel:new Set(['recepcion','carrito','sofa','ruleta','cartas','tragaperras','cama','tocador','fogones','servicio','banera','banco','palmera','ascensor','piano','columna','alfombra','toallas','fichas','champan']),
+ circo:new Set(['pedestal','aro','jaula','heno','escalera','canon','carromato','baul','espejo','maniqui','bola','diana','taquilla','organillo','pesas','cubo','serrin','confeti','cartel','charco']),
  mina:new Set(['vagoneta','rocas','pilar','dinamita','cabrestante','yunque','estufa','litera','cajas','railes','tablon','cuerda','charco','jaula','butaca','comoda'])};
 const XOBJ=new Set(['piel','cojin','naipes','libro','partitura']);
 const OBJIMG=new Set(['estanteria','mesa','barril','cama','armario','piano','chimenea','reloj','sofa','alfombra','silla','charco','cristales']);
@@ -1154,9 +1217,9 @@ const SCN={
  mina:()=>`<svg viewBox="0 0 160 110" class="mansion" aria-hidden="true"><rect width="160" height="110" fill="#1a2238"/><circle cx="130" cy="22" r="11" fill="#efe6c8"/><circle cx="125" cy="19" r="11" fill="#1a2238"/><path d="M0 60l30-24 26 12 30-26 34 22 40-10v76H0z" fill="#0b0e18"/><path d="M52 104V72q28-26 56 0v32z" fill="#000"/><path d="M52 72q28-26 56 0" stroke="#6a4a2a" stroke-width="5" fill="none"/><path d="M56 74v30M104 74v30" stroke="#6a4a2a" stroke-width="5"/><path d="M60 104l8-18h24l8 18" stroke="#5a5a62" stroke-width="2" fill="none"/><rect x="70" y="86" width="20" height="10" fill="#3a2a1a"/><circle cx="80" cy="66" r="3" fill="#f5c862"/><circle cx="80" cy="66" r="10" fill="#f5c862" opacity=".15"/><rect y="104" width="160" height="6" fill="#06070c"/></svg>`
 };
 
-const SCIMG={mansion:'photo_fachada',tren:'bg_tren',barco:'bg_barco',mina:'photo_mina_scene',pueblo:'photo_pu_scene',campamento:'photo_ca_scene'};
+const SCIMG={mansion:'photo_fachada',tren:'bg_tren',barco:'bg_barco',mina:'photo_mina_scene',pueblo:'photo_pu_scene',campamento:'photo_ca_scene',hotel:'photo_ho_scene',circo:'photo_ci_scene'};
 const scene=th=>`<img class="scnimg" src="${AS}${SCIMG[th||'mansion']||SCIMG.mansion}.webp" alt="">`;
-const placePhoto=(d,th)=>(!th||th==='mansion')?`<img class="plc photo" src="${AS}photo_room${d}.webp" alt="">`:(th==='mina'||th==='tren'||th==='barco'||th==='pueblo'||th==='campamento')?`<img class="plc photo" src="${AS}photo_${th}${d}.webp" alt="">`:place(d,th);
+const placePhoto=(d,th)=>(!th||th==='mansion')?`<img class="plc photo" src="${AS}photo_room${d}.webp" alt="">`:(th==='mina'||th==='tren'||th==='barco'||th==='pueblo'||th==='campamento'||th==='hotel'||th==='circo')?`<img class="plc photo" src="${AS}photo_${th}${d}.webp" alt="">`:place(d,th);
 const RIMG=new Set(['lupa','cafe','placa','soplon','contable','racha','botiquin','libreta','instinto']);const RIMG2={interrogatorio:'ui_m_bulb',sabueso:'ui_m_dog'};
 const relic=k=>RIMG.has(k)?`<img src="${AS}relic_${k}.webp" alt="">`:RIMG2[k]?`<img src="${AS}${RIMG2[k]}.webp" alt="">`:null;
 const img=(n,cls='')=>`<img class="${cls}" src="${AS}${n}.webp" alt="" draggable="false">`;
@@ -1173,19 +1236,23 @@ const SUS=[null,{n:'Bruno',r:'mayordomo',a:'el'},{n:'Elvira',r:'condesa',a:'la'}
  /* invitados mansión 26-33 */{n:'Agnes',r:'ama de llaves',a:'el',f:1},{n:'Fred',r:'chófer',a:'el'},{n:'Hale',r:'médico',a:'el'},{n:'Rose',r:'viuda',a:'la'},{n:'Bastien',r:'pintor',a:'el'},{n:'Ignacio',r:'sacerdote',a:'el'},{n:'Hunt',r:'cazador',a:'el'},{n:'Nick',r:'periodista',a:'el'},
  /* maniquíes de la academia (solo tutorial) 34-36 */{n:'Rojo',r:'maniquí',a:'el'},{n:'Azul',r:'maniquí',a:'el'},{n:'Verde',r:'maniquí',a:'el'},
  /* pueblo 37-44 */{n:'Don Anselmo',r:'alcalde',a:'el'},{n:'Padre Ramiro',r:'cura',a:'el'},{n:'Lola',r:'tabernera',a:'la'},{n:'Ginés',r:'herrero',a:'el'},{n:'Clara',r:'maestra',a:'la'},{n:'Don Fermín',r:'boticario',a:'el'},{n:'Tío Blas',r:'pastor',a:'el'},{n:'Doña Remedios',r:'viuda',a:'la'},
- /* campamento 45-52 */{n:'Hank',r:'guía',a:'el'},{n:'Martha',r:'cocinera',a:'la'},{n:'Elliot',r:'fotógrafo',a:'el'},{n:'Iris',r:'ornitóloga',a:'la'},{n:'Bjorn',r:'leñador',a:'el'},{n:'Daisy',r:'monitora',a:'la'},{n:'Cole',r:'cazador furtivo',a:'el'},{n:'Whitaker',r:'médico',a:'el'}];
-const CAST_T={mansion:[1,2,3,4,5,6],tren:[8,9,10,11,12,13],barco:[14,15,16,17,18,19],mina:[20,21,22,23,24,25],pueblo:[37,38,39,40,41,42],campamento:[45,46,47,48,49,50]};
+ /* campamento 45-52 */{n:'Hank',r:'guía',a:'el'},{n:'Martha',r:'cocinera',a:'la'},{n:'Elliot',r:'fotógrafo',a:'el'},{n:'Iris',r:'ornitóloga',a:'la'},{n:'Bjorn',r:'leñador',a:'el'},{n:'Daisy',r:'monitora',a:'la'},{n:'Cole',r:'cazador furtivo',a:'el'},{n:'Whitaker',r:'médico',a:'el'},
+ /* hotel 53-60 */{n:'Marcel',r:'conserje',a:'el'},{n:'Pip',r:'botones',a:'el'},{n:'Carlotta',r:'diva',a:'la'},{n:'Lucien',r:'crupier',a:'el'},{n:'Mr. Hargrove',r:'millonario',a:'el'},{n:'Vivienne',r:'heredera',a:'la'},{n:'Dmitri',r:'jugador',a:'el'},{n:'Blackwood',r:'detective rival',a:'el'},
+ /* circo 61-68 */{n:'Fratelli',r:'jefe de pista',a:'el'},{n:'Rocco',r:'domador',a:'el'},{n:'Esmeralda',r:'trapecista',a:'la'},{n:'Pepino',r:'payaso',a:'el'},{n:'Goliat',r:'forzudo',a:'el'},{n:'Madame Zora',r:'adivina',a:'la'},{n:'Silvio',r:'lanzador de cuchillos',a:'el'},{n:'Lulú',r:'contorsionista',a:'la'}];
+const CAST_T={mansion:[1,2,3,4,5,6],tren:[8,9,10,11,12,13],barco:[14,15,16,17,18,19],mina:[20,21,22,23,24,25],pueblo:[37,38,39,40,41,42],campamento:[45,46,47,48,49,50],hotel:[53,54,55,56,57,58],circo:[61,62,63,64,65,66]};
 const GUESTS=[26,27,28,29,30,31,32,33];
-const GUESTS_T={mansion:GUESTS,pueblo:[43,44],campamento:[51,52]};
+const GUESTS_T={mansion:GUESTS,pueblo:[43,44],campamento:[51,52],hotel:[59,60],circo:[67,68]};
 const PLC=[null,{n:'Biblioteca',a:'la'},{n:'Comedor',a:'el'},{n:'Invernadero',a:'el'},{n:'Bodega',a:'la'},{n:'Dormitorio',a:'el'},{n:'Salón',a:'el'}];
 const plc=(th,id)=>{const r=THEMES[th||'mansion'].rooms[id];return{a:r[0],n:r[1]};};
-const THEME_ORDER=['mansion','tren','barco','mina','pueblo','campamento'];
+const THEME_ORDER=['mansion','tren','barco','mina','pueblo','campamento','hotel','circo'];
 const THEME_INFO={
  mansion:{price:0,blurb:'La familia Ashford se reúne en su mansión. Seis sospechosos, demasiados secretos.'},
  tren:{price:1.99,blurb:'Un tren de lujo atraviesa Europa de noche. Nadie baja hasta la próxima estación.'},
  barco:{price:1.99,blurb:'En mitad del Atlántico no hay escapatoria. El asesino viaja a bordo.'},
  mina:{price:1.99,blurb:'Una mina cerrada desde el derrumbe. Alguien ha vuelto a bajar.'},
  pueblo:{price:1.99,isnew:1,blurb:'Fiestas en un pueblo de la sierra. Todos se conocen… y alguien miente.'},
+ hotel:{price:1.99,isnew:1,blurb:'Lujo, casino y secretos en Montecarlo. Y una puerta que nadie pudo abrir.'},
+ circo:{price:1.99,isnew:1,blurb:'El Gran Circo Fratelli llega a la ciudad… y la adivina lo ve todo.'},
  campamento:{price:1.99,isnew:1,blurb:'Un campamento junto a un lago de montaña. Las huellas en el barro lo cuentan todo.'}
 };
 const CASES_MANSION=[
@@ -1209,6 +1276,8 @@ const CASES_T={mansion:CASES_MANSION,
  barco:[['Hombre al agua','Se oyó un grito en cubierta y luego un chapuzón.'],['El iceberg','Mientras todos miraban el iceberg, alguien actuó.'],['Baile de máscaras','Nadie reconocía a nadie en el baile de máscaras.'],['El camarote 13','Llevaba días sin salir del camarote 13.'],['Niebla en el Atlántico','Una niebla espesa cubrió el barco esa noche.'],['La sirena del barco','La sirena sonó tres veces sin motivo.'],['El collar del capitán','El capitán custodiaba un collar de diamantes.'],['Polizón a bordo','Alguien viaja escondido en la bodega.'],['Tormenta de medianoche','La tormenta zarandeó el barco durante horas.'],['El último brindis','Brindó por la llegada a Nueva York... y no llegó.']],
  mina:[['El derrumbe','La galería principal se derrumbó hace años. Ahora, un cuerpo.'],['Fiebre del oro','Alguien encontró oro y no quiso compartirlo.'],['Grisú','Olía a gas en el pozo esa mañana.'],['El último turno','Nadie volvió del último turno.'],['La lámpara apagada','Su lámpara de carburo estaba apagada a propósito.'],['Mapa del filón','Llevaba encima el mapa de un filón secreto.'],['La vagoneta','Una vagoneta bajó sola por los raíles.'],['Dinamita húmeda','La dinamita del polvorín estaba mojada.'],['El canario mudo','El canario de la mina dejó de cantar.'],['Pozo sin fondo','Un ruido metálico subió desde el fondo del pozo.']]};
 CASES_T.pueblo=[['La verbena','Cayó en plena verbena, entre música y farolillos.'],['Las campanas','Las campanas sonaron a medianoche sin que nadie las tocara.'],['Vino envenenado','Bebió de un porrón que no era el suyo.'],['La herencia del indiano','El indiano había vuelto de América con una fortuna.'],['Un forastero en el pueblo','Llegó en la diligencia de la tarde y ya no se fue.'],['La procesión','Todos miraban la procesión cuando ocurrió.'],['Secreto de confesión','Alguien sabe la verdad y no puede contarla.'],['Carta al alcalde','Una carta anónima amenazaba con contarlo todo.'],['La partida de mus','La partida de cartas de la taberna acabó a gritos.'],['El molino parado','La rueda del molino se detuvo de golpe.']];
+CASES_T.hotel=[['La suite 101','La puerta de la suite estaba cerrada por dentro.'],['Rien ne va plus','La bola de la ruleta se paró… y él también.'],['El collar de la princesa','El collar más caro de Montecarlo ha desaparecido.'],['Servicio de habitaciones','Nadie pidió el carrito que subió a medianoche.'],['Vapor en los baños','Entre el vapor de los baños turcos, nadie vio nada.'],['El ascensor parado','El ascensor se detuvo entre dos plantas.'],['La última mano','Apostó todo a una sola carta.'],['Champán envenenado','Brindó por su suerte con la copa equivocada.'],['Gran baile de gala','La orquesta tocaba un vals cuando se apagaron las luces.'],['La llave maestra','Solo había una llave maestra… y no está en recepción.']];
+CASES_T.circo=[['El gran número','Cayó del trapecio en el número final.'],['La jaula abierta','Alguien dejó abierta la jaula del león.'],['Cuchillos en la diana','Un cuchillo falló su blanco por primera vez.'],['La taquilla vacía','La recaudación de la noche ha desaparecido.'],['El payaso triste','Nadie se rió aquella noche.'],['Bajo la carpa','La función siguió, aunque alguien no volvió a salir.'],['El hombre bala','El cañón disparó sin nadie dentro.'],['La predicción','La adivina lo había predicho la noche anterior.'],['El tren del circo','El circo partía al amanecer. Alguien no llegó al tren.'],['La noche del estreno','Era el estreno de la temporada… y el último para alguien.']];
 CASES_T.campamento=[['Huellas en el barro','Unas huellas de bota rodean el cuerpo.'],['La canoa a la deriva','Su canoa apareció vacía en mitad del lago.'],['Fuego de campamento','Mientras todos cantaban junto a la hoguera…'],['El oso','Todos culparon al oso. Pero el oso no deja huellas de bota.'],['Niebla en el lago','Al amanecer, la niebla lo cubría todo.'],['La foto revelada','En una fotografía aparece alguien que no debería estar.'],['Tormenta en la montaña','La tormenta dejó el campamento aislado.'],['El mapa del lago','Llevaba encima un viejo mapa con una cruz marcada.'],['El silbato','Se oyó un silbato en el bosque y luego, silencio.'],['La olla de la cena','Alguien echó algo en la olla de la cena.']];
 const CASES=CASES_MANSION;
 const MODIMG={reloj:'sand',apagon:'candleoff',profesor:'cap'};const modE=k=>MODIMG[k]?ART.icon(MODIMG[k],'modic'):MODS[k].e;
@@ -1308,7 +1377,7 @@ const RAW={};let idleT=0;
 function idleAudio(){clearTimeout(idleT);if(musicOn||!AC)return;idleT=setTimeout(()=>{if(!musicOn&&AC&&AC.state==='running'){try{AC.suspend();}catch(e){}}},4000);}
 function loadSounds(){if(sndLoading||!AC)return;sndLoading=true;
   const get=k=>fetch('assets/snd/'+k+'.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer();});
-  ['music_menu','music_case','music_boss','music_mist2','music_anim','music_pista','music_fria','music_engr','music_haba','music_abad','music_circo','music_zep','music_pueblo','music_campamento'].forEach(k=>get(k).then(ab=>{RAW[k]=ab;if(musicOn)playTrack();}).catch(()=>{}));
+  ['music_menu','music_case','music_boss','music_mist2','music_anim','music_pista','music_fria','music_engr','music_haba','music_abad','music_circo','music_zep','music_pueblo','music_campamento','music_hotel'].forEach(k=>get(k).then(ab=>{RAW[k]=ab;if(musicOn)playTrack();}).catch(()=>{}));
   Object.keys(SNDV).forEach(k=>get(k).then(b=>new Promise((ok,ko)=>AC.decodeAudioData(b,ok,ko))).then(buf=>{SB[k]=buf;}).catch(()=>{}));}
 function playBuf(k){const b=SB[k];if(!b)return false;idleAudio();try{const s=AC.createBufferSource(),g=AC.createGain();s.buffer=b;g.gain.value=SNDV[k]||.6;s.connect(g);g.connect(SFX);s.start();}catch(e){return false;}return true;}
 function play(fn){if(!on('sound'))return;if(!ac())return;if(CURS&&playBuf(CURS))return;idleAudio();try{fn(AC.currentTime);}catch(e){}}
@@ -1343,7 +1412,7 @@ function ramp(g,v,t){g.gain.cancelScheduledValues(AC.currentTime);g.gain.setValu
 /* música: varias pistas grabadas según la pantalla (menú, caso, caso final) */
 let wantTrack='menu',curTrack=null;
 const DEF_T='auto';
-const THEME_T={mansion:'fria',tren:'engr',barco:'haba',mina:'abad',pueblo:'pueblo',campamento:'campamento',circo:'circo',zepelin:'zep',abadia:'abad'};
+const THEME_T={mansion:'fria',tren:'engr',barco:'haba',mina:'abad',pueblo:'pueblo',campamento:'campamento',hotel:'hotel',circo:'circo',zepelin:'zep',abadia:'abad'};
 const themeNow=()=>{try{if(S.daily&&S.daily.active)return THEME_ORDER[dailyNumber()%THEME_ORDER.length];return (S.run&&S.run.theme)||S.meta.theme||'mansion';}catch(e){return 'mansion';}};
 const MUSICS=[['auto','Según el escenario','cada mapa con su música'],['fria','Pista fría','pizzicato y vibráfono'],['engr','Engranajes','tic-tac retro, animada'],['haba','Habanera del sospechoso','ritmo de habanera'],['abad','Bajo la nieve','órgano y coro grave'],['zep','Sobre las nubes','arpa y clarinete'],['circo','Circo en la niebla','vals con organillo'],['pista','Tras la pista','suave, de fondo'],['case','Pasos en la sombra','misterio clásico'],['mist2','Niebla','más misterio'],['anim','Persecución','más animada'],['menu','Mansión 1926','misterio elegante']];
 const hasT=t=>!!(RAW['music_'+t]||SB['music_'+t]);
@@ -1659,11 +1728,13 @@ function renderMap(){setBg('desk');
 /* ---------- generación de casos ---------- */
 const VICTIMS_T={tren:['el conde Orlov','la baronesa Kessler','el diplomático Moreau','el banquero Hans','la cantante Vera Lind','el anticuario Petrov','el señor Bellamy','la princesa Irina'],barco:['el contramaestre Harlow','la heredera Astor','el armador Whitby','el sobrecargo Finch','la condesa Rossi','el banquero Gould','el doctor Pierce','la señorita Dawn'],mina:['el notario Evans','el ingeniero Morgan','el dueño Llewellyn','la viuda Price','el geólogo Hughes','el contable Jenkins','el cartero Owen','la maestra Bevan']};
 VICTIMS_T.pueblo=['el notario Benavides','la señorita Inés de Lara','el sereno Paco','el forastero Garmendia','el sacristán Ciriaco','la curandera Tomasa','el indiano Don Julián','el recaudador Peláez'];
+VICTIMS_T.hotel=['el banquero Rothmann','la princesa Anastasia','el chef Gaston','el jugador Felix Moreau','la actriz Mabel Vance','el joyero Sternberg','el marqués de Villafranca','el coronel Ashby'];
+VICTIMS_T.circo=['el señor Fratelli padre','la equilibrista Nina','el mago Alcázar','la domadora Olga','el hombre bala Tito','el ventrílocuo Ambrose','el tesorero Pelletier','el jinete Kasimir'];
 VICTIMS_T.campamento=['el millonario Vandermeer','la cantante Lily Brooks','el guardabosques Harlan','el científico Albrecht','la heredera Celia Ward','el profesor Pemberton','el escritor Hollis','el piloto Jack Reyes'];
 const VICTIMS=['Lord Ashford','el notario Ferrán','Madame Duval','el banquero Soler','Lady Blackwood','el doctor Morel','el capitán Vance','la actriz Lola Vidal','el coleccionista Abad'];
 const VIC_IMG={};VICTIMS.forEach((v,k)=>VIC_IMG[v]=`assets/vic${k+1}.webp`);
 [['tren',3,'v_tren3'],['tren',4,'v_tren4'],['tren',5,'v_tren5'],['tren',6,'v_tren6'],['tren',7,'v_tren7'],['barco',0,'v_barco0'],['barco',4,'v_barco4'],['barco',5,'v_barco5'],['barco',6,'v_barco6'],['barco',7,'v_barco7'],['mina',0,'v_mina0'],['mina',1,'v_mina1'],['mina',5,'v_mina5'],['mina',6,'v_mina6'],['mina',7,'v_mina7'],['tren',0,'vt1'],['tren',1,'vt2'],['tren',2,'vt3'],['barco',1,'vb1'],['barco',2,'vb2'],['barco',3,'vb3'],['mina',2,'vm1'],['mina',4,'vm2'],['mina',3,'vm3']].forEach(([t,i,f])=>VIC_IMG[VICTIMS_T[t][i]]=`assets/p_${f}.webp`);
-['pueblo','campamento'].forEach((t,j)=>VICTIMS_T[t].forEach((v,i)=>VIC_IMG[v]=`assets/p_v${['pu','ca'][j]}${i+1}.webp`));
+['pueblo','campamento','hotel','circo'].forEach((t,j)=>VICTIMS_T[t].forEach((v,i)=>VIC_IMG[v]=`assets/p_v${['pu','ca','ho','ci'][j]}${i+1}.webp`));
 function buildCase(seed,floor,daily,titleIdx,theme){
   theme=theme||'mansion';const TH=THEMES[theme],CS=CASES_T[theme],VS=VICTIMS_T[theme]||VICTIMS;
   const rng=RNG(seed^0x5bd1e995);
@@ -1717,7 +1788,8 @@ function clueText(cl,cs){
   const C=cs.C;
   switch(cl.t){
     case'valone':return'Estaba a solas con el asesino.';
-    case'row':return`Estaba en la fila ${cl.v+1}.`;
+    case'row':return cl.ball?`🔮 Madame Zora lo vio en la fila ${cl.v+1}.`:`Estaba en la fila ${cl.v+1}.`;
+    case'locked':{const ra=roomArt(C,cl.v),pl=/^(las|los) /.test(ra),f=/^(la|las) /.test(ra);return`🔒 ${cap(ra)} ${pl?'estaban':'estaba'} ${f?'cerrada':'cerrado'}${pl?'s':''} con llave: allí no había nadie.`;}
     case'col':return`Estaba en la columna ${cl.v+1}.`;
     case'rel':return`Estaba más al ${{N:'norte',S:'sur',E:'este',W:'oeste'}[cl.d]} que ${pName(cs,cl.q)}.`;
     case'rowHas':return`En su fila había ${OBJ[cl.v].has}.`;
@@ -1751,7 +1823,7 @@ function caseIntro(cs,go){
     </div>
     <div class="serif" style="font-size:12px;letter-spacing:2px;color:#8a7650;margin-top:10px">SOSPECHOSOS</div>
     <div class="tutpor" style="justify-content:flex-start">${sus}</div>
-    ${THEMES[cs.C.theme||'mansion'].rules&&!(cs.C.clues.length&&!cs.C.clues.some(c=>c.lie||c.t==='diag'))?`<div class="rulebox">${THEMES[cs.C.theme].rules}</div>`:''}
+    ${THEMES[cs.C.theme||'mansion'].rules&&(cs.C.theme==='circo'||cs.C.clues.some(c=>c.lie||c.t==='diag'||c.t==='locked'))?`<div class="rulebox">${THEMES[cs.C.theme].rules}</div>`:''}
     ${MD?`<div style="margin-top:8px;background:rgba(160,120,60,.16);border-left:3px solid var(--gold2);padding:7px 10px;font-size:14px"><b>${modE(M.mod)} ${MD.n}:</b> ${MD.d}</div>`:''}
     <div style="font-size:13px;color:#6d5d43;margin-top:8px">Deduce dónde estaba cada uno: <b>nunca dos personas en la misma fila ni columna</b>, ni encima de un mueble. «Junto a» = casilla de al lado en la misma sala. El asesino es <b>el único que estaba a solas con la víctima</b>. El norte está arriba.</div>
   </div>
@@ -1793,7 +1865,7 @@ function renderGame(){setBg('board');
    <div class="hintbar" id="hintbar"></div>
    <div class="cards" id="cards"></div>`);
   const board=$('#board');
-  const SHORT={'Vagón restaurante':'Restaurante','Vagón de equipajes':'Equipajes','Salón mirador':'Mirador','Compartimento':'Compartim.','Puente de mando':'Puente','Sala de máquinas':'Máquinas','Salón de baile':'Baile','Bodega de carga':'Carga'};
+  const SHORT={'Carpa de fieras':'Fieras','Cabaña del guía':'Cabaña','Baños turcos':'Baños','Vagón de equipajes':'Equipajes','Salón mirador':'Mirador','Compartimento':'Compartim.','Puente de mando':'Puente','Sala de máquinas':'Máquinas','Salón de baile':'Baile','Bodega de carga':'Carga'};
   const labelCell={},taken=new Set();
   for(let r=0;r<C.k;r++){const cells=[];for(let c=0;c<n*n;c++)if(C.room[c]===r)cells.push(c);
     const score=c=>{const k=c%n;let sc=0;if(k<n-1&&C.room[c+1]===r)sc+=4;if(k<n-2&&C.room[c+2]===r)sc+=1;if(!C.obj[c])sc+=1;if(taken.has(c)||taken.has(c+1)||taken.has(c-1))sc-=10;return sc;};
@@ -1805,6 +1877,7 @@ function renderGame(){setBg('board');
     if(k<n-1&&C.room[c+1]!==C.room[c])cl+=' wr';if(k===n-1)cl+=' nr';
     if(r<n-1&&C.room[c+n]!==C.room[c])cl+=' wb';if(r===n-1)cl+=' nb';
     if(C.blocked[c])cl+=' blk';
+    if(C.clues.some(x=>x.t==='locked'&&x.v===C.room[c]))cl+=' lkd';
     d.className=cl+' fl'+C.roomIds[C.room[c]];d.dataset.i=c;
     {const th=C.theme||'mansion';d.classList.add('tex');d.style.setProperty('--tex',`url(assets/floor_${th==='mansion'?'fl':th}${C.roomIds[C.room[c]]}.webp)`);d.style.setProperty('--tp',`${(k%3)*50}% ${(r%3)*50}%`);}
     d.innerHTML=`${C.obj[c]?ART.objIcon(C.obj[c],c):''}${labelCell[C.room[c]]===c?`<span class="rlabel ${k>=n-1?'rr':''}">${SHORT[roomName(C,C.room[c])]||roomName(C,C.room[c])}</span>`:''}<span class="slot"></span>`;
@@ -1828,9 +1901,25 @@ function renderCards(){
   const {cs}=ctx();const C=cs.C;
   $('#cards').innerHTML=[...Array(C.np).keys()].map(p=>{const pe=person(cs,p);
     return`<button class="pcard ${p===0?'victim':''}" data-p="${p}"><span class="ptk">${token(cs,p)}</span><span class="pinfo"><b>${pe.n}</b><small>${pe.r}</small></span><span class="ptxt">${C.clues.map((cl,i)=>cl.p===p?`<span class="cl" data-ci="${i}">${clueText(cl,cs)}</span>`:'').join('')}</span><span class="pst"></span></button>`;}).join('')
+   +(C.theme==='circo'&&!(TUTC&&TUTC.active)?`<button class="pcard gen ballcard ${cs.ball?'used':''}" id="bBall"><span class="ptk gico">${ART.img('obj_circo_bola','ballimg')}</span><span class="pinfo"><b>Madame Zora</b><small>bola de cristal</small></span><span class="ptxt">${cs.ball?'Ya ha hablado en este caso.':'Toca para que te revele la fila de un personaje (1 vez por caso).'}</span></button>`:'')
    +(C.clues.some(cl=>cl.p===-1)?`<div class="pcard gen"><span class="ptk gico">${ART.icon('lens')}</span><span class="pinfo"><b>Testigos</b><small>pistas generales</small></span><span class="ptxt">${C.clues.map((cl,i)=>cl.p===-1?`<span class="cl" data-ci="${i}">${clueText(cl,cs)}</span>`:'').join('')}</span></div>`:'');
   document.querySelectorAll('.pcard[data-p]').forEach(b=>b.onclick=()=>selectP(+b.dataset.p));
+  const bb=document.getElementById('bBall');if(bb)bb.onclick=crystalBall;
   document.querySelectorAll('.cl').forEach(sp=>sp.onclick=e=>{e.stopPropagation();const cl=cs.C.clues[+sp.dataset.ci];if(cl.p>=0)selectP(cl.p,true);showClue(cl,sp);});
+}
+function crystalBall(){
+  const {cs}=ctx();const C=cs.C;if(cs.done)return;
+  if(cs.ball){toast('🔮 Madame Zora ya ha hablado en este caso.');return;}
+  const ps=[...Array(C.np).keys()].filter(p=>!C.clues.some(cl=>cl.p===p&&cl.t==='row'));
+  modal(`<div class="paper tape col center"><div class="serif" style="font-size:22px">🔮 La bola de cristal</div>
+    <div class="small" style="color:#6d5d43">«Dime un nombre y te diré en qué fila estaba…» Solo una vez por caso.</div>
+    <div class="ballgrid">${ps.map(p=>`<button class="ballp" data-p="${p}">${token(cs,p)}<b>${person(cs,p).n}</b></button>`).join('')}</div>
+    <button class="btn paperbtn" id="mX">Ahora no</button></div>`,o=>{
+    o.querySelector('#mX').onclick=closeModal;
+    o.querySelectorAll('.ballp').forEach(b=>b.onclick=()=>{const p=+b.dataset.p;cs.ball=1;
+      C.clues.push({p,t:'row',v:Math.floor(C.cells[p]/C.n),ball:1});closeModal();sfx.win();buzz([20,40,20]);
+      toast(`🔮 Madame Zora ve a <b>${pName(cs,p)}</b> en la fila <b>${Math.floor(C.cells[p]/C.n)+1}</b>.`,3200);renderCards();update();save();});
+  });
 }
 function selectP(p,silent){
   const {cs}=ctx();if(cs.done)return;
@@ -1841,6 +1930,7 @@ function clueCells(cs,cl){
   const C=cs.C,n=C.n,out=[];
   for(let c=0;c<n*n;c++){let ok=false;
     if(cl.t==='some')ok=C.room[c]===cl.r&&C.obj[c]===cl.v;
+    else if(cl.t==='locked')ok=C.room[c]===cl.v;
     else if(['room','notRoom','on','adj','has','rowHas','colHas','edge','inner','row','col'].includes(cl.t))ok=unaryOK(cl,c,C);
     else if(cl.t==='rel'&&cs.placed[cl.q]>=0){const cq=cs.placed[cl.q];ok=relOK(cl,c,cq,n);}
     else if(cl.t==='same'&&cs.placed[cl.q]>=0)ok=C.room[c]===C.room[cs.placed[cl.q]];
@@ -1912,6 +2002,7 @@ function onCell(c){
   }
   if(p<0){toast('Elige primero un personaje en las fichas de abajo.');return;}
   if(C.blocked[c]){toast('Nadie puede estar encima de un mueble.');return;}
+  if(C.clues.some(x=>x.t==='locked'&&x.v===C.room[c])){toast(`🔒 Esa sala estaba cerrada con llave: nadie pudo estar dentro.`,2400);return;}
   snap(cs);
   if(w>=0)cs.placed[w]=-1;
   cs.placed[p]=c;cs.xs[c]=0;sfx.place();buzz(10);
@@ -1987,7 +2078,7 @@ function openAccuse(){
   };
 }
 /* ---------- Álbum de culpables ---------- */
-const ALB_PAGES=[['mansion','Mansión',[1,2,3,4,5,6,26,27,28,29,30,31,32,33]],['tren','Tren',CAST_T.tren],['barco','Barco',CAST_T.barco],['mina','Mina',CAST_T.mina],['pueblo','Pueblo',CAST_T.pueblo.concat(GUESTS_T.pueblo)],['campamento','Lago',CAST_T.campamento.concat(GUESTS_T.campamento)],['prof','Profesor',[7]]];
+const ALB_PAGES=[['mansion','Mansión',[1,2,3,4,5,6,26,27,28,29,30,31,32,33]],['tren','Tren',CAST_T.tren],['barco','Barco',CAST_T.barco],['mina','Mina',CAST_T.mina],['pueblo','Pueblo',CAST_T.pueblo.concat(GUESTS_T.pueblo)],['campamento','Lago',CAST_T.campamento.concat(GUESTS_T.campamento)],['hotel','Hotel',CAST_T.hotel.concat(GUESTS_T.hotel)],['circo','Circo',CAST_T.circo.concat(GUESTS_T.circo)],['prof','Profesor',[7]]];
 const ALB_ALL=ALB_PAGES.flatMap(p=>p[2]);const ALB_BONUS=25;
 const albName=p=>p[0]==='prof'?'Archienemigo':THEMES[p[0]].name;
 const caught=id=>(S.meta.caught||{})[id];
@@ -2320,8 +2411,8 @@ try{const A=capApp();if(A&&A.addListener){A.addListener('backButton',onBack);A.a
 
 /* ================= TIENDA: expansiones de pago (Google Play) ================= */
 const EXPS=THEME_ORDER.filter(k=>THEME_INFO[k].price);
-const PID={tren:'exp_tren',barco:'exp_barco',mina:'exp_mina',pueblo:'exp_pueblo',campamento:'exp_campamento',pack:'pack_completo'};
-const PRICE_FB={tren:'1,99 €',barco:'1,99 €',mina:'1,99 €',pueblo:'1,99 €',campamento:'1,99 €',pack:'5,99 €'};
+const PID={tren:'exp_tren',barco:'exp_barco',mina:'exp_mina',pueblo:'exp_pueblo',campamento:'exp_campamento',hotel:'exp_hotel',circo:'exp_circo',pack:'pack_completo'};
+const PRICE_FB={tren:'1,99 €',barco:'1,99 €',mina:'1,99 €',pueblo:'1,99 €',campamento:'1,99 €',hotel:'1,99 €',circo:'1,99 €',pack:'6,99 €'};
 const PAYWALL=()=>NATIVE;
 let OWNED={};try{OWNED=JSON.parse(localStorage.getItem('sn_owned')||'{}')||{};}catch(e){}
 const owns=k=>!k||k==='mansion'||!THEME_INFO[k]||!THEME_INFO[k].price||!PAYWALL()||!!OWNED[k];
@@ -2481,6 +2572,40 @@ const OBJ={
  hojas:{s:1,on:'on a pile of dry leaves',has:'dry leaves'},
  mapa:{s:1,on:'on an unfolded map',has:'a map'},
  barro:{s:1,on:'on a mud puddle',has:'a mud puddle'},
+ /* hotel */
+ recepcion:{adj:'next to the reception desk',has:'a reception desk',one:1},
+ carrito:{adj:'next to a luggage trolley',has:'a luggage trolley'},
+ ruleta:{adj:'next to the roulette table',has:'a roulette table',one:1},
+ cartas:{adj:'next to a card table',has:'a card table'},
+ tragaperras:{adj:'next to a slot machine',has:'a slot machine'},
+ tocador:{adj:'next to the dressing table',has:'a dressing table'},
+ fogones:{adj:'next to the stove',has:'a stove'},
+ servicio:{adj:'next to a service trolley',has:'a service trolley'},
+ banera:{adj:'next to the bathtub',has:'a bathtub',one:1},
+ palmera:{adj:'next to a potted palm',has:'a potted palm'},
+ ascensor:{adj:'next to the lift cage',has:'the lift cage',one:1},
+ columna:{adj:'next to a column',has:'a column'},
+ toallas:{s:1,on:'on some dropped towels',has:'dropped towels'},
+ fichas:{s:1,on:'on some casino chips',has:'casino chips'},
+ champan:{s:1,on:'on a puddle of champagne',has:'a puddle of champagne'},
+ /* circo */
+ pedestal:{adj:'next to a pedestal',has:'a pedestal'},
+ aro:{adj:'next to the ring of fire',has:'a ring of fire',one:1},
+ heno:{adj:'next to a hay bale',has:'a hay bale'},
+ escalera:{adj:'next to the rope ladder',has:'a rope ladder'},
+ canon:{adj:'next to the cannon',has:'a cannon',one:1},
+ carromato:{adj:'next to a caravan wagon',has:'a caravan wagon'},
+ espejo:{adj:'next to the dressing-room mirror',has:'a dressing-room mirror'},
+ maniqui:{adj:'next to a mannequin',has:'a mannequin'},
+ bola:{adj:'next to the crystal ball',has:'a crystal ball',one:1},
+ diana:{adj:'next to the knife target',has:'a knife target',one:1},
+ taquilla:{adj:'next to the ticket booth',has:'a ticket booth',one:1},
+ organillo:{adj:'next to the barrel organ',has:'a barrel organ',one:1},
+ pesas:{adj:'next to the weights',has:'some weights'},
+ cubo:{adj:'next to a fish bucket',has:'a fish bucket'},
+ serrin:{s:1,on:'on a pile of sawdust',has:'sawdust'},
+ confeti:{s:1,on:'on a pile of confetti',has:'a pile of confetti'},
+ cartel:{s:1,on:'on a torn poster',has:'a torn poster'},
  /* mina */
  vagoneta:{adj:'next to a mine cart',has:'a mine cart'},
  rocas:{adj:'next to some rocks',has:'some rocks'},
@@ -2515,6 +2640,16 @@ const THEMES={
   rooms:{1:['the','Entrance'],2:['the','Shaft'],3:['the','Tunnel'],4:['the','Powder Store'],5:['the','Workshop'],6:['the','Bunkhouse']},
   furn:{1:['vagoneta','cajas','vagoneta'],2:['cabrestante','rocas','jaula'],3:['pilar','rocas','pilar'],4:['dinamita','cajas','dinamita'],5:['yunque','barril','comoda'],6:['litera','estufa','butaca']},
   stand:['railes','tablon','cuerda','charco']},
+ hotel:{name:'The Grand Hotel',tag:'Hotel Imperial, Monte Carlo · 1929',rule:'locked',
+  rules:'<b>Locked room:</b> one of the rooms was <b>locked</b>. Nobody could have been inside: rule it out completely.',
+  rooms:{1:['the','Reception'],2:['the','Casino'],3:['the','Suite'],4:['the','Kitchens'],5:['los','Turkish Baths'],6:['the','Lift']},
+  furn:{1:['recepcion','carrito','palmera','sofa'],2:['ruleta','cartas','tragaperras'],3:['cama','tocador','piano'],4:['fogones','servicio','fogones'],5:['banera','banco','palmera'],6:['ascensor','columna','carrito']},
+  stand:['alfombra','toallas','fichas','champan']},
+ circo:{name:'The Circus',tag:'Great Fratelli Circus · 1928',rule:'ball',
+  rules:'<b>The crystal ball:</b> once per case, Madame Zora reveals <b>the row</b> of anyone you choose. Use it wisely.',
+  rooms:{1:['the','Ring'],2:['the','Menagerie'],3:['the','Trapeze'],4:['the','Caravans'],5:['los','Backstage'],6:['the','Box Office']},
+  furn:{1:['pedestal','aro','pedestal'],2:['jaula','heno','cubo'],3:['escalera','canon','pesas'],4:['carromato','bola','baul'],5:['espejo','maniqui','baul'],6:['taquilla','organillo','diana']},
+  stand:['serrin','confeti','cartel','charco']},
  pueblo:{name:'The Village',tag:'San Lorenzo de la Sierra · 1925',rule:'liar',
   rules:'<b>Village gossip:</b> everyone talks… and the killer <b>lies</b>. Their clue is false; everyone else’s is true.',
   rooms:{1:['the','Square'],2:['the','Church'],3:['the','Tavern'],4:['the','Town Hall'],5:['the','Forge'],6:['the','Mill']},
@@ -2565,7 +2700,7 @@ function unaryOK(cl,c,C){
     default:return true;
   }
 }
-const isUnary=cl=>cl.t==='neg'?isUnary(cl.c):!(cl.t==='same'||cl.t==='alone'||cl.t==='valone'||cl.t==='rel'||cl.t==='some'||cl.t==='diag');
+const isUnary=cl=>cl.t==='neg'?isUnary(cl.c):!(cl.t==='locked'||cl.t==='same'||cl.t==='alone'||cl.t==='valone'||cl.t==='rel'||cl.t==='some'||cl.t==='diag');
 const isDiag=(a,b,n)=>Math.abs(Math.floor(a/n)-Math.floor(b/n))===1&&Math.abs(a%n-b%n)===1;
 const trueClues=C=>C.clues.filter(c=>!c.lie);
 function relOK(cl,cp,cq,n){const rp=Math.floor(cp/n),rq=Math.floor(cq/n),kp=cp%n,kq=cq%n;return cl.d==='N'?rp<rq:cl.d==='S'?rp>rq:cl.d==='W'?kp<kq:kp>kq;}
@@ -2573,6 +2708,7 @@ function globalOK(cells,clues,C){
   for(const cl of clues){
     if(cl.t==='neg'){if(!isUnary(cl.c)&&globalOK(cells,[cl.c],C))return false;continue;}
     if(cl.t==='diag'&&!isDiag(cells[cl.p],cells[cl.q],C.n))return false;
+    if(cl.t==='locked'&&cells.some(c=>C.room[c]===cl.v))return false;
     if(cl.t==='same'&&C.room[cells[cl.p]]!==C.room[cells[cl.q]])return false;
     if(cl.t==='rel'&&!relOK(cl,cells[cl.p],cells[cl.q],C.n))return false;
     if(cl.t==='some'&&!cells.some(c=>C.room[c]===cl.r&&C.obj[c]===cl.v))return false;
@@ -2596,7 +2732,8 @@ function countSolutions(C,clues,limit){
 /* ---------- resolutor "humano" por propagación (nunca adivina) ---------- */
 function propagate(C,clues,fixedInit){
   const n=C.n,M=n*n,P=C.np||n;
-  const D=[...Array(P)].map((_,p)=>{const d=new Uint8Array(M);for(let c=0;c<M;c++){if(C.blocked[c])continue;if(fixedInit&&fixedInit[p]>=0&&fixedInit[p]!==c)continue;
+  const LK=clues.filter(c=>c.t==='locked').map(c=>c.v);
+  const D=[...Array(P)].map((_,p)=>{const d=new Uint8Array(M);for(let c=0;c<M;c++){if(C.blocked[c]||LK.includes(C.room[c]))continue;if(fixedInit&&fixedInit[p]>=0&&fixedInit[p]!==c)continue;
     let ok=true;for(const cl of clues)if(cl.p===p&&isUnary(cl)&&!unaryOK(cl,c,C)){ok=false;break;}if(ok)d[c]=1;}return d;});
   const fixed=new Array(P).fill(-1),order=[];
   const rowOf=c=>Math.floor(c/n),colOf=c=>c%n;
@@ -2716,6 +2853,7 @@ function makeCase(seed,cfg){
     if(LIAR){for(let i=pool.length-1;i>=0;i--)if(pool[i].p===mIdx)pool.splice(i,1);}
     if(cfg.rule==='diag'&&!pool.some(x=>x.t==='diag'))continue;
     let chosen=[{p:0,t:'valone'}];
+    if(cfg.rule==='locked'){const occ=new Set(cells.map(c=>room[c]));const em=[...Array(cfg.k).keys()].filter(r=>!occ.has(r));if(!em.length)continue;chosen.push({p:-1,t:'locked',v:em[Math.floor(rng()*em.length)]});}
     const gen=pool.filter(x=>x.p===-1);if(gen.length&&rng()<0.75)chosen.push(pick(gen));
     for(let p=1;p<P;p++){if(LIAR&&p===mIdx)continue;const own=pool.filter(x=>x.p===p);chosen.push(pick(own));}
     if(cfg.rule==='diag'&&!chosen.some(x=>x.t==='diag'))chosen.push(pick(pool.filter(x=>x.t==='diag')));
@@ -2724,7 +2862,7 @@ function makeCase(seed,cfg){
     if(!solved){if(typeof DBG!=='undefined')DBG.uns++;continue;}
     // minimizar
     for(const x of shuffle(chosen.slice(),rng)){
-      if(x.t==='valone')continue;
+      if(x.t==='valone'||x.t==='locked')continue;
       if(x.t==='diag'&&chosen.filter(y=>y.t==='diag').length<=1)continue;
       if(x.p>0&&chosen.filter(y=>y.p===x.p).length<=1)continue;
       const test=chosen.filter(y=>y!==x);
@@ -2827,7 +2965,7 @@ const P={
   front:''}
 };
 const AS='assets/';
-[1,2,3,4,5,6].forEach(k=>PIMG[k]=AS+'p_s'+k+'.webp');for(let i=0;i<8;i++){PIMG[37+i]=AS+'p_pu'+(i+1)+'.webp';PIMG[45+i]=AS+'p_ca'+(i+1)+'.webp';}PIMG[7]=AS+'prof.webp';
+[1,2,3,4,5,6].forEach(k=>PIMG[k]=AS+'p_s'+k+'.webp');for(let i=0;i<8;i++){PIMG[37+i]=AS+'p_pu'+(i+1)+'.webp';PIMG[45+i]=AS+'p_ca'+(i+1)+'.webp';PIMG[53+i]=AS+'p_ho'+(i+1)+'.webp';PIMG[61+i]=AS+'p_ci'+(i+1)+'.webp';}PIMG[7]=AS+'prof.webp';
 ['t1','t2','t3','t4','t5','t6','b1','b2','b3','b4','b5','b6','m1','m2','m3','m4','m5','m6','g1','g2','g3','g4','g5','g6','g7','g8'].forEach((k,i)=>PIMG[8+i]=AS+'p_'+k+'.webp');
 const DUMMY={34:['#7a1c1c','#3a0c0c','#c0392b'],35:['#1f3f73','#0c1a33','#3b6fb6'],36:['#2f5d3a','#11261a','#4f9a5f']};
 function portrait(d,cls=''){
@@ -2904,6 +3042,8 @@ const TOBJ={tren:new Set(['caldera','carbonera','litera','maletas','baul','sofa'
  barco:new Set(['timon','motor','bote','cajas','litera','baul','piano','mesa','tumbona','cuerda','red','charco','alfombra','billar','escritorio','globo']),
  pueblo:new Set(['fuente','carro','bancop','farola','altar','bancoi','confesionario','campana','tonel','mesat','escritorio','archivo','yunque','fragua','muela','sacos','paja','farolillos','vino','estera']),
  campamento:new Set(['hoguera','lena','tronco','tienda','catre','baul','canoa','canas','cebo','mesa','estufa','totem','oso','camara','arbusto','farol','pielc','hojas','mapa','barro']),
+ hotel:new Set(['recepcion','carrito','sofa','ruleta','cartas','tragaperras','cama','tocador','fogones','servicio','banera','banco','palmera','ascensor','piano','columna','alfombra','toallas','fichas','champan']),
+ circo:new Set(['pedestal','aro','jaula','heno','escalera','canon','carromato','baul','espejo','maniqui','bola','diana','taquilla','organillo','pesas','cubo','serrin','confeti','cartel','charco']),
  mina:new Set(['vagoneta','rocas','pilar','dinamita','cabrestante','yunque','estufa','litera','cajas','railes','tablon','cuerda','charco','jaula','butaca','comoda'])};
 const XOBJ=new Set(['piel','cojin','naipes','libro','partitura']);
 const OBJIMG=new Set(['estanteria','mesa','barril','cama','armario','piano','chimenea','reloj','sofa','alfombra','silla','charco','cristales']);
@@ -2963,9 +3103,9 @@ const SCN={
  mina:()=>`<svg viewBox="0 0 160 110" class="mansion" aria-hidden="true"><rect width="160" height="110" fill="#1a2238"/><circle cx="130" cy="22" r="11" fill="#efe6c8"/><circle cx="125" cy="19" r="11" fill="#1a2238"/><path d="M0 60l30-24 26 12 30-26 34 22 40-10v76H0z" fill="#0b0e18"/><path d="M52 104V72q28-26 56 0v32z" fill="#000"/><path d="M52 72q28-26 56 0" stroke="#6a4a2a" stroke-width="5" fill="none"/><path d="M56 74v30M104 74v30" stroke="#6a4a2a" stroke-width="5"/><path d="M60 104l8-18h24l8 18" stroke="#5a5a62" stroke-width="2" fill="none"/><rect x="70" y="86" width="20" height="10" fill="#3a2a1a"/><circle cx="80" cy="66" r="3" fill="#f5c862"/><circle cx="80" cy="66" r="10" fill="#f5c862" opacity=".15"/><rect y="104" width="160" height="6" fill="#06070c"/></svg>`
 };
 
-const SCIMG={mansion:'photo_fachada',tren:'bg_tren',barco:'bg_barco',mina:'photo_mina_scene',pueblo:'photo_pu_scene',campamento:'photo_ca_scene'};
+const SCIMG={mansion:'photo_fachada',tren:'bg_tren',barco:'bg_barco',mina:'photo_mina_scene',pueblo:'photo_pu_scene',campamento:'photo_ca_scene',hotel:'photo_ho_scene',circo:'photo_ci_scene'};
 const scene=th=>`<img class="scnimg" src="${AS}${SCIMG[th||'mansion']||SCIMG.mansion}.webp" alt="">`;
-const placePhoto=(d,th)=>(!th||th==='mansion')?`<img class="plc photo" src="${AS}photo_room${d}.webp" alt="">`:(th==='mina'||th==='tren'||th==='barco'||th==='pueblo'||th==='campamento')?`<img class="plc photo" src="${AS}photo_${th}${d}.webp" alt="">`:place(d,th);
+const placePhoto=(d,th)=>(!th||th==='mansion')?`<img class="plc photo" src="${AS}photo_room${d}.webp" alt="">`:(th==='mina'||th==='tren'||th==='barco'||th==='pueblo'||th==='campamento'||th==='hotel'||th==='circo')?`<img class="plc photo" src="${AS}photo_${th}${d}.webp" alt="">`:place(d,th);
 const RIMG=new Set(['lupa','cafe','placa','soplon','contable','racha','botiquin','libreta','instinto']);const RIMG2={interrogatorio:'ui_m_bulb',sabueso:'ui_m_dog'};
 const relic=k=>RIMG.has(k)?`<img src="${AS}relic_${k}.webp" alt="">`:RIMG2[k]?`<img src="${AS}${RIMG2[k]}.webp" alt="">`:null;
 const img=(n,cls='')=>`<img class="${cls}" src="${AS}${n}.webp" alt="" draggable="false">`;
@@ -2982,19 +3122,23 @@ const SUS=[null,{n:'Bruno',r:'butler',a:'el'},{n:'Elvira',r:'countess',a:'la'},{
  /* invitados mansión 26-33 */{n:'Agnes',r:'housekeeper',a:'el',f:1},{n:'Fred',r:'chauffeur',a:'el'},{n:'Hale',r:'doctor',a:'el'},{n:'Rose',r:'widow',a:'la'},{n:'Bastien',r:'painter',a:'el'},{n:'Ignacio',r:'priest',a:'el'},{n:'Hunt',r:'hunter',a:'el'},{n:'Nick',r:'journalist',a:'el'},
  /* maniquíes de la academia (solo tutorial) 34-36 */{n:'Red',r:'dummy',a:'el'},{n:'Blue',r:'dummy',a:'el'},{n:'Green',r:'dummy',a:'el'},
  /* pueblo 37-44 */{n:'Don Anselmo',r:'mayor',a:'el'},{n:'Father Ramiro',r:'priest',a:'el'},{n:'Lola',r:'innkeeper',a:'la'},{n:'Ginés',r:'blacksmith',a:'el'},{n:'Clara',r:'schoolteacher',a:'la'},{n:'Don Fermín',r:'apothecary',a:'el'},{n:'Old Blas',r:'shepherd',a:'el'},{n:'Doña Remedios',r:'widow',a:'la'},
- /* campamento 45-52 */{n:'Hank',r:'guide',a:'el'},{n:'Martha',r:'cook',a:'la'},{n:'Elliot',r:'photographer',a:'el'},{n:'Iris',r:'ornithologist',a:'la'},{n:'Bjorn',r:'lumberjack',a:'el'},{n:'Daisy',r:'camp counsellor',a:'la'},{n:'Cole',r:'poacher',a:'el'},{n:'Whitaker',r:'doctor',a:'el'}];
-const CAST_T={mansion:[1,2,3,4,5,6],tren:[8,9,10,11,12,13],barco:[14,15,16,17,18,19],mina:[20,21,22,23,24,25],pueblo:[37,38,39,40,41,42],campamento:[45,46,47,48,49,50]};
+ /* campamento 45-52 */{n:'Hank',r:'guide',a:'el'},{n:'Martha',r:'cook',a:'la'},{n:'Elliot',r:'photographer',a:'el'},{n:'Iris',r:'ornithologist',a:'la'},{n:'Bjorn',r:'lumberjack',a:'el'},{n:'Daisy',r:'camp counsellor',a:'la'},{n:'Cole',r:'poacher',a:'el'},{n:'Whitaker',r:'doctor',a:'el'},
+ /* hotel 53-60 */{n:'Marcel',r:'concierge',a:'el'},{n:'Pip',r:'bellboy',a:'el'},{n:'Carlotta',r:'diva',a:'la'},{n:'Lucien',r:'croupier',a:'el'},{n:'Mr. Hargrove',r:'millionaire',a:'el'},{n:'Vivienne',r:'heiress',a:'la'},{n:'Dmitri',r:'gambler',a:'el'},{n:'Blackwood',r:'rival detective',a:'el'},
+ /* circo 61-68 */{n:'Fratelli',r:'ringmaster',a:'el'},{n:'Rocco',r:'lion tamer',a:'el'},{n:'Esmeralda',r:'trapeze artist',a:'la'},{n:'Pepino',r:'clown',a:'el'},{n:'Goliat',r:'strongman',a:'el'},{n:'Madame Zora',r:'fortune teller',a:'la'},{n:'Silvio',r:'knife thrower',a:'el'},{n:'Lulú',r:'contortionist',a:'la'}];
+const CAST_T={mansion:[1,2,3,4,5,6],tren:[8,9,10,11,12,13],barco:[14,15,16,17,18,19],mina:[20,21,22,23,24,25],pueblo:[37,38,39,40,41,42],campamento:[45,46,47,48,49,50],hotel:[53,54,55,56,57,58],circo:[61,62,63,64,65,66]};
 const GUESTS=[26,27,28,29,30,31,32,33];
-const GUESTS_T={mansion:GUESTS,pueblo:[43,44],campamento:[51,52]};
+const GUESTS_T={mansion:GUESTS,pueblo:[43,44],campamento:[51,52],hotel:[59,60],circo:[67,68]};
 const PLC=[null,{n:'Library',a:'the'},{n:'Dining Room',a:'the'},{n:'Conservatory',a:'the'},{n:'Wine Cellar',a:'the'},{n:'Bedroom',a:'the'},{n:'Drawing Room',a:'the'}];
 const plc=(th,id)=>{const r=THEMES[th||'mansion'].rooms[id];return{a:r[0],n:r[1]};};
-const THEME_ORDER=['mansion','tren','barco','mina','pueblo','campamento'];
+const THEME_ORDER=['mansion','tren','barco','mina','pueblo','campamento','hotel','circo'];
 const THEME_INFO={
  mansion:{price:0,blurb:'The Ashford family gathers at their mansion. Six suspects, too many secrets.'},
  tren:{price:1.99,blurb:'A luxury train crosses Europe by night. Nobody gets off before the next station.'},
  barco:{price:1.99,blurb:'In the middle of the Atlantic there is no escape. The killer is on board.'},
  mina:{price:1.99,blurb:'A mine closed since the cave-in. Someone has gone back down.'},
  pueblo:{price:1.99,isnew:1,blurb:'Festival days in a mountain village. Everyone knows everyone… and someone is lying.'},
+ hotel:{price:1.99,isnew:1,blurb:'Luxury, a casino and secrets in Monte Carlo. And a door nobody could open.'},
+ circo:{price:1.99,isnew:1,blurb:'The Great Fratelli Circus comes to town… and the fortune teller sees everything.'},
  campamento:{price:1.99,isnew:1,blurb:'A camp by a mountain lake. The footprints in the mud tell the whole story.'}
 };
 const CASES_MANSION=[
@@ -3018,6 +3162,8 @@ const CASES_T={mansion:CASES_MANSION,
  barco:[['Man Overboard','A scream on deck, then a splash.'],['The Iceberg','While everyone watched the iceberg, someone struck.'],['Masked Ball','Nobody recognised anybody at the masked ball.'],['Cabin 13','They hadn’t left cabin 13 for days.'],['Fog on the Atlantic','A thick fog wrapped the ship that night.'],['The Ship’s Horn','The horn sounded three times for no reason.'],['The Captain’s Necklace','The captain was guarding a diamond necklace.'],['Stowaway on Board','Someone is hiding in the hold.'],['Midnight Storm','The storm tossed the ship for hours.'],['The Last Toast','They toasted their arrival in New York... and never arrived.']],
  mina:[['The Cave-In','The main tunnel collapsed years ago. Now, a body.'],['Gold Fever','Someone found gold and wouldn’t share it.'],['Firedamp','The shaft smelled of gas that morning.'],['The Last Shift','Nobody came back from the last shift.'],['The Lamp That Went Out','Their carbide lamp had been put out on purpose.'],['Map of the Seam','They were carrying a map of a secret seam.'],['The Runaway Cart','A mine cart rolled down the rails on its own.'],['Damp Dynamite','The dynamite in the powder store was soaked.'],['The Silent Canary','The mine’s canary stopped singing.'],['Bottomless Shaft','A metallic clang rose from the bottom of the shaft.']]};
 CASES_T.pueblo=[['The Street Party','They fell in the middle of the street party, amid music and paper lanterns.'],['The Bells','The bells rang at midnight with nobody pulling the rope.'],['Poisoned Wine','They drank from a wine jug that wasn’t theirs.'],['The Emigrant’s Fortune','A local had come back from the Americas with a fortune.'],['A Stranger in Town','They arrived on the afternoon coach and never left.'],['The Procession','Everyone was watching the procession when it happened.'],['Seal of Confession','Someone knows the truth and cannot tell it.'],['A Letter to the Mayor','An anonymous letter threatened to tell everything.'],['The Card Game','The card game at the tavern ended in shouting.'],['The Stopped Mill','The mill wheel suddenly stopped.']];
+CASES_T.hotel=[['Suite 101','The suite door was locked from the inside.'],['Rien ne va plus','The roulette ball stopped… and so did their heart.'],['The Princess’s Necklace','The most expensive necklace in Monte Carlo has vanished.'],['Room Service','Nobody ordered the trolley that went up at midnight.'],['Steam in the Baths','In the steam of the Turkish baths, nobody saw a thing.'],['The Stalled Lift','The lift stopped between two floors.'],['The Last Hand','They bet everything on a single card.'],['Poisoned Champagne','They toasted their luck with the wrong glass.'],['The Grand Gala Ball','The orchestra was playing a waltz when the lights went out.'],['The Master Key','There was only one master key… and it isn’t at reception.']];
+CASES_T.circo=[['The Grand Finale','They fell from the trapeze during the final act.'],['The Open Cage','Someone left the lion’s cage open.'],['Knives on the Target','A knife missed its mark for the first time.'],['The Empty Till','The night’s takings have vanished.'],['The Sad Clown','Nobody laughed that night.'],['Under the Big Top','The show went on, though someone never came back out.'],['The Human Cannonball','The cannon fired with nobody inside.'],['The Prediction','The fortune teller had predicted it the night before.'],['The Circus Train','The circus left at dawn. Someone never made the train.'],['Opening Night','It was the season’s opening night… and someone’s last.']];
 CASES_T.campamento=[['Footprints in the Mud','Boot prints circle the body.'],['The Drifting Canoe','Their canoe turned up empty in the middle of the lake.'],['Campfire Tales','While everyone sang around the campfire…'],['The Bear','Everyone blamed the bear. But bears don’t leave boot prints.'],['Fog on the Lake','At dawn, fog covered everything.'],['The Developed Photo','Someone appears in a photograph who shouldn’t be there.'],['Mountain Storm','The storm cut the camp off.'],['The Lake Map','They carried an old map marked with a cross.'],['The Whistle','A whistle sounded in the woods, then silence.'],['The Dinner Pot','Someone slipped something into the dinner pot.']];
 const CASES=CASES_MANSION;
 const MODIMG={reloj:'sand',apagon:'candleoff',profesor:'cap'};const modE=k=>MODIMG[k]?ART.icon(MODIMG[k],'modic'):MODS[k].e;
@@ -3117,7 +3263,7 @@ const RAW={};let idleT=0;
 function idleAudio(){clearTimeout(idleT);if(musicOn||!AC)return;idleT=setTimeout(()=>{if(!musicOn&&AC&&AC.state==='running'){try{AC.suspend();}catch(e){}}},4000);}
 function loadSounds(){if(sndLoading||!AC)return;sndLoading=true;
   const get=k=>fetch('assets/snd/'+k+'.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer();});
-  ['music_menu','music_case','music_boss','music_mist2','music_anim','music_pista','music_fria','music_engr','music_haba','music_abad','music_circo','music_zep','music_pueblo','music_campamento'].forEach(k=>get(k).then(ab=>{RAW[k]=ab;if(musicOn)playTrack();}).catch(()=>{}));
+  ['music_menu','music_case','music_boss','music_mist2','music_anim','music_pista','music_fria','music_engr','music_haba','music_abad','music_circo','music_zep','music_pueblo','music_campamento','music_hotel'].forEach(k=>get(k).then(ab=>{RAW[k]=ab;if(musicOn)playTrack();}).catch(()=>{}));
   Object.keys(SNDV).forEach(k=>get(k).then(b=>new Promise((ok,ko)=>AC.decodeAudioData(b,ok,ko))).then(buf=>{SB[k]=buf;}).catch(()=>{}));}
 function playBuf(k){const b=SB[k];if(!b)return false;idleAudio();try{const s=AC.createBufferSource(),g=AC.createGain();s.buffer=b;g.gain.value=SNDV[k]||.6;s.connect(g);g.connect(SFX);s.start();}catch(e){return false;}return true;}
 function play(fn){if(!on('sound'))return;if(!ac())return;if(CURS&&playBuf(CURS))return;idleAudio();try{fn(AC.currentTime);}catch(e){}}
@@ -3152,7 +3298,7 @@ function ramp(g,v,t){g.gain.cancelScheduledValues(AC.currentTime);g.gain.setValu
 /* música: varias pistas grabadas según la pantalla (menú, caso, caso final) */
 let wantTrack='menu',curTrack=null;
 const DEF_T='auto';
-const THEME_T={mansion:'fria',tren:'engr',barco:'haba',mina:'abad',pueblo:'pueblo',campamento:'campamento',circo:'circo',zepelin:'zep',abadia:'abad'};
+const THEME_T={mansion:'fria',tren:'engr',barco:'haba',mina:'abad',pueblo:'pueblo',campamento:'campamento',hotel:'hotel',circo:'circo',zepelin:'zep',abadia:'abad'};
 const themeNow=()=>{try{if(S.daily&&S.daily.active)return THEME_ORDER[dailyNumber()%THEME_ORDER.length];return (S.run&&S.run.theme)||S.meta.theme||'mansion';}catch(e){return 'mansion';}};
 const MUSICS=[['auto','Match the setting','each setting has its own music'],['fria','Cold Trail','pizzicato and vibraphone'],['engr','Clockwork','retro tick-tock, upbeat'],['haba','Suspect’s Habanera','habanera rhythm'],['abad','Beneath the Snow','organ and low choir'],['zep','Above the Clouds','harp and clarinet'],['circo','Circus in the Fog','barrel-organ waltz'],['hint','On the Trail','soft, in the background'],['case','Footsteps in the Shadows','classic mystery'],['mist2','Fog','more mystery'],['anim','Pursuit','more upbeat'],['menu','Mansion 1926','elegant mystery']];
 const hasT=t=>!!(RAW['music_'+t]||SB['music_'+t]);
@@ -3468,11 +3614,13 @@ function renderMap(){setBg('desk');
 /* ---------- generación de casos ---------- */
 const VICTIMS_T={tren:['Count Orlov','Baroness Kessler','the diplomat Moreau','the banker Hans','the singer Vera Lind','the antique dealer Petrov','Mr Bellamy','Princess Irina'],barco:['the boatswain Harlow','the heiress Astor','the shipowner Whitby','the purser Finch','Countess Rossi','the banker Gould','Doctor Pierce','Miss Dawn'],mina:['the notary Evans','the engineer Morgan','the mine owner Llewellyn','the widow Price','the geologist Hughes','the accountant Jenkins','the postman Owen','the schoolteacher Bevan']};
 VICTIMS_T.pueblo=['notary Benavides','Miss Inés de Lara','Paco the night watchman','Garmendia the stranger','Ciriaco the sexton','the healer Tomasa','Don Julián, back from the Americas','tax collector Peláez'];
+VICTIMS_T.hotel=['banker Rothmann','Princess Anastasia','chef Gaston','gambler Felix Moreau','the actress Mabel Vance','jeweller Sternberg','the Marquis of Villafranca','Colonel Ashby'];
+VICTIMS_T.circo=['old Mr Fratelli','the tightrope walker Nina','Alcázar the magician','the tamer Olga','Tito the human cannonball','Ambrose the ventriloquist','treasurer Pelletier','Kasimir the trick rider'];
 VICTIMS_T.campamento=['millionaire Vandermeer','the singer Lily Brooks','ranger Harlan','scientist Albrecht','the heiress Celia Ward','Professor Pemberton','writer Hollis','pilot Jack Reyes'];
 const VICTIMS=['Lord Ashford','the notary Ferrán','Madame Duval','the banker Soler','Lady Blackwood','Doctor Morel','Captain Vance','the actress Lola Vidal','the collector Abad'];
 const VIC_IMG={};VICTIMS.forEach((v,k)=>VIC_IMG[v]=`assets/vic${k+1}.webp`);
 [['tren',3,'v_tren3'],['tren',4,'v_tren4'],['tren',5,'v_tren5'],['tren',6,'v_tren6'],['tren',7,'v_tren7'],['barco',0,'v_barco0'],['barco',4,'v_barco4'],['barco',5,'v_barco5'],['barco',6,'v_barco6'],['barco',7,'v_barco7'],['mina',0,'v_mina0'],['mina',1,'v_mina1'],['mina',5,'v_mina5'],['mina',6,'v_mina6'],['mina',7,'v_mina7'],['tren',0,'vt1'],['tren',1,'vt2'],['tren',2,'vt3'],['barco',1,'vb1'],['barco',2,'vb2'],['barco',3,'vb3'],['mina',2,'vm1'],['mina',4,'vm2'],['mina',3,'vm3']].forEach(([t,i,f])=>VIC_IMG[VICTIMS_T[t][i]]=`assets/p_${f}.webp`);
-['pueblo','campamento'].forEach((t,j)=>VICTIMS_T[t].forEach((v,i)=>VIC_IMG[v]=`assets/p_v${['pu','ca'][j]}${i+1}.webp`));
+['pueblo','campamento','hotel','circo'].forEach((t,j)=>VICTIMS_T[t].forEach((v,i)=>VIC_IMG[v]=`assets/p_v${['pu','ca','ho','ci'][j]}${i+1}.webp`));
 function buildCase(seed,floor,daily,titleIdx,theme){
   theme=theme||'mansion';const TH=THEMES[theme],CS=CASES_T[theme],VS=VICTIMS_T[theme]||VICTIMS;
   const rng=RNG(seed^0x5bd1e995);
@@ -3515,7 +3663,7 @@ function startCase(){
 }
 /* ---------- personas y textos ---------- */
 function person(cs,p){
-  if(p===0)return{n:cap(cs.meta.victim),r:'victim',f:/^(lady|madame|miss|baroness|princess|countess|the (singer|heiress|widow|schoolteacher|actress|healer))/i.test(cs.meta.victim),victim:true};
+  if(p===0)return{n:cap(cs.meta.victim),r:'victim',f:/^(lady|madame|miss|baroness|princess|countess|the (singer|heiress|widow|schoolteacher|actress|healer|tightrope walker|tamer))/i.test(cs.meta.victim),victim:true};
   const id=cs.C.cast[p-1],s=SUS[id];return{n:s.n,r:s.r,a:s.a,id,f:s.f!==undefined?!!s.f:s.a==='la'};
 }
 const pName=(cs,p)=>p===0?cap(cs.meta.victim):person(cs,p).n;
@@ -3526,7 +3674,8 @@ function clueText(cl,cs){
   const C=cs.C;
   switch(cl.t){
     case'valone':return'Was alone with the killer.';
-    case'row':return`Was in row ${cl.v+1}.`;
+    case'row':return cl.ball?`🔮 Madame Zora saw them in row ${cl.v+1}.`:`Was in row ${cl.v+1}.`;
+    case'locked':{const ra=roomArt(C,cl.v);return`🔒 ${cap(ra)} was locked: nobody was in there.`;}
     case'col':return`Was in column ${cl.v+1}.`;
     case'rel':return`Was further ${{N:'north',S:'south',E:'east',W:'west'}[cl.d]} than ${pName(cs,cl.q)}.`;
     case'rowHas':return`Their row had ${OBJ[cl.v].has}.`;
@@ -3560,7 +3709,7 @@ function caseIntro(cs,go){
     </div>
     <div class="serif" style="font-size:12px;letter-spacing:2px;color:#8a7650;margin-top:10px">SUSPECTS</div>
     <div class="tutpor" style="justify-content:flex-start">${sus}</div>
-    ${THEMES[cs.C.theme||'mansion'].rules&&!(cs.C.clues.length&&!cs.C.clues.some(c=>c.lie||c.t==='diag'))?`<div class="rulebox">${THEMES[cs.C.theme].rules}</div>`:''}
+    ${THEMES[cs.C.theme||'mansion'].rules&&(cs.C.theme==='circo'||cs.C.clues.some(c=>c.lie||c.t==='diag'||c.t==='locked'))?`<div class="rulebox">${THEMES[cs.C.theme].rules}</div>`:''}
     ${MD?`<div style="margin-top:8px;background:rgba(160,120,60,.16);border-left:3px solid var(--gold2);padding:7px 10px;font-size:14px"><b>${modE(M.mod)} ${MD.n}:</b> ${MD.d}</div>`:''}
     <div style="font-size:13px;color:#6d5d43;margin-top:8px">Work out where everyone was: <b>never two people in the same row or column</b>, and nobody on furniture. “Next to” = adjacent square in the same room. The killer is <b>the only one who was alone with the victim</b>. North is up.</div>
   </div>
@@ -3602,7 +3751,7 @@ function renderGame(){setBg('board');
    <div class="hintbar" id="hintbar"></div>
    <div class="cards" id="cards"></div>`);
   const board=$('#board');
-  const SHORT={'Vagón restaurante':'Dining','Vagón de equipajes':'Baggage','Salón mirador':'Lounge','Compartimento':'Compart.','Puente de mando':'Bridge','Sala de máquinas':'Engines','Salón de baile':'Ballroom','Bodega de carga':'Hold'};
+  const SHORT={'Carpa de fieras':'Menagerie','Cabaña del guía':'Cabin','Baños turcos':'Baths','Vagón de equipajes':'Baggage','Salón mirador':'Lounge','Compartimento':'Compart.','Puente de mando':'Bridge','Sala de máquinas':'Engines','Salón de baile':'Ballroom','Bodega de carga':'Hold'};
   const labelCell={},taken=new Set();
   for(let r=0;r<C.k;r++){const cells=[];for(let c=0;c<n*n;c++)if(C.room[c]===r)cells.push(c);
     const score=c=>{const k=c%n;let sc=0;if(k<n-1&&C.room[c+1]===r)sc+=4;if(k<n-2&&C.room[c+2]===r)sc+=1;if(!C.obj[c])sc+=1;if(taken.has(c)||taken.has(c+1)||taken.has(c-1))sc-=10;return sc;};
@@ -3614,6 +3763,7 @@ function renderGame(){setBg('board');
     if(k<n-1&&C.room[c+1]!==C.room[c])cl+=' wr';if(k===n-1)cl+=' nr';
     if(r<n-1&&C.room[c+n]!==C.room[c])cl+=' wb';if(r===n-1)cl+=' nb';
     if(C.blocked[c])cl+=' blk';
+    if(C.clues.some(x=>x.t==='locked'&&x.v===C.room[c]))cl+=' lkd';
     d.className=cl+' fl'+C.roomIds[C.room[c]];d.dataset.i=c;
     {const th=C.theme||'mansion';d.classList.add('tex');d.style.setProperty('--tex',`url(assets/floor_${th==='mansion'?'fl':th}${C.roomIds[C.room[c]]}.webp)`);d.style.setProperty('--tp',`${(k%3)*50}% ${(r%3)*50}%`);}
     d.innerHTML=`${C.obj[c]?ART.objIcon(C.obj[c],c):''}${labelCell[C.room[c]]===c?`<span class="rlabel ${k>=n-1?'rr':''}">${SHORT[roomName(C,C.room[c])]||roomName(C,C.room[c])}</span>`:''}<span class="slot"></span>`;
@@ -3637,9 +3787,25 @@ function renderCards(){
   const {cs}=ctx();const C=cs.C;
   $('#cards').innerHTML=[...Array(C.np).keys()].map(p=>{const pe=person(cs,p);
     return`<button class="pcard ${p===0?'victim':''}" data-p="${p}"><span class="ptk">${token(cs,p)}</span><span class="pinfo"><b>${pe.n}</b><small>${pe.r}</small></span><span class="ptxt">${C.clues.map((cl,i)=>cl.p===p?`<span class="cl" data-ci="${i}">${clueText(cl,cs)}</span>`:'').join('')}</span><span class="pst"></span></button>`;}).join('')
+   +(C.theme==='circo'&&!(TUTC&&TUTC.active)?`<button class="pcard gen ballcard ${cs.ball?'used':''}" id="bBall"><span class="ptk gico">${ART.img('obj_circo_bola','ballimg')}</span><span class="pinfo"><b>Madame Zora</b><small>crystal ball</small></span><span class="ptxt">${cs.ball?'She has already spoken in this case.':'Tap to have her reveal one character’s row (once per case).'}</span></button>`:'')
    +(C.clues.some(cl=>cl.p===-1)?`<div class="pcard gen"><span class="ptk gico">${ART.icon('lens')}</span><span class="pinfo"><b>Witnesses</b><small>general clues</small></span><span class="ptxt">${C.clues.map((cl,i)=>cl.p===-1?`<span class="cl" data-ci="${i}">${clueText(cl,cs)}</span>`:'').join('')}</span></div>`:'');
   document.querySelectorAll('.pcard[data-p]').forEach(b=>b.onclick=()=>selectP(+b.dataset.p));
+  const bb=document.getElementById('bBall');if(bb)bb.onclick=crystalBall;
   document.querySelectorAll('.cl').forEach(sp=>sp.onclick=e=>{e.stopPropagation();const cl=cs.C.clues[+sp.dataset.ci];if(cl.p>=0)selectP(cl.p,true);showClue(cl,sp);});
+}
+function crystalBall(){
+  const {cs}=ctx();const C=cs.C;if(cs.done)return;
+  if(cs.ball){toast('🔮 Madame Zora has already spoken in this case.');return;}
+  const ps=[...Array(C.np).keys()].filter(p=>!C.clues.some(cl=>cl.p===p&&cl.t==='row'));
+  modal(`<div class="paper tape col center"><div class="serif" style="font-size:22px">🔮 The crystal ball</div>
+    <div class="small" style="color:#6d5d43">“Tell me a name and I’ll tell you which row they were in…” Only once per case.</div>
+    <div class="ballgrid">${ps.map(p=>`<button class="ballp" data-p="${p}">${token(cs,p)}<b>${person(cs,p).n}</b></button>`).join('')}</div>
+    <button class="btn paperbtn" id="mX">Not now</button></div>`,o=>{
+    o.querySelector('#mX').onclick=closeModal;
+    o.querySelectorAll('.ballp').forEach(b=>b.onclick=()=>{const p=+b.dataset.p;cs.ball=1;
+      C.clues.push({p,t:'row',v:Math.floor(C.cells[p]/C.n),ball:1});closeModal();sfx.win();buzz([20,40,20]);
+      toast(`🔮 Madame Zora sees <b>${pName(cs,p)}</b> in row <b>${Math.floor(C.cells[p]/C.n)+1}</b>.`,3200);renderCards();update();save();});
+  });
 }
 function selectP(p,silent){
   const {cs}=ctx();if(cs.done)return;
@@ -3650,6 +3816,7 @@ function clueCells(cs,cl){
   const C=cs.C,n=C.n,out=[];
   for(let c=0;c<n*n;c++){let ok=false;
     if(cl.t==='some')ok=C.room[c]===cl.r&&C.obj[c]===cl.v;
+    else if(cl.t==='locked')ok=C.room[c]===cl.v;
     else if(['room','notRoom','on','adj','has','rowHas','colHas','edge','inner','row','col'].includes(cl.t))ok=unaryOK(cl,c,C);
     else if(cl.t==='rel'&&cs.placed[cl.q]>=0){const cq=cs.placed[cl.q];ok=relOK(cl,c,cq,n);}
     else if(cl.t==='same'&&cs.placed[cl.q]>=0)ok=C.room[c]===C.room[cs.placed[cl.q]];
@@ -3721,6 +3888,7 @@ function onCell(c){
   }
   if(p<0){toast('First pick a character from the cards below.');return;}
   if(C.blocked[c]){toast('Nobody can be on top of furniture.');return;}
+  if(C.clues.some(x=>x.t==='locked'&&x.v===C.room[c])){toast(`🔒 That room was locked: nobody could have been inside.`,2400);return;}
   snap(cs);
   if(w>=0)cs.placed[w]=-1;
   cs.placed[p]=c;cs.xs[c]=0;sfx.place();buzz(10);
@@ -3796,7 +3964,7 @@ function openAccuse(){
   };
 }
 /* ---------- Álbum de culpables ---------- */
-const ALB_PAGES=[['mansion','Mansion',[1,2,3,4,5,6,26,27,28,29,30,31,32,33]],['tren','Train',CAST_T.tren],['barco','Ship',CAST_T.barco],['mina','Mine',CAST_T.mina],['pueblo','Village',CAST_T.pueblo.concat(GUESTS_T.pueblo)],['campamento','Lake',CAST_T.campamento.concat(GUESTS_T.campamento)],['prof','Professor',[7]]];
+const ALB_PAGES=[['mansion','Mansion',[1,2,3,4,5,6,26,27,28,29,30,31,32,33]],['tren','Train',CAST_T.tren],['barco','Ship',CAST_T.barco],['mina','Mine',CAST_T.mina],['pueblo','Village',CAST_T.pueblo.concat(GUESTS_T.pueblo)],['campamento','Lake',CAST_T.campamento.concat(GUESTS_T.campamento)],['hotel','Hotel',CAST_T.hotel.concat(GUESTS_T.hotel)],['circo','Circus',CAST_T.circo.concat(GUESTS_T.circo)],['prof','Professor',[7]]];
 const ALB_ALL=ALB_PAGES.flatMap(p=>p[2]);const ALB_BONUS=25;
 const albName=p=>p[0]==='prof'?'Archenemy':THEMES[p[0]].name;
 const caught=id=>(S.meta.caught||{})[id];
@@ -4129,8 +4297,8 @@ try{const A=capApp();if(A&&A.addListener){A.addListener('backButton',onBack);A.a
 
 /* ================= TIENDA: expansiones de pago (Google Play) ================= */
 const EXPS=THEME_ORDER.filter(k=>THEME_INFO[k].price);
-const PID={tren:'exp_tren',barco:'exp_barco',mina:'exp_mina',pueblo:'exp_pueblo',campamento:'exp_campamento',pack:'pack_completo'};
-const PRICE_FB={tren:'1,99 €',barco:'1,99 €',mina:'1,99 €',pueblo:'1,99 €',campamento:'1,99 €',pack:'5,99 €'};
+const PID={tren:'exp_tren',barco:'exp_barco',mina:'exp_mina',pueblo:'exp_pueblo',campamento:'exp_campamento',hotel:'exp_hotel',circo:'exp_circo',pack:'pack_completo'};
+const PRICE_FB={tren:'1,99 €',barco:'1,99 €',mina:'1,99 €',pueblo:'1,99 €',campamento:'1,99 €',hotel:'1,99 €',circo:'1,99 €',pack:'6,99 €'};
 const PAYWALL=()=>NATIVE;
 let OWNED={};try{OWNED=JSON.parse(localStorage.getItem('sn_owned')||'{}')||{};}catch(e){}
 const owns=k=>!k||k==='mansion'||!THEME_INFO[k]||!THEME_INFO[k].price||!PAYWALL()||!!OWNED[k];
