@@ -596,6 +596,77 @@ body[data-bg=menu][data-th=circo]::before{background-image:linear-gradient(180de
 body[data-bg=menu][data-th=zepelin]::before{background-image:linear-gradient(180deg,rgba(0,0,0,.25) 0%,rgba(0,0,0,0) 26%,rgba(5,6,10,0) 48%,rgba(5,6,10,.82) 70%,rgba(5,6,10,.96) 100%),url(assets/bg_ze.webp)}
 body[data-bg=menu][data-th=abadia]::before{background-image:linear-gradient(180deg,rgba(0,0,0,.25) 0%,rgba(0,0,0,0) 26%,rgba(5,6,10,0) 48%,rgba(5,6,10,.82) 70%,rgba(5,6,10,.96) 100%),url(assets/bg_ab.webp)}
 .cl.silent{color:#6d5d43;font-style:italic}
+/* ===== Interrogatorio ===== */
+body[data-bg=iq]::before{content:'';position:fixed;inset:0;z-index:0;background:linear-gradient(rgba(5,6,10,.35),rgba(5,6,10,.72)),url(assets/bg_interrog.webp) center top/cover;pointer-events:none}
+body[data-bg=iq] #sky,body[data-bg=iq] #blinds{display:none}
+.iqbtn{display:flex;align-items:center;gap:0;padding:0;border-radius:14px;overflow:hidden;border:1.5px solid var(--gold);background:#120d08;position:relative;min-height:84px;box-shadow:0 4px 18px rgba(0,0,0,.5),0 0 14px rgba(229,178,78,.25);cursor:pointer}
+.iqbtn .iqpic{position:absolute;inset:0}.iqbtn .iqpic img{width:100%;height:100%;object-fit:cover;object-position:center 30%;filter:brightness(.62)}
+.iqbtn .iqlab{position:relative;display:flex;flex-direction:column;align-items:flex-start;padding:12px 16px;text-align:left;text-shadow:0 2px 4px #000}
+.iqbtn .iqlab b{font-family:'Playfair Display',serif;font-weight:900;font-size:22px;letter-spacing:1.5px;color:#f6d27e}
+.iqbtn .iqlab small{font-size:12.5px;color:#eadfca}
+.iqhero{position:relative;border-radius:14px;overflow:hidden;border:1.5px solid rgba(229,178,78,.6);height:150px}
+.iqhero>img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.iqhero-t{position:absolute;left:0;right:0;bottom:0;padding:22px 14px 10px;background:linear-gradient(transparent,rgba(0,0,0,.85));display:flex;flex-direction:column}
+.iqhero-t b{font-family:'Playfair Display',serif;font-size:24px;letter-spacing:2px;color:#f6d27e}.iqhero-t small{color:#eadfca;font-size:13px}
+.hicon{width:30px;height:30px}
+.iqth{display:flex;align-items:center;gap:10px;padding:8px;border-radius:12px;background:linear-gradient(90deg,rgba(40,30,18,.92),rgba(20,16,12,.88));border:1px solid rgba(229,178,78,.35);color:#eee;text-align:left;position:relative;overflow:hidden;cursor:pointer}
+.iqth .tsc{width:74px;flex:none;border-radius:8px;overflow:hidden}
+.iqth .tinfo{display:flex;flex-direction:column;flex:1}.iqth .tinfo b{font-family:'Special Elite',monospace;color:#f3e2b6;font-size:16px}
+.iqth .tinfo small{color:var(--muted);font-size:12.5px}.iqth .tinfo em{font-style:normal;color:var(--gold);font-size:12px}
+.iqbar{position:absolute;left:0;bottom:0;height:3px;width:100%;background:rgba(255,255,255,.08)}.iqbar i{display:block;height:100%;background:var(--gold)}
+.iqgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0}
+.iqcase{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 6px;border-radius:12px;background:linear-gradient(rgba(40,30,18,.95),rgba(22,17,12,.95));border:1px solid rgba(229,178,78,.35);color:#eee;cursor:pointer}
+.iqcase .cic{width:44px;height:44px;object-fit:contain}.iqcase b{font-family:'Playfair Display',serif;font-size:20px;color:var(--gold);line-height:1}
+.iqcase small{font-size:11.5px;color:#cfc6b4;text-align:center;line-height:1.2;min-height:28px}.iqcase em{font-style:normal;font-size:11.5px;color:var(--muted)}
+.iqcase.lk{opacity:.5}.iqcase.ok{border-color:var(--gold)}
+.iqst i{font-style:normal;color:#555;font-size:15px}.iqst i.on{color:#f6d27e;text-shadow:0 0 6px rgba(246,210,126,.6)}
+.iqrules{gap:10px}.iqrule{display:flex;gap:10px;align-items:center;font-size:14.5px;text-align:left}.ric{width:40px;height:40px;flex:none}
+.iqintro .iqvic{width:96px;height:96px;border-radius:50%;overflow:hidden;border:3px solid #6d5d43;margin:4px auto}.iqintro .iqvic img,.iqintro .iqvic svg{width:100%;height:100%;object-fit:cover}
+.pic{width:20px;height:20px;vertical-align:middle;margin-right:3px}
+.iqcard{display:flex;gap:10px;align-items:flex-start;padding:9px;margin:7px 0;border-radius:12px;background:linear-gradient(90deg,rgba(238,226,198,.96),rgba(226,210,176,.96));color:var(--ink);box-shadow:0 3px 10px rgba(0,0,0,.45);position:relative;z-index:1}
+.iqcard.iqev{background:linear-gradient(90deg,rgba(52,40,24,.94),rgba(30,24,18,.92));color:#f1e6cf;border-left:3px solid var(--gold)}
+.iqcard.liar{background:linear-gradient(90deg,rgba(236,206,196,.97),rgba(222,180,166,.96));box-shadow:0 0 0 2px var(--red),0 3px 10px rgba(0,0,0,.45)}
+.iqav{width:62px;height:62px;flex:none;position:relative}.iqav>img,.iqav>svg,.iqav .por{width:62px;height:62px;border-radius:10px;object-fit:cover}
+.iqav .avimg{width:56px;height:56px;margin:3px}
+.iqmask{position:absolute;right:-8px;bottom:-8px;width:30px;height:30px;border-radius:50%;padding:0;border:none;background:none;opacity:.45;filter:grayscale(1);cursor:pointer}
+.iqmask .mimg{width:30px;height:30px}.iqmask.on{opacity:1;filter:none}
+.iqbody{display:flex;flex-direction:column;flex:1;min-width:0}.iqbody>b{font-family:'Special Elite',monospace;font-size:16px}.iqbody>small{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#7a6548;margin-bottom:4px}
+.iqev .iqbody>b{color:var(--gold)}
+.iqqs{display:flex;flex-direction:column;gap:5px}
+.iqq{display:flex;align-items:center;gap:7px;padding:6px 9px;border-radius:9px;border:1px dashed #8d7552;background:rgba(255,250,235,.55);color:#3a2c1a;font-weight:700;font-size:13.5px;text-align:left;cursor:pointer}
+.iqq .qic{width:24px;height:24px}
+.iqans{display:block;font-family:'Playfair Display',serif;font-style:italic;font-size:15px;line-height:1.3;padding:6px 10px;border-radius:12px;background:#fffaf0;border:1px solid #d6c39c;position:relative}
+.iqev .iqans{background:none;border:none;padding:3px 0;color:#f1e6cf;font-family:inherit;font-style:normal;font-size:14px}
+.iqans.sil{color:#7a6548;font-size:13.5px}.iqans .sic{width:20px;height:20px;vertical-align:middle}
+.iqtools{grid-template-columns:1fr 1fr 1.6fr;position:sticky;bottom:6px;z-index:3;margin-top:8px}
+.tool .tic{width:26px;height:26px;object-fit:contain}.tic2{width:22px;height:22px;vertical-align:middle}
+.nbpaper{background:#f3ead2 url(assets/bg_libreta.webp) center/cover;color:var(--ink);border-radius:8px;padding:14px 10px;gap:8px;box-shadow:0 10px 30px rgba(0,0,0,.6)}
+.nbpaper{background:linear-gradient(rgba(246,238,216,.94),rgba(240,228,198,.94)),url(assets/bg_libreta.webp) center/cover}
+.nbgrid{display:grid;gap:2px;align-items:stretch}
+.nbh{display:flex;align-items:flex-end;justify-content:center;min-height:24px}
+.nbh.rm span{writing-mode:vertical-rl;transform:rotate(180deg);font-size:10.5px;font-weight:700;color:#3a2c1a;max-height:92px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.nbh.wp{min-width:0}.nbh.wp .nbw{width:100%;max-width:28px;height:28px;object-fit:contain}.nbh.rm{min-width:0}
+.nbsep{background:#8d7552;width:2px;justify-self:center}
+.nbl{display:flex;align-items:center;gap:4px;font-size:11px;font-weight:700;color:#3a2c1a;min-width:0}
+.nbl>img,.nbl>svg,.nbl .por{width:26px;height:26px;border-radius:6px;flex:none;object-fit:cover}.nbl span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nbl.crime{color:var(--red)}.nbcic{width:24px;height:24px}
+.nbc{aspect-ratio:1;min-height:26px;border:1px solid #b8a27a;background:rgba(255,252,242,.85);border-radius:4px;font-size:17px;font-weight:900;padding:0;cursor:pointer;color:#3a2c1a}
+.nbc.v1{color:var(--red);background:rgba(200,55,45,.08)}.nbc.v2{color:#1f7a44;background:rgba(76,175,114,.22)}
+.nbweap{display:flex;flex-wrap:wrap;gap:4px 10px;justify-content:center;font-size:11.5px;color:#3a2c1a}.nbweap span{display:flex;align-items:center;gap:3px}.nbweap .nbw{width:22px;height:22px}
+.iqacc{gap:8px}.iqsec{display:flex;align-items:center;gap:6px;font-family:'Special Elite',monospace;font-size:16px}.iqsec .sec{width:32px;height:32px}
+.iqopts{display:flex;flex-wrap:wrap;gap:6px}
+.iqo{border:2px solid #b8a27a;border-radius:10px;background:rgba(255,252,242,.8);padding:4px;display:flex;flex-direction:column;align-items:center;gap:2px;color:#3a2c1a;cursor:pointer}
+.iqo.por{width:62px}.iqo.por img,.iqo.por svg,.iqo.por .por{width:50px;height:50px;border-radius:8px;object-fit:cover}.iqo small{font-size:10.5px;line-height:1.1;text-align:center}
+.iqo.txt{padding:7px 10px;font-weight:700;font-size:13px}.iqo.wp{width:62px}.iqo.wp .aimg{width:40px;height:40px;object-fit:contain}
+.iqo.on{border-color:var(--red);background:#fff1e0;box-shadow:0 0 0 2px rgba(200,55,45,.35)}
+.btn:disabled{opacity:.45}
+.iqlies{display:flex;gap:8px;align-items:flex-start;text-align:left;background:rgba(200,55,45,.08);border:1px solid rgba(200,55,45,.3);border-radius:10px;padding:8px;width:100%}
+.iqlies .lic{width:36px;height:36px;flex:none}.iqlies span{display:flex;flex-direction:column;gap:2px;font-size:13.5px}.iqlies b{color:var(--red)}.iqlies i{color:#4a3a28}
+.modal.shake{animation:iqshake .4s}
+@keyframes iqshake{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+
+.iqpanel{background:rgba(14,11,8,.97);border:1px solid rgba(229,178,78,.4);border-radius:14px;padding:12px}
+.nbc{min-width:0}
 
 </style>
 </head>
@@ -1281,6 +1352,263 @@ const photo=n=>`<img class="photoimg" src="${AS}${n}.webp" alt="">`;
 return{portrait,place,icon,heart,coin,detective,mansion,skyline,objIcon,victim,scene,placePhoto,relic,photo,img,setTheme,AS};
 })();
 
+/* ===== Interrogatorio: generador lógico =====
+   n sospechosos, n salas, n armas. Cada sospechoso estuvo en una sala distinta con un arma distinta.
+   El cuerpo apareció en una sala: el asesino es quien estaba allí y el arma es la suya.
+   Los inocentes dicen la verdad; el asesino miente en todo lo que dice. */
+const IQ_PERMS={};
+function iqPerms(n){if(IQ_PERMS[n])return IQ_PERMS[n];const out=[],a=[...Array(n).keys()];
+  const rec=k=>{if(k===n){out.push(a.slice());return;}for(let i=k;i<n;i++){[a[k],a[i]]=[a[i],a[k]];rec(k+1);[a[k],a[i]]=[a[i],a[k]];}};rec(0);return IQ_PERMS[n]=out;}
+function iqEval(t,R,W,b){
+  switch(t.t){
+    case'at':return R[t.p]===t.r;case'nat':return R[t.p]!==t.r;
+    case'has':return W[t.p]===t.w;case'nhas':return W[t.p]!==t.w;
+    case'wat':return R[W.indexOf(t.w)]===t.r;case'wnat':return R[W.indexOf(t.w)]!==t.r;
+    case'nbody':return b!==t.r;case'nweap':return W[R.indexOf(b)]!==t.w;
+  }
+  return true;
+}
+/* comprueba si un enunciado es coherente con el candidato (quien habla miente solo si es el asesino) */
+function iqOK(st,R,W,b){const v=iqEval(st,R,W,b);if(st.s===undefined||st.s<0)return v;return (R[st.s]===b)?!v:v;}
+function iqFilter(cands,st){const out=[];for(const c of cands)if(iqOK(st,c[0],c[1],c[2]))out.push(c);return out;}
+function iqAll(n){const P=iqPerms(n),out=[];for(const R of P)for(const W of P)for(let b=0;b<n;b++)out.push([R,W,b]);return out;}
+/* opts: {n, silentMax, posP} */
+function iqMake(seed,opts){
+  const n=opts.n,rng=RNG(seed);
+  const R=shuffle([...Array(n).keys()],rng),W=shuffle([...Array(n).keys()],rng),b=Math.floor(rng()*n),k=R.indexOf(b);
+  const pick=a=>a[Math.floor(rng()*a.length)];
+  const others=(x)=>[...Array(n).keys()].filter(y=>y!==x);
+  const posP=opts.posP===undefined?.55:opts.posP;
+  /* enunciado verdadero (o falso si truth=false) del tipo pedido */
+  function atom(kind,s,truth){
+    const pos=rng()<posP;
+    if(kind==='donde'){if(pos){const r=truth?R[s]:pick(others(R[s]));return{t:'at',p:s,r};}const r=truth?pick(others(R[s])):R[s];return{t:'nat',p:s,r};}
+    if(kind==='arma'){if(pos){const w=truth?W[s]:pick(others(W[s]));return{t:'has',p:s,w};}const w=truth?pick(others(W[s])):W[s];return{t:'nhas',p:s,w};}
+    /* vio: algo de otra persona o de un arma */
+    const o=pick(others(s)),f=rng();
+    if(f<.4){if(pos){const r=truth?R[o]:pick(others(R[o]));return{t:'at',p:o,r};}const r=truth?pick(others(R[o])):R[o];return{t:'nat',p:o,r};}
+    if(f<.7){if(pos){const w=truth?W[o]:pick(others(W[o]));return{t:'has',p:o,w};}const w=truth?pick(others(W[o])):W[o];return{t:'nhas',p:o,w};}
+    const w=pick(others(W[s])),rw=R[W.indexOf(w)];
+    if(pos){const r=truth?rw:pick(others(rw));return{t:'wat',w,r};}const r=truth?pick(others(rw)):rw;return{t:'wnat',w,r};
+  }
+  const KINDS=['donde','arma','vio'];
+  const stm=[...Array(n)].map((_,s)=>KINDS.map(kd=>Object.assign(atom(kd,s,s!==k),{s,kind:kd})));
+  const ev=[];
+  /* informe forense inicial */
+  const evAtom=()=>{const f=rng();
+    if(f<.3){const r=pick(others(b));return{t:'nbody',r};}
+    if(f<.55){const w=pick(others(W[k]));return{t:'nweap',w};}
+    const p=Math.floor(rng()*n);
+    if(f<.8){return{t:'nat',p,r:pick(others(R[p]))};}
+    return{t:'nhas',p,w:pick(others(W[p]))};};
+  ev.push(Object.assign(evAtom(),{s:-1}));
+  let cands=iqAll(n);
+  for(const e of ev)cands=iqFilter(cands,e);
+  for(const row of stm)for(const st of row)cands=iqFilter(cands,st);
+  let guard=0;
+  while(cands.length>1&&guard++<12){const e=Object.assign(evAtom(),{s:-1});const nc=iqFilter(cands,e);if(nc.length<cands.length){ev.push(e);cands=nc;}}
+  if(cands.length!==1)return null;
+  /* poda: quita enunciados sobrantes (pasan a «silencio») para que haga falta deducir */
+  const flat=[];stm.forEach((row,s)=>row.forEach((st,i)=>flat.push([s,i])));shuffle(flat,rng);
+  let sil=0;const silMax=opts.silentMax===undefined?n:opts.silentMax;
+  const base=iqAll(n);
+  const unique=()=>{let c=base;for(const e of ev)c=iqFilter(c,e);for(const row of stm)for(const st of row)if(st)c=iqFilter(c,st);return c.length===1;};
+  for(const [s,i] of flat){if(sil>=silMax)break;
+    if(stm[s].filter(x=>x).length<=1)continue;
+    const keep=stm[s][i];stm[s][i]=null;if(unique())sil++;else stm[s][i]=keep;}
+  return{n,R,W,b,k,stm,ev};
+}
+if(0)module.exports={iqMake,iqAll,iqFilter,iqEval,iqOK};
+
+/* ===== Interrogatorio: interfaz ===== */
+const IQEN=window.LANG==='en';
+const tx=(es,en)=>IQEN?en:es;
+const ARMAS=[['atizador','el atizador','the poker'],['baston','el bastón','the cane'],['botella','la botella','the bottle'],['candelabro','el candelabro','the candlestick'],['cuchillo','el cuchillo','the knife'],['cuerda','la cuerda','the rope'],['daga','la daga','the dagger'],['hacha','el hacha','the axe'],['jeringuilla','la jeringuilla','the syringe'],['llave','la llave inglesa','the wrench'],['pisapapeles','el pisapapeles','the paperweight'],['plancha','la plancha','the iron'],['revolver','el revólver','the revolver'],['tijeras','las tijeras','the shears'],['veneno','el veneno','the poison']];
+const IQ_N=10;
+const iqSize=i=>i<2?3:i<6?4:5;
+const iqImg=(k,c)=>`<img class="${c||''}" src="assets/${k}.webp" alt="" draggable="false">`;
+const iqProg=th=>((S.meta.iqp||{})[th]||[]);
+const iqSolved=()=>{const p=S.meta.iqp||{};let n=0;for(const k in p)n+=p[k].filter(x=>x>0).length;return n;};
+function iqMenuBtn(){return`<button class="iqbtn" id="bIQ"><span class="iqpic">${iqImg('modo_interrog')}</span><span class="iqlab"><b>${tx('INTERROGATORIO','INTERROGATION')}</b><small>${tx('Nuevo modo','New mode')} · ${iqSolved()}/${THEME_ORDER.length*IQ_N} ${tx('casos','cases')}</small></span></button>`;}
+let IQC=null;
+function iqBuild(th,idx){
+  const seed=hashStr('iq-'+th+'-'+idx),rng=RNG(seed^0x2545F491),n=iqSize(idx);
+  let core=null;for(let a=0;a<8&&!core;a++)core=iqMake((seed+a*104729)>>>0,{n,silentMax:n-2+(n>3?1:0)});
+  const rooms=shuffle(Object.keys(THEMES[th].rooms).map(Number),rng).slice(0,n);
+  const weap=shuffle([...Array(ARMAS.length).keys()],rng).slice(0,n);
+  const pool=(CAST_T[th]||CAST_T.mansion).concat(GUESTS_T[th]||[]).filter(id=>id!==7);
+  const cast=shuffle(pool.slice(),rng).slice(0,n);
+  const VS=VICTIMS_T[th]||VICTIMS,victim=VS[Math.floor(rng()*VS.length)];
+  const CS=CASES_T[th],c=CS[idx%CS.length];
+  return{th,idx,n,core,rooms,weap,cast,victim,title:c[0],story:`${cap(victim)} ${tx('apareció sin vida.','was found dead.')} ${c[1]}`};
+}
+const iqRoom=(C,r)=>plc(C.th,C.rooms[r]);
+const iqRA=(C,r)=>{const x=iqRoom(C,r);return`${x.a} ${x.n}`;};
+const iqW=(C,w)=>ARMAS[C.weap[w]][IQEN?2:1];
+const iqWn=(C,w)=>{const s=ARMAS[C.weap[w]][IQEN?2:1];return cap(s.replace(/^(el|la|los|las|the) /,''));};
+const iqWimg=(C,w,c)=>iqImg('arma_'+ARMAS[C.weap[w]][0],c||'aimg');
+const iqP=(C,p)=>SUS[C.cast[p]];
+const iqShort=n=>n.replace(/^(Hermano|Brother|Abad|Abbot|Capitán|Captain|Padre|Father|Doña|Don|Tío|Old|Madame|Barón|Baron|Doctor|Dr\.|Señorita|Miss|Mr|Mrs|Lady|Lord|Sir) /,'');
+function iqText(C,st){
+  const N=p=>iqP(C,p).n,self=st.s>=0&&st.p===st.s;
+  switch(st.t){
+    case'at':return self?tx(`Yo estaba en ${iqRA(C,st.r)}.`,`I was in ${iqRA(C,st.r)}.`):tx(`Vi a ${N(st.p)} en ${iqRA(C,st.r)}.`,`I saw ${N(st.p)} in ${iqRA(C,st.r)}.`);
+    case'nat':return self?tx(`Yo no pisé ${iqRA(C,st.r)} en toda la noche.`,`I never set foot in ${iqRA(C,st.r)} all night.`):st.s<0?tx(`Un testigo asegura que ${N(st.p)} no estaba en ${iqRA(C,st.r)}.`,`A witness swears ${N(st.p)} wasn’t in ${iqRA(C,st.r)}.`):tx(`${N(st.p)} no estaba en ${iqRA(C,st.r)}.`,`${N(st.p)} wasn’t in ${iqRA(C,st.r)}.`);
+    case'has':return self?tx(`Yo llevaba ${iqW(C,st.w)}.`,`I had ${iqW(C,st.w)}.`):tx(`${N(st.p)} llevaba ${iqW(C,st.w)}.`,`${N(st.p)} had ${iqW(C,st.w)}.`);
+    case'nhas':return self?tx(`Yo no toqué ${iqW(C,st.w)}.`,`I never touched ${iqW(C,st.w)}.`):st.s<0?tx(`Las huellas lo prueban: ${N(st.p)} no tocó ${iqW(C,st.w)}.`,`The fingerprints prove it: ${N(st.p)} never touched ${iqW(C,st.w)}.`):tx(`${N(st.p)} no llevaba ${iqW(C,st.w)}.`,`${N(st.p)} didn’t have ${iqW(C,st.w)}.`);
+    case'wat':return tx(`${cap(iqW(C,st.w))} estaba en ${iqRA(C,st.r)}.`,`${cap(iqW(C,st.w))} was in ${iqRA(C,st.r)}.`);
+    case'wnat':return tx(`${cap(iqW(C,st.w))} no estaba en ${iqRA(C,st.r)}.`,`${cap(iqW(C,st.w))} wasn’t in ${iqRA(C,st.r)}.`);
+    case'nbody':return tx(`El crimen no ocurrió en ${iqRA(C,st.r)}.`,`The murder didn’t happen in ${iqRA(C,st.r)}.`);
+    case'nweap':return tx(`Forense: el arma del crimen no fue ${iqW(C,st.w)}.`,`Coroner: the murder weapon wasn’t ${iqW(C,st.w)}.`);
+  }
+  return'';
+}
+const IQ_SIL=()=>[tx('Prefiero no hablar de eso.','I’d rather not talk about that.'),tx('No tengo nada que decir.','I have nothing to say.'),tx('Pregúntele a otro, inspector.','Ask someone else, Inspector.'),tx('No vi nada. Nada de nada.','I saw nothing. Nothing at all.')];
+const IQ_Q=()=>[['donde',tx('¿Dónde estaba?','Where were you?')],['conque',tx('¿Qué arma tenía?','Which weapon did you have?')],['testigo',tx('¿Qué vio?','What did you see?')]];
+const iqOwns=th=>owns(th);
+const iqOpen=(th,i)=>(i===0||(iqProg(th)[i-1]||0)>0)&&(iqOwns(th)||i===0);
+function iqStars(n){return`<span class="iqst">${[0,1,2].map(k=>`<i class="${k<n?'on':''}">★</i>`).join('')}</span>`;}
+
+/* ---------- pantallas ---------- */
+function iqHome(){
+  stopTimer();closeModal();setBg('menu');document.body.dataset.bg='iq';
+  screen(`<div class="hud"><button class="iconbtn exitbtn" id="bHome">${EXIT_IC}${tx('Salir','Exit')}</button><span class="grow"></span><button class="iconbtn" id="iqHelp">${iqImg('in_ic_pregunta','hicon')}</button></div>
+  <div class="iqhero">${iqImg('modo_interrog')}<div class="iqhero-t"><b>${tx('INTERROGATORIO','INTERROGATION')}</b><small>${tx('Interroga a los sospechosos. El asesino miente.','Question the suspects. The killer lies.')}</small></div></div>
+  <div class="col" style="gap:8px;margin-top:10px">
+  ${THEME_ORDER.map(k=>{const pr=iqProg(k),done=pr.filter(x=>x>0).length,st=pr.reduce((a,b)=>a+(b||0),0),lk=!iqOwns(k);
+    return`<button class="iqth" data-k="${k}"><span class="tsc">${ART.scene(k)}</span><span class="tinfo"><b>${THEMES[k].name}</b><small>${done}/${IQ_N} ${tx('casos','cases')} · ★ ${st}/${IQ_N*3}</small>${lk?`<em>🔒 ${tx('primer caso gratis','first case free')}</em>`:''}</span><span class="iqbar"><i style="width:${done*10}%"></i></span></button>`;}).join('')}
+  </div>`);
+  $('#bHome').onclick=()=>{save();renderMenu();};
+  $('#iqHelp').onclick=()=>iqRules();
+  document.querySelectorAll('.iqth').forEach(b=>b.onclick=()=>iqCases(b.dataset.k));
+  if(!S.meta.iqTut)iqRules();
+}
+function iqRules(go){
+  sfx.folder();
+  modal(`<div class="paper tape col iqrules">
+   <div class="serif center" style="font-size:22px">${tx('Cómo se interroga','How to interrogate')}</div>
+   <div class="iqrule">${iqImg('in_ic_donde','ric')}<span>${tx('Cada sospechoso estuvo en una <b>sala distinta</b> y llevaba un <b>arma distinta</b>.','Each suspect was in a <b>different room</b> and carried a <b>different weapon</b>.')}</span></div>
+   <div class="iqrule">${iqImg('in_ic_pregunta','ric')}<span>${tx('Hazles tres preguntas: dónde estaban, qué arma tenían y qué vieron.','Ask them three questions: where they were, which weapon they had and what they saw.')}</span></div>
+   <div class="iqrule">${iqImg('in_ic_mentira','ric')}<span>${tx('Los inocentes dicen la verdad. <b>El asesino miente en todo.</b>','The innocent tell the truth. <b>The killer lies about everything.</b>')}</span></div>
+   <div class="iqrule">${iqImg('in_ic_conque','ric')}<span>${tx('El asesino es quien estaba en la <b>sala del crimen</b>, y el arma es la suya.','The killer is whoever was in the <b>murder room</b>, and the weapon is theirs.')}</span></div>
+   <div class="iqrule">${iqImg('in_ic_correcto','ric')}<span>${tx('Apunta en la libreta con ✓ y ✗. Cuando lo tengas claro, acusa: <b>quién, dónde y con qué</b>.','Use the notebook with ✓ and ✗. When you’re sure, accuse: <b>who, where and with what</b>.')}</span></div>
+   <button class="btn gold" id="mOk">${tx('Entendido','Got it')}</button></div>`,o=>{o.querySelector('#mOk').onclick=()=>{S.meta.iqTut=true;save();closeModal();if(go)go();};});
+}
+function iqCases(th){
+  sfx.note();
+  const pr=iqProg(th);
+  modal(`<div class="col iqpanel"><div class="serif center" style="font-size:22px;color:var(--gold)">${THEMES[th].name}</div>
+   <div class="small muted center">${tx('Casos de 3, 4 y 5 sospechosos','Cases with 3, 4 and 5 suspects')}</div>
+   <div class="iqgrid">${[...Array(IQ_N).keys()].map(i=>{const op=iqOpen(th,i),st=pr[i]||0,cur=S.iq&&S.iq.th===th&&S.iq.idx===i&&!S.iq.done;
+     return`<button class="iqcase ${op?'':'lk'} ${st?'ok':''}" data-i="${i}">${iqImg(st?'in_sello':'in_expediente','cic')}<b>${i+1}</b><small>${CASES_T[th][i%CASES_T[th].length][0]}</small>${st?iqStars(st):cur?`<em>${tx('en curso','in progress')}</em>`:op?`<em>${iqSize(i)} ${tx('sospechosos','suspects')}</em>`:`<em>🔒</em>`}</button>`;}).join('')}</div>
+   <button class="btn" id="mX">${tx('Cerrar','Close')}</button></div>`,o=>{
+    o.querySelectorAll('.iqcase').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;
+      if(!iqOwns(th)&&i>0){showShop(th);return;}
+      if(!iqOpen(th,i)){toast(tx('Resuelve antes el caso anterior.','Solve the previous case first.'));return;}
+      closeModal();iqStart(th,i);});
+    o.querySelector('#mX').onclick=closeModal;});
+}
+function iqStart(th,idx){
+  if(!(S.iq&&S.iq.th===th&&S.iq.idx===idx&&!S.iq.done))S.iq={th,idx,asked:{},nb:{},lie:{},el:0,wrong:0,hints:0,done:false};
+  IQC=iqBuild(th,idx);save();
+  const intro=()=>{sfx.folder();
+    modal(`<div class="paper tape col center iqintro">
+      <div class="small" style="letter-spacing:2px;color:#6d5d43">${tx('INTERROGATORIO','INTERROGATION')} · ${idx+1}/${IQ_N}</div>
+      <div class="serif" style="font-size:24px">${IQC.title}</div>
+      <div class="iqvic">${VIC_IMG[IQC.victim]?`<img class="por vicp" src="${VIC_IMG[IQC.victim]}" alt="">`:ART.victim}</div>
+      <div>${IQC.story}</div>
+      <div class="small" style="color:#6d5d43">${IQC.n} ${tx('sospechosos','suspects')} · ${IQC.n} ${tx('salas','rooms')} · ${IQC.n} ${tx('armas','weapons')}</div>
+      <button class="btn gold" id="mGo">${tx('Empezar el interrogatorio','Start the interrogation')}</button></div>`,o=>{o.querySelector('#mGo').onclick=()=>{closeModal();iqRender();};});};
+  if(!S.meta.iqTut)iqRules(intro);else if(S.iq.el>0)iqRender();else intro();
+}
+function iqRender(){
+  const C=IQC,Q=S.iq,core=C.core;setBg('board');document.body.dataset.bg='iq';ART.setTheme(C.th);
+  const sil=IQ_SIL();
+  screen(`<div class="hud"><button class="iconbtn exitbtn" id="bHome">${EXIT_IC}${tx('Salir','Exit')}</button><span class="grow"></span><span class="pill">${iqImg('in_ic_tiempo','pic')}<span id="iqTm">${fmt(Q.el)}</span></span></div>
+   <div class="casehead"><span class="t">${C.idx+1}/${IQ_N} · ${C.title}</span></div>
+   <div class="iqcard iqev"><span class="iqav">${iqImg('in_ic_testigo','avimg')}</span><span class="iqbody"><b>${tx('Informe forense','Coroner’s report')}</b>${core.ev.map(e=>`<span class="iqans">${iqText(C,e)}</span>`).join('')}</span></div>
+   ${[...Array(C.n).keys()].map(p=>{const s=iqP(C,p);
+     return`<div class="iqcard ${Q.lie[p]?'liar':''}" data-p="${p}"><span class="iqav">${ART.portrait(C.cast[p])}<button class="iqmask ${Q.lie[p]?'on':''}" data-m="${p}" aria-label="${tx('Marcar como mentiroso','Mark as liar')}">${iqImg('in_ic_mentira','mimg')}</button></span>
+      <span class="iqbody"><b>${s.n}</b><small>${s.r}</small>
+      <span class="iqqs">${IQ_Q().map(([ic,q],i)=>{const k=p+'-'+i,a=Q.asked[k],st=core.stm[p][i];
+        return a?`<span class="iqans ${st?'':'sil'}">${st?`«${iqText(C,st)}»`:`${iqImg('in_ic_silencio','sic')} «${sil[(p+i)%sil.length]}»`}</span>`:`<button class="iqq" data-k="${k}">${iqImg('in_ic_'+ic,'qic')}${q}</button>`;}).join('')}</span></span></div>`;}).join('')}
+   <div class="tools iqtools">
+     <button class="tool" id="iqNb">${iqImg('in_expediente','tic')}${tx('Libreta','Notebook')}</button>
+     <button class="tool" id="iqHint">${iqImg('in_lupa','tic')}${tx('Pista','Hint')}</button>
+     <button class="tool acc" id="iqAcc">${iqImg('in_ic_acusar','tic')}${tx('ACUSAR','ACCUSE')}</button>
+   </div>`);
+  $('#bHome').onclick=()=>{stopTimer();save();iqHome();};
+  document.querySelectorAll('.iqq').forEach(b=>b.onclick=()=>{Q.asked[b.dataset.k]=1;save();sfx.note();buzz(8);const y=window.scrollY;iqRender();window.scrollTo(0,y);});
+  document.querySelectorAll('.iqmask').forEach(b=>b.onclick=e=>{e.stopPropagation();const p=+b.dataset.m;Q.lie[p]=!Q.lie[p];save();sfx.place();const y=window.scrollY;iqRender();window.scrollTo(0,y);});
+  $('#iqNb').onclick=iqNotebook;$('#iqHint').onclick=iqHint;$('#iqAcc').onclick=iqAccuse;
+  stopTimer();timerId=setInterval(()=>{if(document.hidden||document.querySelector('.ov'))return;Q.el++;const t=$('#iqTm');if(t)t.textContent=fmt(Q.el);if(Q.el%10===0)save();},1000);
+}
+function iqNotebook(){
+  const C=IQC,Q=S.iq,n=C.n;sfx.folder();
+  const cell=(row,col)=>{const v=Q.nb[row+'|'+col]||0;return`<button class="nbc v${v}" data-k="${row}|${col}">${v===1?'✗':v===2?'✓':''}</button>`;};
+  const head=`<div class="nbh"></div>${[...Array(n).keys()].map(r=>`<div class="nbh rm"><span>${iqRoom(C,r).n}</span></div>`).join('')}<div class="nbsep"></div>${[...Array(n).keys()].map(w=>`<div class="nbh wp">${iqWimg(C,w,'nbw')}</div>`).join('')}`;
+  const rows=[...Array(n).keys()].map(p=>`<div class="nbl">${ART.portrait(C.cast[p])}<span>${iqShort(iqP(C,p).n)}</span></div>${[...Array(n).keys()].map(r=>cell('p'+p,'r'+r)).join('')}<div class="nbsep"></div>${[...Array(n).keys()].map(w=>cell('p'+p,'w'+w)).join('')}`).join('')
+    +`<div class="nbl crime">${iqImg('in_ic_conque','nbcic')}<span>${tx('Crimen','Crime')}</span></div>${[...Array(n).keys()].map(r=>cell('c','r'+r)).join('')}<div class="nbsep"></div>${[...Array(n).keys()].map(w=>cell('c','w'+w)).join('')}`;
+  modal(`<div class="nbpaper col"><div class="serif center" style="font-size:21px">${tx('Libreta del inspector','Inspector’s notebook')}</div>
+    <div class="small center" style="color:#6d5d43">${tx('Toca una casilla: ✗ → ✓ → vacía','Tap a box: ✗ → ✓ → empty')}</div>
+    <div class="nbgrid" style="grid-template-columns:minmax(64px,1.5fr) repeat(${n},minmax(0,1fr)) 6px repeat(${n},minmax(0,1fr))">${head}${rows}</div>
+    <div class="nbweap">${[...Array(n).keys()].map(w=>`<span>${iqWimg(C,w,'nbw')}${iqWn(C,w)}</span>`).join('')}</div>
+    <div class="row"><button class="btn paperbtn grow" id="nbClr">${tx('Borrar todo','Clear all')}</button><button class="btn gold grow" id="nbX">${tx('Cerrar','Close')}</button></div></div>`,o=>{
+    o.querySelectorAll('.nbc').forEach(b=>b.onclick=()=>{const k=b.dataset.k,v=((Q.nb[k]||0)+1)%3;if(v)Q.nb[k]=v;else delete Q.nb[k];b.className='nbc v'+v;b.textContent=v===1?'✗':v===2?'✓':'';sfx.place();save();});
+    o.querySelector('#nbX').onclick=closeModal;
+    o.querySelector('#nbClr').onclick=()=>{Q.nb={};save();iqNotebook();};});
+}
+function iqHint(){
+  const C=IQC,Q=S.iq,core=C.core,opts=[];
+  for(let p=0;p<C.n;p++){if(Q.nb['p'+p+'|r'+core.R[p]]!==2)opts.push(['p'+p+'|r'+core.R[p],tx(`${iqP(C,p).n} estaba en ${iqRA(C,core.R[p])}.`,`${iqP(C,p).n} was in ${iqRA(C,core.R[p])}.`),p]);
+    if(Q.nb['p'+p+'|w'+core.W[p]]!==2)opts.push(['p'+p+'|w'+core.W[p],tx(`${iqP(C,p).n} llevaba ${iqW(C,core.W[p])}.`,`${iqP(C,p).n} had ${iqW(C,core.W[p])}.`),p]);}
+  const safe=opts.filter(o=>o[2]!==core.k),pool=safe.length?safe:opts;
+  if(!pool.length){toast(tx('Tu libreta ya lo tiene todo. ¡Acusa!','Your notebook has it all. Accuse!'));return;}
+  modal(`<div class="paper tape col center"><div class="serif" style="font-size:20px">${iqImg('in_lupa','ric')} ${tx('¿Pedir una pista?','Ask for a hint?')}</div><div class="small">${tx('Se apuntará un dato seguro en tu libreta. Perderás la estrella «sin pistas».','A sure fact goes into your notebook. You’ll lose the “no hints” star.')}</div>
+   <div class="row"><button class="btn paperbtn grow" id="mNo">${tx('Ahora no','Not now')}</button><button class="btn gold grow" id="mYes">${tx('Pista','Hint')}</button></div></div>`,o=>{
+   o.querySelector('#mNo').onclick=closeModal;
+   o.querySelector('#mYes').onclick=()=>{const h=pool[Math.floor(Math.random()*pool.length)];Q.nb[h[0]]=2;Q.hints++;save();closeModal();sfx.unit();toast('💡 '+h[1],3200);};});
+}
+function iqAccuse(){
+  const C=IQC,Q=S.iq,n=C.n,sel={p:-1,r:-1,w:-1};sfx.folder();
+  modal(`<div class="paper tape col iqacc"><div class="serif center" style="font-size:22px">${tx('Acusación','Accusation')}</div>
+   <div class="iqsec">${iqImg('in_ic_quien','sec')}<b>${tx('¿Quién?','Who?')}</b></div><div class="iqopts" data-g="p">${[...Array(n).keys()].map(p=>`<button class="iqo por" data-v="${p}">${ART.portrait(C.cast[p])}<small>${iqP(C,p).n}</small></button>`).join('')}</div>
+   <div class="iqsec">${iqImg('in_ic_donde','sec')}<b>${tx('¿Dónde?','Where?')}</b></div><div class="iqopts" data-g="r">${[...Array(n).keys()].map(r=>`<button class="iqo txt" data-v="${r}">${iqRoom(C,r).n}</button>`).join('')}</div>
+   <div class="iqsec">${iqImg('in_ic_conque','sec')}<b>${tx('¿Con qué?','With what?')}</b></div><div class="iqopts" data-g="w">${[...Array(n).keys()].map(w=>`<button class="iqo wp" data-v="${w}">${iqWimg(C,w)}<small>${iqWn(C,w)}</small></button>`).join('')}</div>
+   <div class="row"><button class="btn paperbtn grow" id="mNo">${tx('Cancelar','Cancel')}</button><button class="btn red grow" id="mYes" disabled>${tx('ACUSAR','ACCUSE')}</button></div></div>`,o=>{
+   o.querySelectorAll('.iqopts').forEach(g=>g.querySelectorAll('.iqo').forEach(b=>b.onclick=()=>{g.querySelectorAll('.iqo').forEach(x=>x.classList.remove('on'));b.classList.add('on');sel[g.dataset.g]=+b.dataset.v;sfx.place();o.querySelector('#mYes').disabled=!(sel.p>=0&&sel.r>=0&&sel.w>=0);}));
+   o.querySelector('#mNo').onclick=closeModal;
+   o.querySelector('#mYes').onclick=()=>{const core=C.core;
+     if(sel.p===core.k&&sel.r===core.b&&sel.w===core.W[core.k]){closeModal();iqSolve();return;}
+     Q.wrong++;save();sfx.wrong();buzz([60,40,60]);const md=o.querySelector('.modal')||o;md.classList.add('shake');setTimeout(()=>md.classList.remove('shake'),500);
+     toast(`${iqImg('in_ic_descartar','tic2')} ${tx('Algo no encaja. Revisa quién miente.','Something doesn’t fit. Check who is lying.')}`,2600);};});
+}
+function iqSolve(){
+  const C=IQC,Q=S.iq,core=C.core,k=core.k,id=C.cast[k],s=SUS[id];
+  stopTimer();Q.done=true;sfx.win();buzz([30,30,30]);
+  const stars=1+(Q.hints?0:1)+(Q.wrong?0:1);
+  const m=S.meta;m.iqp=m.iqp||{};const pr=m.iqp[C.th]=m.iqp[C.th]||[];const prev=pr[C.idx]||0;
+  const gain=prev?Math.max(0,stars-prev)*2:4+stars*2;pr[C.idx]=Math.max(prev,stars);m.rep+=gain;if(stars>prev)addChestPts(stars-prev);
+  const alb=recordCatch(id,C.title);save();
+  const lies=core.stm[k].map((st,i)=>st&&Q.asked[k+'-'+i]?iqText(C,st):null).filter(Boolean);
+  const pl=C.rooms[core.b],P2=iqRoom(C,core.b);
+  const nextOk=C.idx+1<IQ_N&&iqOpen(C.th,C.idx+1);
+  setTimeout(()=>{modal(`<div class="paper col center">
+    <div class="lineupbg"><div class="mugshot"><div class="frame">${ART.portrait(id)}<div class="plate">${s.n.toUpperCase()} · ${tx('CULPABLE','GUILTY')}</div>${ART.img('st_culpable','culpst')}</div><div class="polaroid"><div class="ph">${ART.placePhoto(pl,C.th)}</div><div class="cap">${P2.n}</div></div></div></div>
+    <div style="font-family:'Playfair Display',serif;font-weight:900;font-size:20px;line-height:1.2">${tx(`Fue ${s.n}, en ${P2.a} ${P2.n}, con ${iqW(C,core.W[k])}.`,`It was ${s.n}, in ${P2.a} ${P2.n}, with ${iqW(C,core.W[k])}.`)}</div>
+    <div class="iqlies">${iqImg('in_ic_mentira','lic')}<span><b>${tx('Sus mentiras','Their lies')}</b>${lies.length?lies.map(l=>`<i>«${l}»</i>`).join(''):`<i>${tx('No llegaste a oír ninguna.','You never heard any.')}</i>`}</span></div>
+    <div><span class="stamp stimg slam">${ART.img('st_cerrado')}</span></div>
+    ${starsHTML(stars,true)}<div class="small starkey">${tx('★ resuelto · ★ sin pistas · ★ sin fallos al acusar','★ solved · ★ no hints · ★ no wrong accusations')}</div>
+    <div class="small" style="color:#6d5d43">⏱ ${fmt(Q.el)}${gain?` · ⭐ +${gain} ${tx('reputación','reputation')}`:''}</div>
+    <div class="row" style="width:100%"><button class="btn paperbtn grow" id="mBack">${tx('Casos','Cases')}</button>${nextOk?`<button class="btn gold grow" id="mNext">${tx('Siguiente caso','Next case')}</button>`:''}</div></div>`,o=>{
+    sfx.stamp();
+    o.querySelector('#mBack').onclick=()=>{closeModal();iqHome();setTimeout(()=>iqCases(C.th),50);};
+    const nb=o.querySelector('#mNext');if(nb)nb.onclick=()=>{closeModal();iqStart(C.th,C.idx+1);};});
+    if(alb)setTimeout(()=>toast(alb.page?`📖 ${tx('¡Página completa del álbum!','Album page complete!')} +${ALB_BONUS} ⭐`:`📸 ${tx('Nueva ficha en tu Álbum de culpables','New file in your Rogues’ Gallery')}`,2600),1400);
+    if(!iqOwns(C.th)&&C.idx===0)setTimeout(()=>showShop(C.th),2600);
+  },650);
+}
+
 /* ================= JUEGO ================= */
 const app=document.getElementById('app');
 const SUS=[null,{n:'Bruno',r:'mayordomo',a:'el'},{n:'Elvira',r:'condesa',a:'la'},{n:'Tomás',r:'jardinero',a:'el'},{n:'Marta',r:'cocinera',a:'la'},{n:'Ríos',r:'coronel',a:'el'},{n:'Leo',r:'sobrino',a:'el'},{n:'Profesor',r:'profesor',a:'el'},
@@ -1574,6 +1902,7 @@ function renderMenu(){setBg('menu');
     <button class="themebtn" id="bTheme"><span class="tsc">${ART.scene(m.theme||'mansion')}</span><span class="tinfo"><small>ESCENARIO</small><b>${THEMES[m.theme||'mansion'].name}</b><em>${!THEME_INFO[m.theme||'mansion'].price?'Incluido':owns(m.theme)?'Expansión':'🔒 Primer caso gratis'} · cambiar ▸</em></span></button>
     ${(m.lvlMax||0)>0?`<button class="lvlbtn" id="bLvl"><span class="se">${ART.img('lvl'+Math.min(m.lvl||0,m.lvlMax),'lvlimg')}</span><span class="grow"><b>Dificultad: ${LVLS[Math.min(m.lvl||0,m.lvlMax)][0]}</b><small>${Math.min(m.lvl||0,m.lvlMax)?LVLS[Math.min(m.lvl||0,m.lvlMax)][1]+' Y todo lo anterior.':'Has desbloqueado el modo Imposible · toca para cambiar'}</small></span><span class="lvlmax">${m.lvlMax}/10</span></button>`:''}
     <button class="btn ${S.run?'':'gold'}" id="bNew">${ART.icon('folder')} Nueva investigación</button>
+    ${iqMenuBtn()}
     <button class="btn" id="bDaily">${ART.icon('cal')} Caso del día ${playedToday?'✅':''}<span class="small" style="color:var(--gold);margin-left:auto">🔥 ${streak}</span></button>
     <div class="row"><button class="btn ghost grow rwbtn ${spinReady()?'hot':''}" id="bSpin">${rwIcon('wheel')} Ruleta<span class="rwtag">${spinReady()?'¡Gira!':'✅'}</span></button><button class="btn ghost grow rwbtn ${(m.chests||0)>0?'hot':''}" id="bChest">${rwIcon('chest')} Cofre<span class="rwtag">${(m.chests||0)>0?'¡Ábrelo!'+((m.chests||0)>1?' ×'+m.chests:''):`${m.cpts||0}/${CHEST_PTS} ★`}</span></button></div>
     ${pendText()?`<div class="pendnote">🎁 Para tu próxima investigación: ${pendText()}</div>`:''}
@@ -1586,6 +1915,7 @@ function renderMenu(){setBg('menu');
   if(S.run)$('#bCont').onclick=()=>resumeRun();
   $('#bNew').onclick=()=>{if(S.run){modal(`<div class="paper tape col center"><div class="serif" style="font-size:20px">¿Abandonar la investigación?</div><div class="small">Perderás el progreso de esta partida.</div><div class="row"><button class="btn paperbtn grow" id="mNo">Cancelar</button><button class="btn red grow" id="mYes">Abandonar</button></div></div>`,o=>{o.querySelector('#mNo').onclick=closeModal;o.querySelector('#mYes').onclick=()=>{closeModal();endRun(false,true);};});}else newRun();};
   $('#bDaily').onclick=()=>startDaily();
+  $('#bIQ').onclick=()=>iqHome();
   $('#bTheme').onclick=showThemes;
   if($('#bLvl'))$('#bLvl').onclick=()=>{const mx=S.meta.lvlMax||0;S.meta.lvl=((Math.min(S.meta.lvl||0,mx))+1)%(mx+1);save();sfx.note();renderMenu();if(S.run)toast('Se aplica en tu próxima investigación.');};
   $('#bRelics').onclick=showRelics;
@@ -3240,6 +3570,263 @@ const photo=n=>`<img class="photoimg" src="${AS}${n}.webp" alt="">`;
 return{portrait,place,icon,heart,coin,detective,mansion,skyline,objIcon,victim,scene,placePhoto,relic,photo,img,setTheme,AS};
 })();
 
+/* ===== Interrogatorio: generador lógico =====
+   n sospechosos, n salas, n armas. Cada sospechoso estuvo en una sala distinta con un arma distinta.
+   El cuerpo apareció en una sala: el asesino es quien estaba allí y el arma es la suya.
+   Los inocentes dicen la verdad; el asesino miente en todo lo que dice. */
+const IQ_PERMS={};
+function iqPerms(n){if(IQ_PERMS[n])return IQ_PERMS[n];const out=[],a=[...Array(n).keys()];
+  const rec=k=>{if(k===n){out.push(a.slice());return;}for(let i=k;i<n;i++){[a[k],a[i]]=[a[i],a[k]];rec(k+1);[a[k],a[i]]=[a[i],a[k]];}};rec(0);return IQ_PERMS[n]=out;}
+function iqEval(t,R,W,b){
+  switch(t.t){
+    case'at':return R[t.p]===t.r;case'nat':return R[t.p]!==t.r;
+    case'has':return W[t.p]===t.w;case'nhas':return W[t.p]!==t.w;
+    case'wat':return R[W.indexOf(t.w)]===t.r;case'wnat':return R[W.indexOf(t.w)]!==t.r;
+    case'nbody':return b!==t.r;case'nweap':return W[R.indexOf(b)]!==t.w;
+  }
+  return true;
+}
+/* comprueba si un enunciado es coherente con el candidato (quien habla miente solo si es el asesino) */
+function iqOK(st,R,W,b){const v=iqEval(st,R,W,b);if(st.s===undefined||st.s<0)return v;return (R[st.s]===b)?!v:v;}
+function iqFilter(cands,st){const out=[];for(const c of cands)if(iqOK(st,c[0],c[1],c[2]))out.push(c);return out;}
+function iqAll(n){const P=iqPerms(n),out=[];for(const R of P)for(const W of P)for(let b=0;b<n;b++)out.push([R,W,b]);return out;}
+/* opts: {n, silentMax, posP} */
+function iqMake(seed,opts){
+  const n=opts.n,rng=RNG(seed);
+  const R=shuffle([...Array(n).keys()],rng),W=shuffle([...Array(n).keys()],rng),b=Math.floor(rng()*n),k=R.indexOf(b);
+  const pick=a=>a[Math.floor(rng()*a.length)];
+  const others=(x)=>[...Array(n).keys()].filter(y=>y!==x);
+  const posP=opts.posP===undefined?.55:opts.posP;
+  /* enunciado verdadero (o falso si truth=false) del tipo pedido */
+  function atom(kind,s,truth){
+    const pos=rng()<posP;
+    if(kind==='donde'){if(pos){const r=truth?R[s]:pick(others(R[s]));return{t:'at',p:s,r};}const r=truth?pick(others(R[s])):R[s];return{t:'nat',p:s,r};}
+    if(kind==='arma'){if(pos){const w=truth?W[s]:pick(others(W[s]));return{t:'has',p:s,w};}const w=truth?pick(others(W[s])):W[s];return{t:'nhas',p:s,w};}
+    /* vio: algo de otra persona o de un arma */
+    const o=pick(others(s)),f=rng();
+    if(f<.4){if(pos){const r=truth?R[o]:pick(others(R[o]));return{t:'at',p:o,r};}const r=truth?pick(others(R[o])):R[o];return{t:'nat',p:o,r};}
+    if(f<.7){if(pos){const w=truth?W[o]:pick(others(W[o]));return{t:'has',p:o,w};}const w=truth?pick(others(W[o])):W[o];return{t:'nhas',p:o,w};}
+    const w=pick(others(W[s])),rw=R[W.indexOf(w)];
+    if(pos){const r=truth?rw:pick(others(rw));return{t:'wat',w,r};}const r=truth?pick(others(rw)):rw;return{t:'wnat',w,r};
+  }
+  const KINDS=['donde','arma','vio'];
+  const stm=[...Array(n)].map((_,s)=>KINDS.map(kd=>Object.assign(atom(kd,s,s!==k),{s,kind:kd})));
+  const ev=[];
+  /* informe forense inicial */
+  const evAtom=()=>{const f=rng();
+    if(f<.3){const r=pick(others(b));return{t:'nbody',r};}
+    if(f<.55){const w=pick(others(W[k]));return{t:'nweap',w};}
+    const p=Math.floor(rng()*n);
+    if(f<.8){return{t:'nat',p,r:pick(others(R[p]))};}
+    return{t:'nhas',p,w:pick(others(W[p]))};};
+  ev.push(Object.assign(evAtom(),{s:-1}));
+  let cands=iqAll(n);
+  for(const e of ev)cands=iqFilter(cands,e);
+  for(const row of stm)for(const st of row)cands=iqFilter(cands,st);
+  let guard=0;
+  while(cands.length>1&&guard++<12){const e=Object.assign(evAtom(),{s:-1});const nc=iqFilter(cands,e);if(nc.length<cands.length){ev.push(e);cands=nc;}}
+  if(cands.length!==1)return null;
+  /* poda: quita enunciados sobrantes (pasan a «silencio») para que haga falta deducir */
+  const flat=[];stm.forEach((row,s)=>row.forEach((st,i)=>flat.push([s,i])));shuffle(flat,rng);
+  let sil=0;const silMax=opts.silentMax===undefined?n:opts.silentMax;
+  const base=iqAll(n);
+  const unique=()=>{let c=base;for(const e of ev)c=iqFilter(c,e);for(const row of stm)for(const st of row)if(st)c=iqFilter(c,st);return c.length===1;};
+  for(const [s,i] of flat){if(sil>=silMax)break;
+    if(stm[s].filter(x=>x).length<=1)continue;
+    const keep=stm[s][i];stm[s][i]=null;if(unique())sil++;else stm[s][i]=keep;}
+  return{n,R,W,b,k,stm,ev};
+}
+if(0)module.exports={iqMake,iqAll,iqFilter,iqEval,iqOK};
+
+/* ===== Interrogatorio: interfaz ===== */
+const IQEN=window.LANG==='en';
+const tx=(es,en)=>IQEN?en:es;
+const ARMAS=[['atizador','el atizador','the poker'],['baston','el bastón','the cane'],['botella','la botella','the bottle'],['candelabro','el candelabro','the candlestick'],['cuchillo','el cuchillo','the knife'],['cuerda','la cuerda','the rope'],['daga','la daga','the dagger'],['hacha','el hacha','the axe'],['jeringuilla','la jeringuilla','the syringe'],['llave','la llave inglesa','the wrench'],['pisapapeles','el pisapapeles','the paperweight'],['plancha','la plancha','the iron'],['revolver','el revólver','the revolver'],['tijeras','las tijeras','the shears'],['veneno','el veneno','the poison']];
+const IQ_N=10;
+const iqSize=i=>i<2?3:i<6?4:5;
+const iqImg=(k,c)=>`<img class="${c||''}" src="assets/${k}.webp" alt="" draggable="false">`;
+const iqProg=th=>((S.meta.iqp||{})[th]||[]);
+const iqSolved=()=>{const p=S.meta.iqp||{};let n=0;for(const k in p)n+=p[k].filter(x=>x>0).length;return n;};
+function iqMenuBtn(){return`<button class="iqbtn" id="bIQ"><span class="iqpic">${iqImg('modo_interrog')}</span><span class="iqlab"><b>${tx('INTERROGATORIO','INTERROGATION')}</b><small>${tx('Nuevo modo','New mode')} · ${iqSolved()}/${THEME_ORDER.length*IQ_N} ${tx('casos','cases')}</small></span></button>`;}
+let IQC=null;
+function iqBuild(th,idx){
+  const seed=hashStr('iq-'+th+'-'+idx),rng=RNG(seed^0x2545F491),n=iqSize(idx);
+  let core=null;for(let a=0;a<8&&!core;a++)core=iqMake((seed+a*104729)>>>0,{n,silentMax:n-2+(n>3?1:0)});
+  const rooms=shuffle(Object.keys(THEMES[th].rooms).map(Number),rng).slice(0,n);
+  const weap=shuffle([...Array(ARMAS.length).keys()],rng).slice(0,n);
+  const pool=(CAST_T[th]||CAST_T.mansion).concat(GUESTS_T[th]||[]).filter(id=>id!==7);
+  const cast=shuffle(pool.slice(),rng).slice(0,n);
+  const VS=VICTIMS_T[th]||VICTIMS,victim=VS[Math.floor(rng()*VS.length)];
+  const CS=CASES_T[th],c=CS[idx%CS.length];
+  return{th,idx,n,core,rooms,weap,cast,victim,title:c[0],story:`${cap(victim)} ${tx('apareció sin vida.','was found dead.')} ${c[1]}`};
+}
+const iqRoom=(C,r)=>plc(C.th,C.rooms[r]);
+const iqRA=(C,r)=>{const x=iqRoom(C,r);return`${x.a} ${x.n}`;};
+const iqW=(C,w)=>ARMAS[C.weap[w]][IQEN?2:1];
+const iqWn=(C,w)=>{const s=ARMAS[C.weap[w]][IQEN?2:1];return cap(s.replace(/^(el|la|los|las|the) /,''));};
+const iqWimg=(C,w,c)=>iqImg('arma_'+ARMAS[C.weap[w]][0],c||'aimg');
+const iqP=(C,p)=>SUS[C.cast[p]];
+const iqShort=n=>n.replace(/^(Hermano|Brother|Abad|Abbot|Capitán|Captain|Padre|Father|Doña|Don|Tío|Old|Madame|Barón|Baron|Doctor|Dr\.|Señorita|Miss|Mr|Mrs|Lady|Lord|Sir) /,'');
+function iqText(C,st){
+  const N=p=>iqP(C,p).n,self=st.s>=0&&st.p===st.s;
+  switch(st.t){
+    case'at':return self?tx(`Yo estaba en ${iqRA(C,st.r)}.`,`I was in ${iqRA(C,st.r)}.`):tx(`Vi a ${N(st.p)} en ${iqRA(C,st.r)}.`,`I saw ${N(st.p)} in ${iqRA(C,st.r)}.`);
+    case'nat':return self?tx(`Yo no pisé ${iqRA(C,st.r)} en toda la noche.`,`I never set foot in ${iqRA(C,st.r)} all night.`):st.s<0?tx(`Un testigo asegura que ${N(st.p)} no estaba en ${iqRA(C,st.r)}.`,`A witness swears ${N(st.p)} wasn’t in ${iqRA(C,st.r)}.`):tx(`${N(st.p)} no estaba en ${iqRA(C,st.r)}.`,`${N(st.p)} wasn’t in ${iqRA(C,st.r)}.`);
+    case'has':return self?tx(`Yo llevaba ${iqW(C,st.w)}.`,`I had ${iqW(C,st.w)}.`):tx(`${N(st.p)} llevaba ${iqW(C,st.w)}.`,`${N(st.p)} had ${iqW(C,st.w)}.`);
+    case'nhas':return self?tx(`Yo no toqué ${iqW(C,st.w)}.`,`I never touched ${iqW(C,st.w)}.`):st.s<0?tx(`Las huellas lo prueban: ${N(st.p)} no tocó ${iqW(C,st.w)}.`,`The fingerprints prove it: ${N(st.p)} never touched ${iqW(C,st.w)}.`):tx(`${N(st.p)} no llevaba ${iqW(C,st.w)}.`,`${N(st.p)} didn’t have ${iqW(C,st.w)}.`);
+    case'wat':return tx(`${cap(iqW(C,st.w))} estaba en ${iqRA(C,st.r)}.`,`${cap(iqW(C,st.w))} was in ${iqRA(C,st.r)}.`);
+    case'wnat':return tx(`${cap(iqW(C,st.w))} no estaba en ${iqRA(C,st.r)}.`,`${cap(iqW(C,st.w))} wasn’t in ${iqRA(C,st.r)}.`);
+    case'nbody':return tx(`El crimen no ocurrió en ${iqRA(C,st.r)}.`,`The murder didn’t happen in ${iqRA(C,st.r)}.`);
+    case'nweap':return tx(`Forense: el arma del crimen no fue ${iqW(C,st.w)}.`,`Coroner: the murder weapon wasn’t ${iqW(C,st.w)}.`);
+  }
+  return'';
+}
+const IQ_SIL=()=>[tx('Prefiero no hablar de eso.','I’d rather not talk about that.'),tx('No tengo nada que decir.','I have nothing to say.'),tx('Pregúntele a otro, inspector.','Ask someone else, Inspector.'),tx('No vi nada. Nada de nada.','I saw nothing. Nothing at all.')];
+const IQ_Q=()=>[['donde',tx('¿Dónde estaba?','Where were you?')],['conque',tx('¿Qué arma tenía?','Which weapon did you have?')],['testigo',tx('¿Qué vio?','What did you see?')]];
+const iqOwns=th=>owns(th);
+const iqOpen=(th,i)=>(i===0||(iqProg(th)[i-1]||0)>0)&&(iqOwns(th)||i===0);
+function iqStars(n){return`<span class="iqst">${[0,1,2].map(k=>`<i class="${k<n?'on':''}">★</i>`).join('')}</span>`;}
+
+/* ---------- pantallas ---------- */
+function iqHome(){
+  stopTimer();closeModal();setBg('menu');document.body.dataset.bg='iq';
+  screen(`<div class="hud"><button class="iconbtn exitbtn" id="bHome">${EXIT_IC}${tx('Salir','Exit')}</button><span class="grow"></span><button class="iconbtn" id="iqHelp">${iqImg('in_ic_pregunta','hicon')}</button></div>
+  <div class="iqhero">${iqImg('modo_interrog')}<div class="iqhero-t"><b>${tx('INTERROGATORIO','INTERROGATION')}</b><small>${tx('Interroga a los sospechosos. El asesino miente.','Question the suspects. The killer lies.')}</small></div></div>
+  <div class="col" style="gap:8px;margin-top:10px">
+  ${THEME_ORDER.map(k=>{const pr=iqProg(k),done=pr.filter(x=>x>0).length,st=pr.reduce((a,b)=>a+(b||0),0),lk=!iqOwns(k);
+    return`<button class="iqth" data-k="${k}"><span class="tsc">${ART.scene(k)}</span><span class="tinfo"><b>${THEMES[k].name}</b><small>${done}/${IQ_N} ${tx('casos','cases')} · ★ ${st}/${IQ_N*3}</small>${lk?`<em>🔒 ${tx('primer caso gratis','first case free')}</em>`:''}</span><span class="iqbar"><i style="width:${done*10}%"></i></span></button>`;}).join('')}
+  </div>`);
+  $('#bHome').onclick=()=>{save();renderMenu();};
+  $('#iqHelp').onclick=()=>iqRules();
+  document.querySelectorAll('.iqth').forEach(b=>b.onclick=()=>iqCases(b.dataset.k));
+  if(!S.meta.iqTut)iqRules();
+}
+function iqRules(go){
+  sfx.folder();
+  modal(`<div class="paper tape col iqrules">
+   <div class="serif center" style="font-size:22px">${tx('Cómo se interroga','How to interrogate')}</div>
+   <div class="iqrule">${iqImg('in_ic_donde','ric')}<span>${tx('Cada sospechoso estuvo en una <b>sala distinta</b> y llevaba un <b>arma distinta</b>.','Each suspect was in a <b>different room</b> and carried a <b>different weapon</b>.')}</span></div>
+   <div class="iqrule">${iqImg('in_ic_pregunta','ric')}<span>${tx('Hazles tres preguntas: dónde estaban, qué arma tenían y qué vieron.','Ask them three questions: where they were, which weapon they had and what they saw.')}</span></div>
+   <div class="iqrule">${iqImg('in_ic_mentira','ric')}<span>${tx('Los inocentes dicen la verdad. <b>El asesino miente en todo.</b>','The innocent tell the truth. <b>The killer lies about everything.</b>')}</span></div>
+   <div class="iqrule">${iqImg('in_ic_conque','ric')}<span>${tx('El asesino es quien estaba en la <b>sala del crimen</b>, y el arma es la suya.','The killer is whoever was in the <b>murder room</b>, and the weapon is theirs.')}</span></div>
+   <div class="iqrule">${iqImg('in_ic_correcto','ric')}<span>${tx('Apunta en la libreta con ✓ y ✗. Cuando lo tengas claro, acusa: <b>quién, dónde y con qué</b>.','Use the notebook with ✓ and ✗. When you’re sure, accuse: <b>who, where and with what</b>.')}</span></div>
+   <button class="btn gold" id="mOk">${tx('Entendido','Got it')}</button></div>`,o=>{o.querySelector('#mOk').onclick=()=>{S.meta.iqTut=true;save();closeModal();if(go)go();};});
+}
+function iqCases(th){
+  sfx.note();
+  const pr=iqProg(th);
+  modal(`<div class="col iqpanel"><div class="serif center" style="font-size:22px;color:var(--gold)">${THEMES[th].name}</div>
+   <div class="small muted center">${tx('Casos de 3, 4 y 5 sospechosos','Cases with 3, 4 and 5 suspects')}</div>
+   <div class="iqgrid">${[...Array(IQ_N).keys()].map(i=>{const op=iqOpen(th,i),st=pr[i]||0,cur=S.iq&&S.iq.th===th&&S.iq.idx===i&&!S.iq.done;
+     return`<button class="iqcase ${op?'':'lk'} ${st?'ok':''}" data-i="${i}">${iqImg(st?'in_sello':'in_expediente','cic')}<b>${i+1}</b><small>${CASES_T[th][i%CASES_T[th].length][0]}</small>${st?iqStars(st):cur?`<em>${tx('en curso','in progress')}</em>`:op?`<em>${iqSize(i)} ${tx('sospechosos','suspects')}</em>`:`<em>🔒</em>`}</button>`;}).join('')}</div>
+   <button class="btn" id="mX">${tx('Cerrar','Close')}</button></div>`,o=>{
+    o.querySelectorAll('.iqcase').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;
+      if(!iqOwns(th)&&i>0){showShop(th);return;}
+      if(!iqOpen(th,i)){toast(tx('Resuelve antes el caso anterior.','Solve the previous case first.'));return;}
+      closeModal();iqStart(th,i);});
+    o.querySelector('#mX').onclick=closeModal;});
+}
+function iqStart(th,idx){
+  if(!(S.iq&&S.iq.th===th&&S.iq.idx===idx&&!S.iq.done))S.iq={th,idx,asked:{},nb:{},lie:{},el:0,wrong:0,hints:0,done:false};
+  IQC=iqBuild(th,idx);save();
+  const intro=()=>{sfx.folder();
+    modal(`<div class="paper tape col center iqintro">
+      <div class="small" style="letter-spacing:2px;color:#6d5d43">${tx('INTERROGATORIO','INTERROGATION')} · ${idx+1}/${IQ_N}</div>
+      <div class="serif" style="font-size:24px">${IQC.title}</div>
+      <div class="iqvic">${VIC_IMG[IQC.victim]?`<img class="por vicp" src="${VIC_IMG[IQC.victim]}" alt="">`:ART.victim}</div>
+      <div>${IQC.story}</div>
+      <div class="small" style="color:#6d5d43">${IQC.n} ${tx('sospechosos','suspects')} · ${IQC.n} ${tx('salas','rooms')} · ${IQC.n} ${tx('armas','weapons')}</div>
+      <button class="btn gold" id="mGo">${tx('Empezar el interrogatorio','Start the interrogation')}</button></div>`,o=>{o.querySelector('#mGo').onclick=()=>{closeModal();iqRender();};});};
+  if(!S.meta.iqTut)iqRules(intro);else if(S.iq.el>0)iqRender();else intro();
+}
+function iqRender(){
+  const C=IQC,Q=S.iq,core=C.core;setBg('board');document.body.dataset.bg='iq';ART.setTheme(C.th);
+  const sil=IQ_SIL();
+  screen(`<div class="hud"><button class="iconbtn exitbtn" id="bHome">${EXIT_IC}${tx('Salir','Exit')}</button><span class="grow"></span><span class="pill">${iqImg('in_ic_tiempo','pic')}<span id="iqTm">${fmt(Q.el)}</span></span></div>
+   <div class="casehead"><span class="t">${C.idx+1}/${IQ_N} · ${C.title}</span></div>
+   <div class="iqcard iqev"><span class="iqav">${iqImg('in_ic_testigo','avimg')}</span><span class="iqbody"><b>${tx('Informe forense','Coroner’s report')}</b>${core.ev.map(e=>`<span class="iqans">${iqText(C,e)}</span>`).join('')}</span></div>
+   ${[...Array(C.n).keys()].map(p=>{const s=iqP(C,p);
+     return`<div class="iqcard ${Q.lie[p]?'liar':''}" data-p="${p}"><span class="iqav">${ART.portrait(C.cast[p])}<button class="iqmask ${Q.lie[p]?'on':''}" data-m="${p}" aria-label="${tx('Marcar como mentiroso','Mark as liar')}">${iqImg('in_ic_mentira','mimg')}</button></span>
+      <span class="iqbody"><b>${s.n}</b><small>${s.r}</small>
+      <span class="iqqs">${IQ_Q().map(([ic,q],i)=>{const k=p+'-'+i,a=Q.asked[k],st=core.stm[p][i];
+        return a?`<span class="iqans ${st?'':'sil'}">${st?`«${iqText(C,st)}»`:`${iqImg('in_ic_silencio','sic')} «${sil[(p+i)%sil.length]}»`}</span>`:`<button class="iqq" data-k="${k}">${iqImg('in_ic_'+ic,'qic')}${q}</button>`;}).join('')}</span></span></div>`;}).join('')}
+   <div class="tools iqtools">
+     <button class="tool" id="iqNb">${iqImg('in_expediente','tic')}${tx('Libreta','Notebook')}</button>
+     <button class="tool" id="iqHint">${iqImg('in_lupa','tic')}${tx('Pista','Hint')}</button>
+     <button class="tool acc" id="iqAcc">${iqImg('in_ic_acusar','tic')}${tx('ACUSAR','ACCUSE')}</button>
+   </div>`);
+  $('#bHome').onclick=()=>{stopTimer();save();iqHome();};
+  document.querySelectorAll('.iqq').forEach(b=>b.onclick=()=>{Q.asked[b.dataset.k]=1;save();sfx.note();buzz(8);const y=window.scrollY;iqRender();window.scrollTo(0,y);});
+  document.querySelectorAll('.iqmask').forEach(b=>b.onclick=e=>{e.stopPropagation();const p=+b.dataset.m;Q.lie[p]=!Q.lie[p];save();sfx.place();const y=window.scrollY;iqRender();window.scrollTo(0,y);});
+  $('#iqNb').onclick=iqNotebook;$('#iqHint').onclick=iqHint;$('#iqAcc').onclick=iqAccuse;
+  stopTimer();timerId=setInterval(()=>{if(document.hidden||document.querySelector('.ov'))return;Q.el++;const t=$('#iqTm');if(t)t.textContent=fmt(Q.el);if(Q.el%10===0)save();},1000);
+}
+function iqNotebook(){
+  const C=IQC,Q=S.iq,n=C.n;sfx.folder();
+  const cell=(row,col)=>{const v=Q.nb[row+'|'+col]||0;return`<button class="nbc v${v}" data-k="${row}|${col}">${v===1?'✗':v===2?'✓':''}</button>`;};
+  const head=`<div class="nbh"></div>${[...Array(n).keys()].map(r=>`<div class="nbh rm"><span>${iqRoom(C,r).n}</span></div>`).join('')}<div class="nbsep"></div>${[...Array(n).keys()].map(w=>`<div class="nbh wp">${iqWimg(C,w,'nbw')}</div>`).join('')}`;
+  const rows=[...Array(n).keys()].map(p=>`<div class="nbl">${ART.portrait(C.cast[p])}<span>${iqShort(iqP(C,p).n)}</span></div>${[...Array(n).keys()].map(r=>cell('p'+p,'r'+r)).join('')}<div class="nbsep"></div>${[...Array(n).keys()].map(w=>cell('p'+p,'w'+w)).join('')}`).join('')
+    +`<div class="nbl crime">${iqImg('in_ic_conque','nbcic')}<span>${tx('Crimen','Crime')}</span></div>${[...Array(n).keys()].map(r=>cell('c','r'+r)).join('')}<div class="nbsep"></div>${[...Array(n).keys()].map(w=>cell('c','w'+w)).join('')}`;
+  modal(`<div class="nbpaper col"><div class="serif center" style="font-size:21px">${tx('Libreta del inspector','Inspector’s notebook')}</div>
+    <div class="small center" style="color:#6d5d43">${tx('Toca una casilla: ✗ → ✓ → vacía','Tap a box: ✗ → ✓ → empty')}</div>
+    <div class="nbgrid" style="grid-template-columns:minmax(64px,1.5fr) repeat(${n},minmax(0,1fr)) 6px repeat(${n},minmax(0,1fr))">${head}${rows}</div>
+    <div class="nbweap">${[...Array(n).keys()].map(w=>`<span>${iqWimg(C,w,'nbw')}${iqWn(C,w)}</span>`).join('')}</div>
+    <div class="row"><button class="btn paperbtn grow" id="nbClr">${tx('Borrar todo','Clear all')}</button><button class="btn gold grow" id="nbX">${tx('Cerrar','Close')}</button></div></div>`,o=>{
+    o.querySelectorAll('.nbc').forEach(b=>b.onclick=()=>{const k=b.dataset.k,v=((Q.nb[k]||0)+1)%3;if(v)Q.nb[k]=v;else delete Q.nb[k];b.className='nbc v'+v;b.textContent=v===1?'✗':v===2?'✓':'';sfx.place();save();});
+    o.querySelector('#nbX').onclick=closeModal;
+    o.querySelector('#nbClr').onclick=()=>{Q.nb={};save();iqNotebook();};});
+}
+function iqHint(){
+  const C=IQC,Q=S.iq,core=C.core,opts=[];
+  for(let p=0;p<C.n;p++){if(Q.nb['p'+p+'|r'+core.R[p]]!==2)opts.push(['p'+p+'|r'+core.R[p],tx(`${iqP(C,p).n} estaba en ${iqRA(C,core.R[p])}.`,`${iqP(C,p).n} was in ${iqRA(C,core.R[p])}.`),p]);
+    if(Q.nb['p'+p+'|w'+core.W[p]]!==2)opts.push(['p'+p+'|w'+core.W[p],tx(`${iqP(C,p).n} llevaba ${iqW(C,core.W[p])}.`,`${iqP(C,p).n} had ${iqW(C,core.W[p])}.`),p]);}
+  const safe=opts.filter(o=>o[2]!==core.k),pool=safe.length?safe:opts;
+  if(!pool.length){toast(tx('Tu libreta ya lo tiene todo. ¡Acusa!','Your notebook has it all. Accuse!'));return;}
+  modal(`<div class="paper tape col center"><div class="serif" style="font-size:20px">${iqImg('in_lupa','ric')} ${tx('¿Pedir una pista?','Ask for a hint?')}</div><div class="small">${tx('Se apuntará un dato seguro en tu libreta. Perderás la estrella «sin pistas».','A sure fact goes into your notebook. You’ll lose the “no hints” star.')}</div>
+   <div class="row"><button class="btn paperbtn grow" id="mNo">${tx('Ahora no','Not now')}</button><button class="btn gold grow" id="mYes">${tx('Pista','Hint')}</button></div></div>`,o=>{
+   o.querySelector('#mNo').onclick=closeModal;
+   o.querySelector('#mYes').onclick=()=>{const h=pool[Math.floor(Math.random()*pool.length)];Q.nb[h[0]]=2;Q.hints++;save();closeModal();sfx.unit();toast('💡 '+h[1],3200);};});
+}
+function iqAccuse(){
+  const C=IQC,Q=S.iq,n=C.n,sel={p:-1,r:-1,w:-1};sfx.folder();
+  modal(`<div class="paper tape col iqacc"><div class="serif center" style="font-size:22px">${tx('Acusación','Accusation')}</div>
+   <div class="iqsec">${iqImg('in_ic_quien','sec')}<b>${tx('¿Quién?','Who?')}</b></div><div class="iqopts" data-g="p">${[...Array(n).keys()].map(p=>`<button class="iqo por" data-v="${p}">${ART.portrait(C.cast[p])}<small>${iqP(C,p).n}</small></button>`).join('')}</div>
+   <div class="iqsec">${iqImg('in_ic_donde','sec')}<b>${tx('¿Dónde?','Where?')}</b></div><div class="iqopts" data-g="r">${[...Array(n).keys()].map(r=>`<button class="iqo txt" data-v="${r}">${iqRoom(C,r).n}</button>`).join('')}</div>
+   <div class="iqsec">${iqImg('in_ic_conque','sec')}<b>${tx('¿Con qué?','With what?')}</b></div><div class="iqopts" data-g="w">${[...Array(n).keys()].map(w=>`<button class="iqo wp" data-v="${w}">${iqWimg(C,w)}<small>${iqWn(C,w)}</small></button>`).join('')}</div>
+   <div class="row"><button class="btn paperbtn grow" id="mNo">${tx('Cancelar','Cancel')}</button><button class="btn red grow" id="mYes" disabled>${tx('ACUSAR','ACCUSE')}</button></div></div>`,o=>{
+   o.querySelectorAll('.iqopts').forEach(g=>g.querySelectorAll('.iqo').forEach(b=>b.onclick=()=>{g.querySelectorAll('.iqo').forEach(x=>x.classList.remove('on'));b.classList.add('on');sel[g.dataset.g]=+b.dataset.v;sfx.place();o.querySelector('#mYes').disabled=!(sel.p>=0&&sel.r>=0&&sel.w>=0);}));
+   o.querySelector('#mNo').onclick=closeModal;
+   o.querySelector('#mYes').onclick=()=>{const core=C.core;
+     if(sel.p===core.k&&sel.r===core.b&&sel.w===core.W[core.k]){closeModal();iqSolve();return;}
+     Q.wrong++;save();sfx.wrong();buzz([60,40,60]);const md=o.querySelector('.modal')||o;md.classList.add('shake');setTimeout(()=>md.classList.remove('shake'),500);
+     toast(`${iqImg('in_ic_descartar','tic2')} ${tx('Algo no encaja. Revisa quién miente.','Something doesn’t fit. Check who is lying.')}`,2600);};});
+}
+function iqSolve(){
+  const C=IQC,Q=S.iq,core=C.core,k=core.k,id=C.cast[k],s=SUS[id];
+  stopTimer();Q.done=true;sfx.win();buzz([30,30,30]);
+  const stars=1+(Q.hints?0:1)+(Q.wrong?0:1);
+  const m=S.meta;m.iqp=m.iqp||{};const pr=m.iqp[C.th]=m.iqp[C.th]||[];const prev=pr[C.idx]||0;
+  const gain=prev?Math.max(0,stars-prev)*2:4+stars*2;pr[C.idx]=Math.max(prev,stars);m.rep+=gain;if(stars>prev)addChestPts(stars-prev);
+  const alb=recordCatch(id,C.title);save();
+  const lies=core.stm[k].map((st,i)=>st&&Q.asked[k+'-'+i]?iqText(C,st):null).filter(Boolean);
+  const pl=C.rooms[core.b],P2=iqRoom(C,core.b);
+  const nextOk=C.idx+1<IQ_N&&iqOpen(C.th,C.idx+1);
+  setTimeout(()=>{modal(`<div class="paper col center">
+    <div class="lineupbg"><div class="mugshot"><div class="frame">${ART.portrait(id)}<div class="plate">${s.n.toUpperCase()} · ${tx('CULPABLE','GUILTY')}</div>${ART.img('st_culpable','culpst')}</div><div class="polaroid"><div class="ph">${ART.placePhoto(pl,C.th)}</div><div class="cap">${P2.n}</div></div></div></div>
+    <div style="font-family:'Playfair Display',serif;font-weight:900;font-size:20px;line-height:1.2">${tx(`Fue ${s.n}, en ${P2.a} ${P2.n}, con ${iqW(C,core.W[k])}.`,`It was ${s.n}, in ${P2.a} ${P2.n}, with ${iqW(C,core.W[k])}.`)}</div>
+    <div class="iqlies">${iqImg('in_ic_mentira','lic')}<span><b>${tx('Sus mentiras','Their lies')}</b>${lies.length?lies.map(l=>`<i>«${l}»</i>`).join(''):`<i>${tx('No llegaste a oír ninguna.','You never heard any.')}</i>`}</span></div>
+    <div><span class="stamp stimg slam">${ART.img('st_cerrado')}</span></div>
+    ${starsHTML(stars,true)}<div class="small starkey">${tx('★ resuelto · ★ sin pistas · ★ sin fallos al acusar','★ solved · ★ no hints · ★ no wrong accusations')}</div>
+    <div class="small" style="color:#6d5d43">⏱ ${fmt(Q.el)}${gain?` · ⭐ +${gain} ${tx('reputación','reputation')}`:''}</div>
+    <div class="row" style="width:100%"><button class="btn paperbtn grow" id="mBack">${tx('Casos','Cases')}</button>${nextOk?`<button class="btn gold grow" id="mNext">${tx('Siguiente caso','Next case')}</button>`:''}</div></div>`,o=>{
+    sfx.stamp();
+    o.querySelector('#mBack').onclick=()=>{closeModal();iqHome();setTimeout(()=>iqCases(C.th),50);};
+    const nb=o.querySelector('#mNext');if(nb)nb.onclick=()=>{closeModal();iqStart(C.th,C.idx+1);};});
+    if(alb)setTimeout(()=>toast(alb.page?`📖 ${tx('¡Página completa del álbum!','Album page complete!')} +${ALB_BONUS} ⭐`:`📸 ${tx('Nueva ficha en tu Álbum de culpables','New file in your Rogues’ Gallery')}`,2600),1400);
+    if(!iqOwns(C.th)&&C.idx===0)setTimeout(()=>showShop(C.th),2600);
+  },650);
+}
+
 /* ================= JUEGO ================= */
 const app=document.getElementById('app');
 const SUS=[null,{n:'Bruno',r:'butler',a:'el'},{n:'Elvira',r:'countess',a:'la'},{n:'Tomás',r:'gardener',a:'el'},{n:'Marta',r:'cook',a:'la'},{n:'Ríos',r:'colonel',a:'el'},{n:'Leo',r:'nephew',a:'el'},{n:'Professor',r:'professor',a:'el'},
@@ -3533,6 +4120,7 @@ function renderMenu(){setBg('menu');
     <button class="themebtn" id="bTheme"><span class="tsc">${ART.scene(m.theme||'mansion')}</span><span class="tinfo"><small>SETTING</small><b>${THEMES[m.theme||'mansion'].name}</b><em>${!THEME_INFO[m.theme||'mansion'].price?'Included':owns(m.theme)?'Expansion':'🔒 First case free'} · change ▸</em></span></button>
     ${(m.lvlMax||0)>0?`<button class="lvlbtn" id="bLvl"><span class="se">${ART.img('lvl'+Math.min(m.lvl||0,m.lvlMax),'lvlimg')}</span><span class="grow"><b>Difficulty: ${LVLS[Math.min(m.lvl||0,m.lvlMax)][0]}</b><small>${Math.min(m.lvl||0,m.lvlMax)?LVLS[Math.min(m.lvl||0,m.lvlMax)][1]+' Plus everything before.':'You’ve unlocked Impossible mode · tap to change'}</small></span><span class="lvlmax">${m.lvlMax}/10</span></button>`:''}
     <button class="btn ${S.run?'':'gold'}" id="bNew">${ART.icon('folder')} New investigation</button>
+    ${iqMenuBtn()}
     <button class="btn" id="bDaily">${ART.icon('cal')} Case of the Day ${playedToday?'✅':''}<span class="small" style="color:var(--gold);margin-left:auto">🔥 ${streak}</span></button>
     <div class="row"><button class="btn ghost grow rwbtn ${spinReady()?'hot':''}" id="bSpin">${rwIcon('wheel')} Wheel<span class="rwtag">${spinReady()?'Spin!':'✅'}</span></button><button class="btn ghost grow rwbtn ${(m.chests||0)>0?'hot':''}" id="bChest">${rwIcon('chest')} Chest<span class="rwtag">${(m.chests||0)>0?'Open it!'+((m.chests||0)>1?' ×'+m.chests:''):`${m.cpts||0}/${CHEST_PTS} ★`}</span></button></div>
     ${pendText()?`<div class="pendnote">🎁 For your next investigation: ${pendText()}</div>`:''}
@@ -3545,6 +4133,7 @@ function renderMenu(){setBg('menu');
   if(S.run)$('#bCont').onclick=()=>resumeRun();
   $('#bNew').onclick=()=>{if(S.run){modal(`<div class="paper tape col center"><div class="serif" style="font-size:20px">Abandon the investigation?</div><div class="small">You’ll lose this investigation’s progress.</div><div class="row"><button class="btn paperbtn grow" id="mNo">Cancel</button><button class="btn red grow" id="mYes">Abandon</button></div></div>`,o=>{o.querySelector('#mNo').onclick=closeModal;o.querySelector('#mYes').onclick=()=>{closeModal();endRun(false,true);};});}else newRun();};
   $('#bDaily').onclick=()=>startDaily();
+  $('#bIQ').onclick=()=>iqHome();
   $('#bTheme').onclick=showThemes;
   if($('#bLvl'))$('#bLvl').onclick=()=>{const mx=S.meta.lvlMax||0;S.meta.lvl=((Math.min(S.meta.lvl||0,mx))+1)%(mx+1);save();sfx.note();renderMenu();if(S.run)toast('Applies to your next investigation.');};
   $('#bRelics').onclick=showRelics;
