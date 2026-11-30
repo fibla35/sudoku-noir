@@ -668,6 +668,15 @@ body[data-bg=iq] #sky,body[data-bg=iq] #blinds{display:none}
 .iqpanel{background:rgba(14,11,8,.97);border:1px solid rgba(229,178,78,.4);border-radius:14px;padding:12px}
 .nbc{min-width:0}
 
+.iqcoach{display:flex;gap:9px;align-items:flex-start;background:linear-gradient(90deg,rgba(60,44,22,.96),rgba(30,24,18,.95));border:1.5px solid var(--gold);border-radius:12px;padding:9px 11px;color:#f1e6cf;font-size:14px;line-height:1.35;position:sticky;top:4px;z-index:4;box-shadow:0 4px 14px rgba(0,0,0,.6)}
+.iqcoach .cic{width:34px;height:34px;flex:none}.iqcoach b{color:#f6d27e}
+.coachhl{animation:coachp 1.1s ease-in-out infinite;position:relative;z-index:2}
+.iqq.coachhl{border:2px solid var(--gold);background:#fff3cf}
+.iqmask.coachhl{opacity:1;filter:none;box-shadow:0 0 0 3px var(--gold);border-radius:50%}
+@keyframes coachp{0%,100%{box-shadow:0 0 0 0 rgba(246,210,126,.9)}50%{box-shadow:0 0 0 7px rgba(246,210,126,0)}}
+.iqtutb{font-size:13px;padding:0 10px;width:auto;white-space:nowrap}
+.iqhelpsep{height:1px;background:rgba(109,93,67,.4);width:100%;margin:4px 0}
+
 </style>
 </head>
 <body>
@@ -1430,7 +1439,8 @@ const iqImg=(k,c)=>`<img class="${c||''}" src="assets/${k}.webp" alt="" draggabl
 const iqProg=th=>((S.meta.iqp||{})[th]||[]);
 const iqSolved=()=>{const p=S.meta.iqp||{};let n=0;for(const k in p)n+=p[k].filter(x=>x>0).length;return n;};
 function iqMenuBtn(){return`<button class="iqbtn" id="bIQ"><span class="iqpic">${iqImg('modo_interrog')}</span><span class="iqlab"><b>${tx('INTERROGATORIO','INTERROGATION')}</b><small>${tx('Nuevo modo','New mode')} · ${iqSolved()}/${THEME_ORDER.length*IQ_N} ${tx('casos','cases')}</small></span></button>`;}
-let IQC=null;
+let IQC=null,IQT=null;
+const iqQ=()=>IQC&&IQC.tut?IQT:S.iq;
 function iqBuild(th,idx){
   const seed=hashStr('iq-'+th+'-'+idx),rng=RNG(seed^0x2545F491),n=iqSize(idx);
   let core=null;for(let a=0;a<8&&!core;a++)core=iqMake((seed+a*104729)>>>0,{n,silentMax:n-2+(n>3?1:0)});
@@ -1472,16 +1482,22 @@ function iqStars(n){return`<span class="iqst">${[0,1,2].map(k=>`<i class="${k<n?
 /* ---------- pantallas ---------- */
 function iqHome(){
   stopTimer();closeModal();setBg('menu');document.body.dataset.bg='iq';
-  screen(`<div class="hud"><button class="iconbtn exitbtn" id="bHome">${EXIT_IC}${tx('Salir','Exit')}</button><span class="grow"></span><button class="iconbtn" id="iqHelp">${iqImg('in_ic_pregunta','hicon')}</button></div>
+  screen(`<div class="hud"><button class="iconbtn exitbtn" id="bHome">${EXIT_IC}${tx('Salir','Exit')}</button><span class="grow"></span><button class="iconbtn iqtutb" id="iqTutB">🎓 ${tx('Práctica','Practice')}</button><button class="iconbtn" id="iqHelp">${iqImg('in_ic_pregunta','hicon')}</button></div>
   <div class="iqhero">${iqImg('modo_interrog')}<div class="iqhero-t"><b>${tx('INTERROGATORIO','INTERROGATION')}</b><small>${tx('Interroga a los sospechosos. El asesino miente.','Question the suspects. The killer lies.')}</small></div></div>
   <div class="col" style="gap:8px;margin-top:10px">
   ${THEME_ORDER.map(k=>{const pr=iqProg(k),done=pr.filter(x=>x>0).length,st=pr.reduce((a,b)=>a+(b||0),0),lk=!iqOwns(k);
     return`<button class="iqth" data-k="${k}"><span class="tsc">${ART.scene(k)}</span><span class="tinfo"><b>${THEMES[k].name}</b><small>${done}/${IQ_N} ${tx('casos','cases')} · ★ ${st}/${IQ_N*3}</small>${lk?`<em>🔒 ${tx('primer caso gratis','first case free')}</em>`:''}</span><span class="iqbar"><i style="width:${done*10}%"></i></span></button>`;}).join('')}
   </div>`);
   $('#bHome').onclick=()=>{save();renderMenu();};
-  $('#iqHelp').onclick=()=>iqRules();
+  $('#iqHelp').onclick=()=>iqRules();$('#iqTutB').onclick=iqTutStart;
   document.querySelectorAll('.iqth').forEach(b=>b.onclick=()=>iqCases(b.dataset.k));
-  if(!S.meta.iqTut)iqRules();
+  if(!S.meta.iqPrac&&!S.meta.iqTut)iqTutOffer();
+}
+function iqTutOffer(){
+  modal(`<div class="paper tape col center"><div class="serif" style="font-size:22px">${tx('¿Primera vez?','First time?')}</div>
+   <div>${tx('Te enseño a interrogar en un caso de práctica de 2 minutos.','I’ll teach you to interrogate in a 2-minute practice case.')}</div>
+   <button class="btn gold" id="mYes">🎓 ${tx('Caso de práctica','Practice case')}</button><button class="btn paperbtn" id="mNo">${tx('Solo las reglas','Just the rules')}</button></div>`,o=>{
+   o.querySelector('#mYes').onclick=iqTutStart;o.querySelector('#mNo').onclick=()=>iqRules();});
 }
 function iqRules(go){
   sfx.folder();
@@ -1522,10 +1538,11 @@ function iqStart(th,idx){
   if(!S.meta.iqTut)iqRules(intro);else if(S.iq.el>0)iqRender();else intro();
 }
 function iqRender(){
-  const C=IQC,Q=S.iq,core=C.core;setBg('board');document.body.dataset.bg='iq';ART.setTheme(C.th);
+  const C=IQC,Q=iqQ(),core=C.core;setBg('board');document.body.dataset.bg='iq';ART.setTheme(C.th);
   const sil=IQ_SIL();
   screen(`<div class="hud"><button class="iconbtn exitbtn" id="bHome">${EXIT_IC}${tx('Salir','Exit')}</button><span class="grow"></span><span class="pill">${iqImg('in_ic_tiempo','pic')}<span id="iqTm">${fmt(Q.el)}</span></span></div>
-   <div class="casehead"><span class="t">${C.idx+1}/${IQ_N} · ${C.title}</span></div>
+   <div class="casehead"><span class="t">${C.tut?'🎓 '+C.title:`${C.idx+1}/${IQ_N} · ${C.title}`}</span></div>
+   ${C.tut?'<div class="iqcoach" id="iqCoach"></div>':''}
    <div class="iqcard iqev"><span class="iqav">${iqImg('in_ic_testigo','avimg')}</span><span class="iqbody"><b>${tx('Informe forense','Coroner’s report')}</b>${core.ev.map(e=>`<span class="iqans">${iqText(C,e)}</span>`).join('')}</span></div>
    ${[...Array(C.n).keys()].map(p=>{const s=iqP(C,p);
      return`<div class="iqcard ${Q.lie[p]?'liar':''}" data-p="${p}"><span class="iqav">${ART.portrait(C.cast[p])}<button class="iqmask ${Q.lie[p]?'on':''}" data-m="${p}" aria-label="${tx('Marcar como mentiroso','Mark as liar')}">${iqImg('in_ic_mentira','mimg')}</button></span>
@@ -1537,14 +1554,15 @@ function iqRender(){
      <button class="tool" id="iqHint">${iqImg('in_lupa','tic')}${tx('Pista','Hint')}</button>
      <button class="tool acc" id="iqAcc">${iqImg('in_ic_acusar','tic')}${tx('ACUSAR','ACCUSE')}</button>
    </div>`);
-  $('#bHome').onclick=()=>{stopTimer();save();iqHome();};
+  $('#bHome').onclick=()=>{stopTimer();save();if(C.tut){IQC=null;renderMenu();}else iqHome();};
   document.querySelectorAll('.iqq').forEach(b=>b.onclick=()=>{Q.asked[b.dataset.k]=1;save();sfx.note();buzz(8);const y=window.scrollY;iqRender();window.scrollTo(0,y);});
   document.querySelectorAll('.iqmask').forEach(b=>b.onclick=e=>{e.stopPropagation();const p=+b.dataset.m;Q.lie[p]=!Q.lie[p];save();sfx.place();const y=window.scrollY;iqRender();window.scrollTo(0,y);});
   $('#iqNb').onclick=iqNotebook;$('#iqHint').onclick=iqHint;$('#iqAcc').onclick=iqAccuse;
-  stopTimer();timerId=setInterval(()=>{if(document.hidden||document.querySelector('.ov'))return;Q.el++;const t=$('#iqTm');if(t)t.textContent=fmt(Q.el);if(Q.el%10===0)save();},1000);
+  if(C.tut)iqCoach();
+  stopTimer();timerId=setInterval(()=>{if(document.hidden||document.querySelector('.ov'))return;Q.el++;const t=$('#iqTm');if(t)t.textContent=fmt(Q.el);if(Q.el%10===0&&!C.tut)save();},1000);
 }
 function iqNotebook(){
-  const C=IQC,Q=S.iq,n=C.n;sfx.folder();
+  const C=IQC,Q=iqQ(),n=C.n;sfx.folder();
   const cell=(row,col)=>{const v=Q.nb[row+'|'+col]||0;return`<button class="nbc v${v}" data-k="${row}|${col}">${v===1?'✗':v===2?'✓':''}</button>`;};
   const head=`<div class="nbh"></div>${[...Array(n).keys()].map(r=>`<div class="nbh rm"><span>${iqRoom(C,r).n}</span></div>`).join('')}<div class="nbsep"></div>${[...Array(n).keys()].map(w=>`<div class="nbh wp">${iqWimg(C,w,'nbw')}</div>`).join('')}`;
   const rows=[...Array(n).keys()].map(p=>`<div class="nbl">${ART.portrait(C.cast[p])}<span>${iqShort(iqP(C,p).n)}</span></div>${[...Array(n).keys()].map(r=>cell('p'+p,'r'+r)).join('')}<div class="nbsep"></div>${[...Array(n).keys()].map(w=>cell('p'+p,'w'+w)).join('')}`).join('')
@@ -1559,7 +1577,7 @@ function iqNotebook(){
     o.querySelector('#nbClr').onclick=()=>{Q.nb={};save();iqNotebook();};});
 }
 function iqHint(){
-  const C=IQC,Q=S.iq,core=C.core,opts=[];
+  const C=IQC,Q=iqQ(),core=C.core,opts=[];
   for(let p=0;p<C.n;p++){if(Q.nb['p'+p+'|r'+core.R[p]]!==2)opts.push(['p'+p+'|r'+core.R[p],tx(`${iqP(C,p).n} estaba en ${iqRA(C,core.R[p])}.`,`${iqP(C,p).n} was in ${iqRA(C,core.R[p])}.`),p]);
     if(Q.nb['p'+p+'|w'+core.W[p]]!==2)opts.push(['p'+p+'|w'+core.W[p],tx(`${iqP(C,p).n} llevaba ${iqW(C,core.W[p])}.`,`${iqP(C,p).n} had ${iqW(C,core.W[p])}.`),p]);}
   const safe=opts.filter(o=>o[2]!==core.k),pool=safe.length?safe:opts;
@@ -1570,7 +1588,7 @@ function iqHint(){
    o.querySelector('#mYes').onclick=()=>{const h=pool[Math.floor(Math.random()*pool.length)];Q.nb[h[0]]=2;Q.hints++;save();closeModal();sfx.unit();toast('💡 '+h[1],3200);};});
 }
 function iqAccuse(){
-  const C=IQC,Q=S.iq,n=C.n,sel={p:-1,r:-1,w:-1};sfx.folder();
+  const C=IQC,Q=iqQ(),n=C.n,sel={p:-1,r:-1,w:-1};sfx.folder();
   modal(`<div class="paper tape col iqacc"><div class="serif center" style="font-size:22px">${tx('Acusación','Accusation')}</div>
    <div class="iqsec">${iqImg('in_ic_quien','sec')}<b>${tx('¿Quién?','Who?')}</b></div><div class="iqopts" data-g="p">${[...Array(n).keys()].map(p=>`<button class="iqo por" data-v="${p}">${ART.portrait(C.cast[p])}<small>${iqP(C,p).n}</small></button>`).join('')}</div>
    <div class="iqsec">${iqImg('in_ic_donde','sec')}<b>${tx('¿Dónde?','Where?')}</b></div><div class="iqopts" data-g="r">${[...Array(n).keys()].map(r=>`<button class="iqo txt" data-v="${r}">${iqRoom(C,r).n}</button>`).join('')}</div>
@@ -1580,11 +1598,13 @@ function iqAccuse(){
    o.querySelector('#mNo').onclick=closeModal;
    o.querySelector('#mYes').onclick=()=>{const core=C.core;
      if(sel.p===core.k&&sel.r===core.b&&sel.w===core.W[core.k]){closeModal();iqSolve();return;}
+     if(C.tut){sfx.wrong();toast(tx(`Casi. Repasa: el que miente es el asesino, estaba en la sala que queda libre y tenía el arma que nadie más tenía.`,`Almost. Remember: the liar is the killer, they were in the room nobody else was in, and had the weapon nobody else had.`),4200);return;}
      Q.wrong++;save();sfx.wrong();buzz([60,40,60]);const md=o.querySelector('.modal')||o;md.classList.add('shake');setTimeout(()=>md.classList.remove('shake'),500);
      toast(`${iqImg('in_ic_descartar','tic2')} ${tx('Algo no encaja. Revisa quién miente.','Something doesn’t fit. Check who is lying.')}`,2600);};});
 }
 function iqSolve(){
-  const C=IQC,Q=S.iq,core=C.core,k=core.k,id=C.cast[k],s=SUS[id];
+  const C=IQC,Q=iqQ(),core=C.core,k=core.k,id=C.cast[k],s=SUS[id];
+  if(C.tut){iqTutDone();return;}
   stopTimer();Q.done=true;sfx.win();buzz([30,30,30]);
   const stars=1+(Q.hints?0:1)+(Q.wrong?0:1);
   const m=S.meta;m.iqp=m.iqp||{};const pr=m.iqp[C.th]=m.iqp[C.th]||[];const prev=pr[C.idx]||0;
@@ -1608,6 +1628,53 @@ function iqSolve(){
     if(!iqOwns(C.th)&&C.idx===0)setTimeout(()=>showShop(C.th),2600);
   },650);
 }
+
+/* ---------- práctica guiada ---------- */
+function iqTutCase(){
+  const C={tut:true,th:'mansion',idx:0,n:3,rooms:[1,2,3],weap:[4,5,14],cast:[34,35,36],victim:'',title:tx('Interrogatorio de práctica','Practice interrogation')};
+  C.story=tx('El maniquí de prácticas «apareció sin vida». Tres maniquíes más estaban en la casa. Vamos a interrogarlos.','The training dummy was “found dead”. Three more dummies were in the house. Let’s question them.');
+  /* verdad: Rojo Biblioteca+cuchillo · Azul Comedor+cuerda · Verde Invernadero+veneno · crimen en el Invernadero */
+  C.core={n:3,R:[0,1,2],W:[0,1,2],b:2,k:2,ev:[{t:'nbody',r:1,s:-1}],stm:[
+    [{t:'at',p:0,r:0,s:0},{t:'has',p:0,w:0,s:0},null],
+    [{t:'at',p:1,r:1,s:1},{t:'has',p:1,w:1,s:1},{t:'at',p:0,r:0,s:1}],
+    [{t:'at',p:2,r:0,s:2},{t:'nhas',p:2,w:2,s:2},{t:'at',p:0,r:2,s:2}]]};
+  return C;
+}
+function iqTutStart(){
+  closeModal();IQC=iqTutCase();IQT={asked:{},nb:{},lie:{},el:0,wrong:0,hints:0,done:false,step:0};
+  sfx.folder();
+  modal(`<div class="paper tape col center iqintro"><div class="small" style="letter-spacing:2px;color:#6d5d43">🎓 ${tx('ACADEMIA','ACADEMY')}</div>
+    <div class="serif" style="font-size:23px">${IQC.title}</div><div class="iqvic">${ART.victim}</div><div>${IQC.story}</div>
+    <div class="small" style="color:#6d5d43">${tx('Te guío paso a paso. Recuerda: <b>solo el asesino miente</b>.','I’ll guide you step by step. Remember: <b>only the killer lies</b>.')}</div>
+    <button class="btn gold" id="mGo">${tx('Empezar','Start')}</button></div>`,o=>{o.querySelector('#mGo').onclick=()=>{closeModal();iqRender();};});
+}
+function iqCoach(){
+  const C=IQC,Q=IQT,N=p=>iqP(C,p).n,box=$('#iqCoach');if(!box)return;
+  const steps=[
+    {t:tx(`Empieza por ${N(0)}: pulsa <b>«¿Dónde estaba?»</b>.`,`Start with ${N(0)}: tap <b>“Where were you?”</b>.`),hl:'.iqq[data-k="0-0"]',ok:()=>Q.asked['0-0']},
+    {t:tx(`Ahora pregunta lo mismo a ${N(2)}.`,`Now ask ${N(2)} the same.`),hl:'.iqq[data-k="2-0"]',ok:()=>Q.asked['2-0']},
+    {t:tx(`¡Los dos dicen que estaban en ${iqRA(C,0)}! Eso es imposible: cada uno estaba en una sala distinta. Uno miente… y <b>solo miente el asesino</b>. Pregunta a ${N(1)} qué vio.`,`They both say they were in ${iqRA(C,0)}! Impossible: everyone was in a different room. One of them is lying… and <b>only the killer lies</b>. Ask ${N(1)} what they saw.`),hl:'.iqq[data-k="1-2"]',ok:()=>Q.asked['1-2']},
+    {t:tx(`${N(1)} vio a ${N(0)} en ${iqRA(C,0)}. Si ${N(1)} mintiera, ${N(0)} y ${N(2)} dirían la verdad y estarían en la misma sala: imposible. Así que ${N(1)} es inocente, ${N(0)} dice la verdad y <b>${N(2)} miente</b>. Márcalo con la máscara 🎭.`,`${N(1)} saw ${N(0)} in ${iqRA(C,0)}. If ${N(1)} were lying, ${N(0)} and ${N(2)} would both be telling the truth and be in the same room: impossible. So ${N(1)} is innocent, ${N(0)} tells the truth and <b>${N(2)} is lying</b>. Mark them with the mask 🎭.`),hl:'.iqmask[data-m="2"]',ok:()=>Q.lie[2]},
+    {t:tx(`${N(2)} es el asesino. ¿Dónde estaba de verdad? Pregunta a ${N(1)} dónde estaba.`,`${N(2)} is the killer. Where were they really? Ask ${N(1)} where they were.`),hl:'.iqq[data-k="1-0"]',ok:()=>Q.asked['1-0']},
+    {t:tx(`${N(0)} en ${iqRA(C,0)} y ${N(1)} en ${iqRA(C,1)}: a ${N(2)} solo le queda <b>${iqRA(C,2)}</b>, la sala del crimen. Ahora el arma: pregunta a ${N(0)} y a ${N(1)} qué arma tenían.`,`${N(0)} in ${iqRA(C,0)} and ${N(1)} in ${iqRA(C,1)}: that leaves <b>${iqRA(C,2)}</b> for ${N(2)}, the murder room. Now the weapon: ask ${N(0)} and ${N(1)} which weapon they had.`),hl:!Q.asked['0-1']?'.iqq[data-k="0-1"]':'.iqq[data-k="1-1"]',ok:()=>Q.asked['0-1']&&Q.asked['1-1']},
+    {t:tx(`${cap(iqW(C,0))} y ${iqW(C,1)} ya tienen dueño: a ${N(2)} le queda <b>${iqW(C,2)}</b>. Sus palabras eran mentira, como todo lo que dice. Puedes apuntarlo en la <b>Libreta</b>. Cuando quieras, pulsa <b>ACUSAR</b>.`,`${cap(iqW(C,0))} and ${iqW(C,1)} are taken: ${N(2)} is left with <b>${iqW(C,2)}</b>. Their words were lies, like everything they say. You can note it in the <b>Notebook</b>. When you’re ready, tap <b>ACCUSE</b>.`),hl:'#iqAcc',ok:()=>false}];
+  while(Q.step<steps.length-1&&steps[Q.step].ok())Q.step++;
+  const st=steps[Q.step];box.innerHTML=`${iqImg('in_placa','cic')}<span>${st.t}</span>`;
+  document.querySelectorAll('.coachhl').forEach(e=>e.classList.remove('coachhl'));
+  const h=document.querySelector(st.hl);if(h){h.classList.add('coachhl');const r=h.getBoundingClientRect();if(r.top<150||r.bottom>innerHeight-90)setTimeout(()=>h.scrollIntoView({block:'center',behavior:'smooth'}),120);}
+}
+function iqTutDone(){
+  stopTimer();sfx.win();buzz([30,30,30]);S.meta.iqPrac=true;if(!S.meta.iqTut)S.meta.iqTut=true;save();
+  setTimeout(()=>{modal(`<div class="paper col center"><div><span class="stamp stimg slam">${ART.img('st_cerrado')}</span></div>
+    <div class="serif" style="font-size:22px">${tx('¡Ya sabes interrogar!','You know how to interrogate!')}</div>
+    <div>${tx('Así funciona siempre: busca contradicciones, descubre quién miente y deduce dónde estaba y con qué arma.','It always works like this: find contradictions, work out who is lying and deduce where they were and with which weapon.')}</div>
+    <div class="row" style="width:100%"><button class="btn paperbtn grow" id="mMenu">${tx('Menú','Menu')}</button><button class="btn gold grow" id="mGo">${tx('Ir a los casos','Go to the cases')}</button></div></div>`,o=>{sfx.stamp();
+    o.querySelector('#mMenu').onclick=()=>{IQC=null;closeModal();renderMenu();};o.querySelector('#mGo').onclick=()=>{IQC=null;closeModal();iqHome();};});},500);
+}
+function iqHelpHTML(){return`<div class="iqhelpsep"></div><div class="serif" style="font-size:19px">${iqImg('in_ic_pregunta','ric')} ${tx('Interrogatorio','Interrogation')}</div>
+  <button class="btn gold" id="hIqTut">🎓 ${tx('Interrogatorio de práctica','Practice interrogation')}</button><div class="small" style="color:#6d5d43">${tx('Aprende a descubrir al mentiroso con tres maniquíes.','Learn to catch the liar with three dummies.')}</div>
+  <button class="btn paperbtn" id="hIqRules">📜 ${tx('Reglas del Interrogatorio','Interrogation rules')}</button>`;}
+function iqHelpBind(o){const a=o.querySelector('#hIqTut'),b=o.querySelector('#hIqRules');if(a)a.onclick=iqTutStart;if(b)b.onclick=()=>iqRules();}
 
 /* ================= JUEGO ================= */
 const app=document.getElementById('app');
@@ -1990,7 +2057,7 @@ function tutOffer(){
 function showHelp(){
   modal(`<div class="paper tape col center"><div class="serif" style="font-size:22px">Cómo jugar</div>
     <button class="btn gold" id="hTut">🎓 Caso de práctica guiado</button><div class="small" style="color:#6d5d43">Resuelve un caso pequeño paso a paso con maniquíes de la Academia.</div>
-    <button class="btn paperbtn" id="hRules">📜 Repasar las reglas</button><button class="btn paperbtn" id="mX">Cerrar</button></div>`,o=>{
+    <button class="btn paperbtn" id="hRules">📜 Repasar las reglas</button>${iqHelpHTML()}<button class="btn paperbtn" id="mX">Cerrar</button></div>`,o=>{iqHelpBind(o);
     o.querySelector('#hTut').onclick=startTut;o.querySelector('#hRules').onclick=()=>tutorial(0);o.querySelector('#mX').onclick=closeModal;});
 }
 function startTut(){
@@ -3648,7 +3715,8 @@ const iqImg=(k,c)=>`<img class="${c||''}" src="assets/${k}.webp" alt="" draggabl
 const iqProg=th=>((S.meta.iqp||{})[th]||[]);
 const iqSolved=()=>{const p=S.meta.iqp||{};let n=0;for(const k in p)n+=p[k].filter(x=>x>0).length;return n;};
 function iqMenuBtn(){return`<button class="iqbtn" id="bIQ"><span class="iqpic">${iqImg('modo_interrog')}</span><span class="iqlab"><b>${tx('INTERROGATORIO','INTERROGATION')}</b><small>${tx('Nuevo modo','New mode')} · ${iqSolved()}/${THEME_ORDER.length*IQ_N} ${tx('casos','cases')}</small></span></button>`;}
-let IQC=null;
+let IQC=null,IQT=null;
+const iqQ=()=>IQC&&IQC.tut?IQT:S.iq;
 function iqBuild(th,idx){
   const seed=hashStr('iq-'+th+'-'+idx),rng=RNG(seed^0x2545F491),n=iqSize(idx);
   let core=null;for(let a=0;a<8&&!core;a++)core=iqMake((seed+a*104729)>>>0,{n,silentMax:n-2+(n>3?1:0)});
@@ -3690,16 +3758,22 @@ function iqStars(n){return`<span class="iqst">${[0,1,2].map(k=>`<i class="${k<n?
 /* ---------- pantallas ---------- */
 function iqHome(){
   stopTimer();closeModal();setBg('menu');document.body.dataset.bg='iq';
-  screen(`<div class="hud"><button class="iconbtn exitbtn" id="bHome">${EXIT_IC}${tx('Salir','Exit')}</button><span class="grow"></span><button class="iconbtn" id="iqHelp">${iqImg('in_ic_pregunta','hicon')}</button></div>
+  screen(`<div class="hud"><button class="iconbtn exitbtn" id="bHome">${EXIT_IC}${tx('Salir','Exit')}</button><span class="grow"></span><button class="iconbtn iqtutb" id="iqTutB">🎓 ${tx('Práctica','Practice')}</button><button class="iconbtn" id="iqHelp">${iqImg('in_ic_pregunta','hicon')}</button></div>
   <div class="iqhero">${iqImg('modo_interrog')}<div class="iqhero-t"><b>${tx('INTERROGATORIO','INTERROGATION')}</b><small>${tx('Interroga a los sospechosos. El asesino miente.','Question the suspects. The killer lies.')}</small></div></div>
   <div class="col" style="gap:8px;margin-top:10px">
   ${THEME_ORDER.map(k=>{const pr=iqProg(k),done=pr.filter(x=>x>0).length,st=pr.reduce((a,b)=>a+(b||0),0),lk=!iqOwns(k);
     return`<button class="iqth" data-k="${k}"><span class="tsc">${ART.scene(k)}</span><span class="tinfo"><b>${THEMES[k].name}</b><small>${done}/${IQ_N} ${tx('casos','cases')} · ★ ${st}/${IQ_N*3}</small>${lk?`<em>🔒 ${tx('primer caso gratis','first case free')}</em>`:''}</span><span class="iqbar"><i style="width:${done*10}%"></i></span></button>`;}).join('')}
   </div>`);
   $('#bHome').onclick=()=>{save();renderMenu();};
-  $('#iqHelp').onclick=()=>iqRules();
+  $('#iqHelp').onclick=()=>iqRules();$('#iqTutB').onclick=iqTutStart;
   document.querySelectorAll('.iqth').forEach(b=>b.onclick=()=>iqCases(b.dataset.k));
-  if(!S.meta.iqTut)iqRules();
+  if(!S.meta.iqPrac&&!S.meta.iqTut)iqTutOffer();
+}
+function iqTutOffer(){
+  modal(`<div class="paper tape col center"><div class="serif" style="font-size:22px">${tx('¿Primera vez?','First time?')}</div>
+   <div>${tx('Te enseño a interrogar en un caso de práctica de 2 minutos.','I’ll teach you to interrogate in a 2-minute practice case.')}</div>
+   <button class="btn gold" id="mYes">🎓 ${tx('Caso de práctica','Practice case')}</button><button class="btn paperbtn" id="mNo">${tx('Solo las reglas','Just the rules')}</button></div>`,o=>{
+   o.querySelector('#mYes').onclick=iqTutStart;o.querySelector('#mNo').onclick=()=>iqRules();});
 }
 function iqRules(go){
   sfx.folder();
@@ -3740,10 +3814,11 @@ function iqStart(th,idx){
   if(!S.meta.iqTut)iqRules(intro);else if(S.iq.el>0)iqRender();else intro();
 }
 function iqRender(){
-  const C=IQC,Q=S.iq,core=C.core;setBg('board');document.body.dataset.bg='iq';ART.setTheme(C.th);
+  const C=IQC,Q=iqQ(),core=C.core;setBg('board');document.body.dataset.bg='iq';ART.setTheme(C.th);
   const sil=IQ_SIL();
   screen(`<div class="hud"><button class="iconbtn exitbtn" id="bHome">${EXIT_IC}${tx('Salir','Exit')}</button><span class="grow"></span><span class="pill">${iqImg('in_ic_tiempo','pic')}<span id="iqTm">${fmt(Q.el)}</span></span></div>
-   <div class="casehead"><span class="t">${C.idx+1}/${IQ_N} · ${C.title}</span></div>
+   <div class="casehead"><span class="t">${C.tut?'🎓 '+C.title:`${C.idx+1}/${IQ_N} · ${C.title}`}</span></div>
+   ${C.tut?'<div class="iqcoach" id="iqCoach"></div>':''}
    <div class="iqcard iqev"><span class="iqav">${iqImg('in_ic_testigo','avimg')}</span><span class="iqbody"><b>${tx('Informe forense','Coroner’s report')}</b>${core.ev.map(e=>`<span class="iqans">${iqText(C,e)}</span>`).join('')}</span></div>
    ${[...Array(C.n).keys()].map(p=>{const s=iqP(C,p);
      return`<div class="iqcard ${Q.lie[p]?'liar':''}" data-p="${p}"><span class="iqav">${ART.portrait(C.cast[p])}<button class="iqmask ${Q.lie[p]?'on':''}" data-m="${p}" aria-label="${tx('Marcar como mentiroso','Mark as liar')}">${iqImg('in_ic_mentira','mimg')}</button></span>
@@ -3755,14 +3830,15 @@ function iqRender(){
      <button class="tool" id="iqHint">${iqImg('in_lupa','tic')}${tx('Pista','Hint')}</button>
      <button class="tool acc" id="iqAcc">${iqImg('in_ic_acusar','tic')}${tx('ACUSAR','ACCUSE')}</button>
    </div>`);
-  $('#bHome').onclick=()=>{stopTimer();save();iqHome();};
+  $('#bHome').onclick=()=>{stopTimer();save();if(C.tut){IQC=null;renderMenu();}else iqHome();};
   document.querySelectorAll('.iqq').forEach(b=>b.onclick=()=>{Q.asked[b.dataset.k]=1;save();sfx.note();buzz(8);const y=window.scrollY;iqRender();window.scrollTo(0,y);});
   document.querySelectorAll('.iqmask').forEach(b=>b.onclick=e=>{e.stopPropagation();const p=+b.dataset.m;Q.lie[p]=!Q.lie[p];save();sfx.place();const y=window.scrollY;iqRender();window.scrollTo(0,y);});
   $('#iqNb').onclick=iqNotebook;$('#iqHint').onclick=iqHint;$('#iqAcc').onclick=iqAccuse;
-  stopTimer();timerId=setInterval(()=>{if(document.hidden||document.querySelector('.ov'))return;Q.el++;const t=$('#iqTm');if(t)t.textContent=fmt(Q.el);if(Q.el%10===0)save();},1000);
+  if(C.tut)iqCoach();
+  stopTimer();timerId=setInterval(()=>{if(document.hidden||document.querySelector('.ov'))return;Q.el++;const t=$('#iqTm');if(t)t.textContent=fmt(Q.el);if(Q.el%10===0&&!C.tut)save();},1000);
 }
 function iqNotebook(){
-  const C=IQC,Q=S.iq,n=C.n;sfx.folder();
+  const C=IQC,Q=iqQ(),n=C.n;sfx.folder();
   const cell=(row,col)=>{const v=Q.nb[row+'|'+col]||0;return`<button class="nbc v${v}" data-k="${row}|${col}">${v===1?'✗':v===2?'✓':''}</button>`;};
   const head=`<div class="nbh"></div>${[...Array(n).keys()].map(r=>`<div class="nbh rm"><span>${iqRoom(C,r).n}</span></div>`).join('')}<div class="nbsep"></div>${[...Array(n).keys()].map(w=>`<div class="nbh wp">${iqWimg(C,w,'nbw')}</div>`).join('')}`;
   const rows=[...Array(n).keys()].map(p=>`<div class="nbl">${ART.portrait(C.cast[p])}<span>${iqShort(iqP(C,p).n)}</span></div>${[...Array(n).keys()].map(r=>cell('p'+p,'r'+r)).join('')}<div class="nbsep"></div>${[...Array(n).keys()].map(w=>cell('p'+p,'w'+w)).join('')}`).join('')
@@ -3777,7 +3853,7 @@ function iqNotebook(){
     o.querySelector('#nbClr').onclick=()=>{Q.nb={};save();iqNotebook();};});
 }
 function iqHint(){
-  const C=IQC,Q=S.iq,core=C.core,opts=[];
+  const C=IQC,Q=iqQ(),core=C.core,opts=[];
   for(let p=0;p<C.n;p++){if(Q.nb['p'+p+'|r'+core.R[p]]!==2)opts.push(['p'+p+'|r'+core.R[p],tx(`${iqP(C,p).n} estaba en ${iqRA(C,core.R[p])}.`,`${iqP(C,p).n} was in ${iqRA(C,core.R[p])}.`),p]);
     if(Q.nb['p'+p+'|w'+core.W[p]]!==2)opts.push(['p'+p+'|w'+core.W[p],tx(`${iqP(C,p).n} llevaba ${iqW(C,core.W[p])}.`,`${iqP(C,p).n} had ${iqW(C,core.W[p])}.`),p]);}
   const safe=opts.filter(o=>o[2]!==core.k),pool=safe.length?safe:opts;
@@ -3788,7 +3864,7 @@ function iqHint(){
    o.querySelector('#mYes').onclick=()=>{const h=pool[Math.floor(Math.random()*pool.length)];Q.nb[h[0]]=2;Q.hints++;save();closeModal();sfx.unit();toast('💡 '+h[1],3200);};});
 }
 function iqAccuse(){
-  const C=IQC,Q=S.iq,n=C.n,sel={p:-1,r:-1,w:-1};sfx.folder();
+  const C=IQC,Q=iqQ(),n=C.n,sel={p:-1,r:-1,w:-1};sfx.folder();
   modal(`<div class="paper tape col iqacc"><div class="serif center" style="font-size:22px">${tx('Acusación','Accusation')}</div>
    <div class="iqsec">${iqImg('in_ic_quien','sec')}<b>${tx('¿Quién?','Who?')}</b></div><div class="iqopts" data-g="p">${[...Array(n).keys()].map(p=>`<button class="iqo por" data-v="${p}">${ART.portrait(C.cast[p])}<small>${iqP(C,p).n}</small></button>`).join('')}</div>
    <div class="iqsec">${iqImg('in_ic_donde','sec')}<b>${tx('¿Dónde?','Where?')}</b></div><div class="iqopts" data-g="r">${[...Array(n).keys()].map(r=>`<button class="iqo txt" data-v="${r}">${iqRoom(C,r).n}</button>`).join('')}</div>
@@ -3798,11 +3874,13 @@ function iqAccuse(){
    o.querySelector('#mNo').onclick=closeModal;
    o.querySelector('#mYes').onclick=()=>{const core=C.core;
      if(sel.p===core.k&&sel.r===core.b&&sel.w===core.W[core.k]){closeModal();iqSolve();return;}
+     if(C.tut){sfx.wrong();toast(tx(`Casi. Repasa: el que miente es el asesino, estaba en la sala que queda libre y tenía el arma que nadie más tenía.`,`Almost. Remember: the liar is the killer, they were in the room nobody else was in, and had the weapon nobody else had.`),4200);return;}
      Q.wrong++;save();sfx.wrong();buzz([60,40,60]);const md=o.querySelector('.modal')||o;md.classList.add('shake');setTimeout(()=>md.classList.remove('shake'),500);
      toast(`${iqImg('in_ic_descartar','tic2')} ${tx('Algo no encaja. Revisa quién miente.','Something doesn’t fit. Check who is lying.')}`,2600);};});
 }
 function iqSolve(){
-  const C=IQC,Q=S.iq,core=C.core,k=core.k,id=C.cast[k],s=SUS[id];
+  const C=IQC,Q=iqQ(),core=C.core,k=core.k,id=C.cast[k],s=SUS[id];
+  if(C.tut){iqTutDone();return;}
   stopTimer();Q.done=true;sfx.win();buzz([30,30,30]);
   const stars=1+(Q.hints?0:1)+(Q.wrong?0:1);
   const m=S.meta;m.iqp=m.iqp||{};const pr=m.iqp[C.th]=m.iqp[C.th]||[];const prev=pr[C.idx]||0;
@@ -3826,6 +3904,53 @@ function iqSolve(){
     if(!iqOwns(C.th)&&C.idx===0)setTimeout(()=>showShop(C.th),2600);
   },650);
 }
+
+/* ---------- práctica guiada ---------- */
+function iqTutCase(){
+  const C={tut:true,th:'mansion',idx:0,n:3,rooms:[1,2,3],weap:[4,5,14],cast:[34,35,36],victim:'',title:tx('Interrogatorio de práctica','Practice interrogation')};
+  C.story=tx('El maniquí de prácticas «apareció sin vida». Tres maniquíes más estaban en la casa. Vamos a interrogarlos.','The training dummy was “found dead”. Three more dummies were in the house. Let’s question them.');
+  /* verdad: Rojo Biblioteca+cuchillo · Azul Comedor+cuerda · Verde Invernadero+veneno · crimen en el Invernadero */
+  C.core={n:3,R:[0,1,2],W:[0,1,2],b:2,k:2,ev:[{t:'nbody',r:1,s:-1}],stm:[
+    [{t:'at',p:0,r:0,s:0},{t:'has',p:0,w:0,s:0},null],
+    [{t:'at',p:1,r:1,s:1},{t:'has',p:1,w:1,s:1},{t:'at',p:0,r:0,s:1}],
+    [{t:'at',p:2,r:0,s:2},{t:'nhas',p:2,w:2,s:2},{t:'at',p:0,r:2,s:2}]]};
+  return C;
+}
+function iqTutStart(){
+  closeModal();IQC=iqTutCase();IQT={asked:{},nb:{},lie:{},el:0,wrong:0,hints:0,done:false,step:0};
+  sfx.folder();
+  modal(`<div class="paper tape col center iqintro"><div class="small" style="letter-spacing:2px;color:#6d5d43">🎓 ${tx('ACADEMIA','ACADEMY')}</div>
+    <div class="serif" style="font-size:23px">${IQC.title}</div><div class="iqvic">${ART.victim}</div><div>${IQC.story}</div>
+    <div class="small" style="color:#6d5d43">${tx('Te guío paso a paso. Recuerda: <b>solo el asesino miente</b>.','I’ll guide you step by step. Remember: <b>only the killer lies</b>.')}</div>
+    <button class="btn gold" id="mGo">${tx('Empezar','Start')}</button></div>`,o=>{o.querySelector('#mGo').onclick=()=>{closeModal();iqRender();};});
+}
+function iqCoach(){
+  const C=IQC,Q=IQT,N=p=>iqP(C,p).n,box=$('#iqCoach');if(!box)return;
+  const steps=[
+    {t:tx(`Empieza por ${N(0)}: pulsa <b>«¿Dónde estaba?»</b>.`,`Start with ${N(0)}: tap <b>“Where were you?”</b>.`),hl:'.iqq[data-k="0-0"]',ok:()=>Q.asked['0-0']},
+    {t:tx(`Ahora pregunta lo mismo a ${N(2)}.`,`Now ask ${N(2)} the same.`),hl:'.iqq[data-k="2-0"]',ok:()=>Q.asked['2-0']},
+    {t:tx(`¡Los dos dicen que estaban en ${iqRA(C,0)}! Eso es imposible: cada uno estaba en una sala distinta. Uno miente… y <b>solo miente el asesino</b>. Pregunta a ${N(1)} qué vio.`,`They both say they were in ${iqRA(C,0)}! Impossible: everyone was in a different room. One of them is lying… and <b>only the killer lies</b>. Ask ${N(1)} what they saw.`),hl:'.iqq[data-k="1-2"]',ok:()=>Q.asked['1-2']},
+    {t:tx(`${N(1)} vio a ${N(0)} en ${iqRA(C,0)}. Si ${N(1)} mintiera, ${N(0)} y ${N(2)} dirían la verdad y estarían en la misma sala: imposible. Así que ${N(1)} es inocente, ${N(0)} dice la verdad y <b>${N(2)} miente</b>. Márcalo con la máscara 🎭.`,`${N(1)} saw ${N(0)} in ${iqRA(C,0)}. If ${N(1)} were lying, ${N(0)} and ${N(2)} would both be telling the truth and be in the same room: impossible. So ${N(1)} is innocent, ${N(0)} tells the truth and <b>${N(2)} is lying</b>. Mark them with the mask 🎭.`),hl:'.iqmask[data-m="2"]',ok:()=>Q.lie[2]},
+    {t:tx(`${N(2)} es el asesino. ¿Dónde estaba de verdad? Pregunta a ${N(1)} dónde estaba.`,`${N(2)} is the killer. Where were they really? Ask ${N(1)} where they were.`),hl:'.iqq[data-k="1-0"]',ok:()=>Q.asked['1-0']},
+    {t:tx(`${N(0)} en ${iqRA(C,0)} y ${N(1)} en ${iqRA(C,1)}: a ${N(2)} solo le queda <b>${iqRA(C,2)}</b>, la sala del crimen. Ahora el arma: pregunta a ${N(0)} y a ${N(1)} qué arma tenían.`,`${N(0)} in ${iqRA(C,0)} and ${N(1)} in ${iqRA(C,1)}: that leaves <b>${iqRA(C,2)}</b> for ${N(2)}, the murder room. Now the weapon: ask ${N(0)} and ${N(1)} which weapon they had.`),hl:!Q.asked['0-1']?'.iqq[data-k="0-1"]':'.iqq[data-k="1-1"]',ok:()=>Q.asked['0-1']&&Q.asked['1-1']},
+    {t:tx(`${cap(iqW(C,0))} y ${iqW(C,1)} ya tienen dueño: a ${N(2)} le queda <b>${iqW(C,2)}</b>. Sus palabras eran mentira, como todo lo que dice. Puedes apuntarlo en la <b>Libreta</b>. Cuando quieras, pulsa <b>ACUSAR</b>.`,`${cap(iqW(C,0))} and ${iqW(C,1)} are taken: ${N(2)} is left with <b>${iqW(C,2)}</b>. Their words were lies, like everything they say. You can note it in the <b>Notebook</b>. When you’re ready, tap <b>ACCUSE</b>.`),hl:'#iqAcc',ok:()=>false}];
+  while(Q.step<steps.length-1&&steps[Q.step].ok())Q.step++;
+  const st=steps[Q.step];box.innerHTML=`${iqImg('in_placa','cic')}<span>${st.t}</span>`;
+  document.querySelectorAll('.coachhl').forEach(e=>e.classList.remove('coachhl'));
+  const h=document.querySelector(st.hl);if(h){h.classList.add('coachhl');const r=h.getBoundingClientRect();if(r.top<150||r.bottom>innerHeight-90)setTimeout(()=>h.scrollIntoView({block:'center',behavior:'smooth'}),120);}
+}
+function iqTutDone(){
+  stopTimer();sfx.win();buzz([30,30,30]);S.meta.iqPrac=true;if(!S.meta.iqTut)S.meta.iqTut=true;save();
+  setTimeout(()=>{modal(`<div class="paper col center"><div><span class="stamp stimg slam">${ART.img('st_cerrado')}</span></div>
+    <div class="serif" style="font-size:22px">${tx('¡Ya sabes interrogar!','You know how to interrogate!')}</div>
+    <div>${tx('Así funciona siempre: busca contradicciones, descubre quién miente y deduce dónde estaba y con qué arma.','It always works like this: find contradictions, work out who is lying and deduce where they were and with which weapon.')}</div>
+    <div class="row" style="width:100%"><button class="btn paperbtn grow" id="mMenu">${tx('Menú','Menu')}</button><button class="btn gold grow" id="mGo">${tx('Ir a los casos','Go to the cases')}</button></div></div>`,o=>{sfx.stamp();
+    o.querySelector('#mMenu').onclick=()=>{IQC=null;closeModal();renderMenu();};o.querySelector('#mGo').onclick=()=>{IQC=null;closeModal();iqHome();};});},500);
+}
+function iqHelpHTML(){return`<div class="iqhelpsep"></div><div class="serif" style="font-size:19px">${iqImg('in_ic_pregunta','ric')} ${tx('Interrogatorio','Interrogation')}</div>
+  <button class="btn gold" id="hIqTut">🎓 ${tx('Interrogatorio de práctica','Practice interrogation')}</button><div class="small" style="color:#6d5d43">${tx('Aprende a descubrir al mentiroso con tres maniquíes.','Learn to catch the liar with three dummies.')}</div>
+  <button class="btn paperbtn" id="hIqRules">📜 ${tx('Reglas del Interrogatorio','Interrogation rules')}</button>`;}
+function iqHelpBind(o){const a=o.querySelector('#hIqTut'),b=o.querySelector('#hIqRules');if(a)a.onclick=iqTutStart;if(b)b.onclick=()=>iqRules();}
 
 /* ================= JUEGO ================= */
 const app=document.getElementById('app');
@@ -4208,7 +4333,7 @@ function tutOffer(){
 function showHelp(){
   modal(`<div class="paper tape col center"><div class="serif" style="font-size:22px">How to play</div>
     <button class="btn gold" id="hTut">🎓 Guided practice case</button><div class="small" style="color:#6d5d43">Solve a small case step by step with the Academy’s training dummies.</div>
-    <button class="btn paperbtn" id="hRules">📜 Review the rules</button><button class="btn paperbtn" id="mX">Close</button></div>`,o=>{
+    <button class="btn paperbtn" id="hRules">📜 Review the rules</button>${iqHelpHTML()}<button class="btn paperbtn" id="mX">Close</button></div>`,o=>{iqHelpBind(o);
     o.querySelector('#hTut').onclick=startTut;o.querySelector('#hRules').onclick=()=>tutorial(0);o.querySelector('#mX').onclick=closeModal;});
 }
 function startTut(){
