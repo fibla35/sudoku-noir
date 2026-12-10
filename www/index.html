@@ -965,8 +965,8 @@ function countSolutions(C,clues,limit){
   const n=C.n,M=n*n,P=C.np||n;
   const dom=[...Array(P)].map((_,p)=>{const a=[];for(let c=0;c<M;c++){if(C.blocked[c])continue;if(clues.every(cl=>cl.p!==p||!isUnary(cl)||unaryOK(cl,c,C)))a.push(c);}return a;});
   const order=[...Array(P).keys()].sort((a,b)=>dom[a].length-dom[b].length);
-  const cells=new Array(P).fill(-1),ur=new Array(n).fill(false),uc=new Array(n).fill(false);let cnt=0;
-  (function go(k){if(cnt>=limit)return;if(k===P){if(globalOK(cells,clues,C))cnt++;return;}
+  const cells=new Array(P).fill(-1),ur=new Array(n).fill(false),uc=new Array(n).fill(false);let cnt=0,nodes=0;const BUD=countSolutions.budget||0;
+  (function go(k){if(cnt>=limit)return;if(BUD&&++nodes>BUD){cnt=limit;return;}if(k===P){if(globalOK(cells,clues,C))cnt++;return;}
     const p=order[k];for(const c of dom[p]){const r=Math.floor(c/n),cc=c%n;if(ur[r]||uc[cc])continue;ur[r]=uc[cc]=true;cells[p]=c;go(k+1);ur[r]=uc[cc]=false;cells[p]=-1;if(cnt>=limit)return;}})(0);
   return cnt;
 }
@@ -1121,10 +1121,12 @@ function makeCase(seed,cfg){
       const others=shuffle([...Array(cfg.k).keys()].filter(x=>x!==R),rng);
       const opts=[{p:m,t:'notRoom',v:vr},{p:m,t:'notRoom',v:vr},{p:m,t:'room',v:others[0]}];
       const edge=rr===0||kk===0||rr===n-1||kk===n-1;opts.push({p:m,t:edge?'inner':'edge'});
-      chosen.push(Object.assign(opts[Math.floor(rng()*opts.length)],{lie:1,w:0}));}
-    chosen.sort((a,b)=>a.p-b.p||(a.t==='valone'?-1:0));
-    C.clues=chosen.map(({w,...r})=>r);C.silent=SIL;
-    if(LIAR&&!liarUnique(C)){if(typeof DBG!=='undefined')DBG.lu++;continue;}
+      const seen=new Set(),order=shuffle(opts.filter(o=>{const k=o.t+':'+o.v;if(seen.has(k))return false;seen.add(k);return true;}),rng);
+      const base=chosen.slice(),lft=shuffle(pool.filter(x=>!chosen.includes(x)),rng);let okL=false;
+      for(let ex=0;ex<=3&&!okL;ex++){for(const o of order){const ch=base.concat(lft.slice(0,ex),[Object.assign({},o,{lie:1,w:0})]);ch.sort((a,b)=>a.p-b.p||(a.t==='valone'?-1:0));C.clues=ch.map(({w,...r})=>r);C.silent=SIL;if(liarUnique(C)){okL=true;break;}}}
+      if(!okL){if(typeof DBG!=='undefined')DBG.lu++;continue;}}
+    else{chosen.sort((a,b)=>a.p-b.p||(a.t==='valone'?-1:0));
+    C.clues=chosen.map(({w,...r})=>r);C.silent=SIL;}
     C.order=propagate(C,trueClues(C)).order;
     return C;
   }
@@ -1132,7 +1134,9 @@ function makeCase(seed,cfg){
 }
 
 /* ---------- regla «mentiroso»: solo un sospechoso puede ser el que miente ---------- */
-function liarUnique(C){
+function liarUnique(C){countSolutions.budget=LIAR_BUDGET;try{return liarUnique0(C);}finally{countSolutions.budget=0;}}
+const LIAR_BUDGET=250000;
+function liarUnique0(C){
   const P=C.np;
   for(let q=1;q<P;q++){
     if(q===C.murderer)continue;
@@ -1469,7 +1473,7 @@ function iqText(C,st){
     case'wat':return tx(`${cap(iqW(C,st.w))} estaba en ${iqRA(C,st.r)}.`,`${cap(iqW(C,st.w))} was in ${iqRA(C,st.r)}.`);
     case'wnat':return tx(`${cap(iqW(C,st.w))} no estaba en ${iqRA(C,st.r)}.`,`${cap(iqW(C,st.w))} wasn’t in ${iqRA(C,st.r)}.`);
     case'nbody':return tx(`El crimen no ocurrió en ${iqRA(C,st.r)}.`,`The murder didn’t happen in ${iqRA(C,st.r)}.`);
-    case'nweap':return tx(`Forense: el arma del crimen no fue ${iqW(C,st.w)}.`,`Coroner: the murder weapon wasn’t ${iqW(C,st.w)}.`);
+    case'nweap':return tx(`El arma del crimen no fue ${iqW(C,st.w)}.`,`The murder weapon wasn’t ${iqW(C,st.w)}.`);
   }
   return'';
 }
@@ -3241,8 +3245,8 @@ function countSolutions(C,clues,limit){
   const n=C.n,M=n*n,P=C.np||n;
   const dom=[...Array(P)].map((_,p)=>{const a=[];for(let c=0;c<M;c++){if(C.blocked[c])continue;if(clues.every(cl=>cl.p!==p||!isUnary(cl)||unaryOK(cl,c,C)))a.push(c);}return a;});
   const order=[...Array(P).keys()].sort((a,b)=>dom[a].length-dom[b].length);
-  const cells=new Array(P).fill(-1),ur=new Array(n).fill(false),uc=new Array(n).fill(false);let cnt=0;
-  (function go(k){if(cnt>=limit)return;if(k===P){if(globalOK(cells,clues,C))cnt++;return;}
+  const cells=new Array(P).fill(-1),ur=new Array(n).fill(false),uc=new Array(n).fill(false);let cnt=0,nodes=0;const BUD=countSolutions.budget||0;
+  (function go(k){if(cnt>=limit)return;if(BUD&&++nodes>BUD){cnt=limit;return;}if(k===P){if(globalOK(cells,clues,C))cnt++;return;}
     const p=order[k];for(const c of dom[p]){const r=Math.floor(c/n),cc=c%n;if(ur[r]||uc[cc])continue;ur[r]=uc[cc]=true;cells[p]=c;go(k+1);ur[r]=uc[cc]=false;cells[p]=-1;if(cnt>=limit)return;}})(0);
   return cnt;
 }
@@ -3397,10 +3401,12 @@ function makeCase(seed,cfg){
       const others=shuffle([...Array(cfg.k).keys()].filter(x=>x!==R),rng);
       const opts=[{p:m,t:'notRoom',v:vr},{p:m,t:'notRoom',v:vr},{p:m,t:'room',v:others[0]}];
       const edge=rr===0||kk===0||rr===n-1||kk===n-1;opts.push({p:m,t:edge?'inner':'edge'});
-      chosen.push(Object.assign(opts[Math.floor(rng()*opts.length)],{lie:1,w:0}));}
-    chosen.sort((a,b)=>a.p-b.p||(a.t==='valone'?-1:0));
-    C.clues=chosen.map(({w,...r})=>r);C.silent=SIL;
-    if(LIAR&&!liarUnique(C)){if(typeof DBG!=='undefined')DBG.lu++;continue;}
+      const seen=new Set(),order=shuffle(opts.filter(o=>{const k=o.t+':'+o.v;if(seen.has(k))return false;seen.add(k);return true;}),rng);
+      const base=chosen.slice(),lft=shuffle(pool.filter(x=>!chosen.includes(x)),rng);let okL=false;
+      for(let ex=0;ex<=3&&!okL;ex++){for(const o of order){const ch=base.concat(lft.slice(0,ex),[Object.assign({},o,{lie:1,w:0})]);ch.sort((a,b)=>a.p-b.p||(a.t==='valone'?-1:0));C.clues=ch.map(({w,...r})=>r);C.silent=SIL;if(liarUnique(C)){okL=true;break;}}}
+      if(!okL){if(typeof DBG!=='undefined')DBG.lu++;continue;}}
+    else{chosen.sort((a,b)=>a.p-b.p||(a.t==='valone'?-1:0));
+    C.clues=chosen.map(({w,...r})=>r);C.silent=SIL;}
     C.order=propagate(C,trueClues(C)).order;
     return C;
   }
@@ -3408,7 +3414,9 @@ function makeCase(seed,cfg){
 }
 
 /* ---------- regla «mentiroso»: solo un sospechoso puede ser el que miente ---------- */
-function liarUnique(C){
+function liarUnique(C){countSolutions.budget=LIAR_BUDGET;try{return liarUnique0(C);}finally{countSolutions.budget=0;}}
+const LIAR_BUDGET=250000;
+function liarUnique0(C){
   const P=C.np;
   for(let q=1;q<P;q++){
     if(q===C.murderer)continue;
@@ -3745,7 +3753,7 @@ function iqText(C,st){
     case'wat':return tx(`${cap(iqW(C,st.w))} estaba en ${iqRA(C,st.r)}.`,`${cap(iqW(C,st.w))} was in ${iqRA(C,st.r)}.`);
     case'wnat':return tx(`${cap(iqW(C,st.w))} no estaba en ${iqRA(C,st.r)}.`,`${cap(iqW(C,st.w))} wasn’t in ${iqRA(C,st.r)}.`);
     case'nbody':return tx(`El crimen no ocurrió en ${iqRA(C,st.r)}.`,`The murder didn’t happen in ${iqRA(C,st.r)}.`);
-    case'nweap':return tx(`Forense: el arma del crimen no fue ${iqW(C,st.w)}.`,`Coroner: the murder weapon wasn’t ${iqW(C,st.w)}.`);
+    case'nweap':return tx(`El arma del crimen no fue ${iqW(C,st.w)}.`,`The murder weapon wasn’t ${iqW(C,st.w)}.`);
   }
   return'';
 }
